@@ -1,27 +1,35 @@
-#set document(title: "Amir Parsa Rabiei | Curriculum Vitae", author: "Amir Parsa Rabiei")
-#set page(paper: "a4", margin: (x: 1.55cm, y: 1.35cm))
-#set text(font: ("Liberation Sans", "DejaVu Sans"), size: 9.7pt, fill: rgb("#242932"))
-#set par(leading: 0.55em)
-#show link: set text(fill: rgb("#315a75"))
-#let ink = rgb("#152333")
-#let muted = rgb("#505b66")
-#let line-color = rgb("#c6d0d6")
-#let section(title) = [
-  #v(7pt)
-  #text(size: 9pt, weight: "bold", fill: ink, tracking: 0.8pt)[#title]
-  #v(3pt)
-  #line(length: 100%, stroke: 0.5pt + line-color)
-  #v(4pt)
-]
-#let role(title, org, date, body) = [
-  #grid(columns: (1fr, auto), gutter: 6pt,
-    [#text(weight: "bold", fill: ink)[#title] #text(fill: muted)[| #org]],
-    [#text(size: 8pt, fill: muted)[#date]],
+#set document(title: "Amir Parsa Rabiei | Curriculum Vitae", author: "Amir Parsa Rabiei", date: none)
+#set page(paper: "a4", margin: (x: 16mm, y: 14mm))
+
+#let ink = rgb("#141626")
+#let accent = rgb("#5342b3")
+#let muted = rgb("#495164")
+#let line-color = rgb("#cfd0de")
+#set text(font: ("Liberation Sans", "DejaVu Sans"), size: 10.8pt, fill: rgb("#303646"), lang: "en")
+#set par(leading: 0.61em, spacing: 0pt)
+#show link: set text(fill: accent)
+#show heading.where(level: 1): it => block(above: 27pt, below: 16pt, width: 100%)[
+  #grid(columns: (auto, 1fr), gutter: 10pt, align: horizon,
+    text(size: 10pt, weight: "bold", tracking: 0.65pt, fill: accent, upper(it.body)),
+    line(length: 100%, stroke: 0.6pt + line-color),
   )
-  #v(2pt)
-  #body
-  #v(5pt)
 ]
+
+#let entry(name, meta, body: none) = block(above: 16pt, below: 0pt, width: 100%)[
+  #grid(columns: (1fr, auto), gutter: 5pt, align: horizon,
+    text(size: 11.25pt, fill: ink, name),
+    text(size: 9.5pt, fill: muted, meta),
+  )
+  #if body != none {
+    v(8pt)
+    body
+  }
+]
+
+#let archive = "https://github.com/AmirInit/ChatArchive-Extension"
+#let windscribe = "https://github.com/Windscribe/browser-extension-mv3/pull/8"
+#let life = "https://github.com/AmirInit/Amirinit"
+#let lab = "https://amirinit.github.io/Amirinit/"
 #let bert = "https://arxiv.org/abs/2412.05591"
 #let bert-rg = "https://www.researchgate.net/publication/386140009_BERTCaps_BERT_Capsule_for_Persian_Multi-Domain_Sentiment_Analysis"
 #let gan = "https://www.researchgate.net/publication/391561422_A_survey_of_generative_adversarial_network_on_next_generation_network"
@@ -31,45 +39,56 @@
 #let ana = "https://ana.ir/fa/news/889549/"
 #let researchgate = "https://www.researchgate.net/profile/Amirparsa-Rabiei"
 
-#text(size: 24pt, weight: "bold", fill: ink)[Amir Parsa Rabiei] \
-#text(size: 10pt, fill: muted)[AI / Security Engineer · Quantitative Finance]
-#v(5pt)
-#text(size: 8pt)[
-  #link("mailto:amirparsarabii@gmail.com")[amirparsarabii\@gmail.com] #h(5pt) | #h(5pt)
-  #link("https://amirinit.github.io/")[amirinit.github.io] #h(5pt) | #h(5pt)
-  #link("https://github.com/AmirInit")[GitHub] #h(5pt) | #h(5pt)
-  #link(researchgate)[ResearchGate]
-]
+#grid(columns: (1fr, auto), align: (horizon + left, horizon + right),
+  [
+    #text(size: 31pt, weight: "bold", tracking: -0.75pt, fill: ink)[Amir Parsa Rabiei#text(fill: accent)[.]]
+    #v(12pt)
+    #text(size: 13pt, fill: muted)[AI research & security engineering]
+  ],
+  [
+    #set text(size: 9.5pt)
+    #link("mailto:amirparsarabii@gmail.com")[amirparsarabii\@gmail.com] \
+    #link("https://amirinit.github.io/")[amirinit.github.io] \
+    #link("https://github.com/AmirInit")[GitHub] · #link(researchgate)[ResearchGate]
+  ],
+)
 
-#section("PROFILE")
-Researcher and systems engineer interested in machine learning, cybersecurity, quantitative finance, and the infrastructure behind reliable systems. Experience includes AI consulting and security operations, alongside research in language, networks, and computer vision.
+= Experience
+#entry([*AI Consultant* · Deep Nex], [1402–1403 SH / approx. 2023–2025])
+#entry([*SOC Engineer* · Arka, Security Operations Center], [1401 SH / approx. 2022–2023])
+#v(12pt)
+#text(size: 8.5pt, fill: muted)[SH denotes Solar Hijri calendar years. Gregorian years indicate the approximate calendar span, not exact employment dates.]
 
-#section("PROFESSIONAL EXPERIENCE")
-#role("AI Consultant", "Deep Nex", "1402–1403 SH | approx. 2023–2025")[
-  Artificial intelligence consulting and advisory work.
-]
-#role("SOC Engineer", "Arka", "1401 SH | approx. 2022–2023")[
-  Security operations work within a Security Operations Center (SOC).
-]
-#text(size: 7.3pt, fill: muted)[SH denotes Solar Hijri calendar years; Gregorian years indicate the approximate calendar span, not exact employment dates.]
+= Selected projects
+#entry([*ChatArchive* · Browser extension], link(archive)[GitHub], body: [
+  Built a browser extension for reviewing and redacting AI chats locally. It exports Markdown and JSON, verifies ZIP archives on the device and can save to a private GitHub repository.
+])
+#entry([*Windscribe* · Browser extension performance], link(windscribe)[Pull request \#8], body: [
+  Proposed a patch to stop redundant Redux broadcasts to browser tabs. In an isolated Vivaldi test with 1,000 tabs, three updates opened 3,000 message channels before the patch and zero after.
+])
+#entry([*Life Observatory* · Computational art], [#link(life)[GitHub] · #link(lab)[Live demo]], body: [
+  Built a Python tool that turns a GitHub contribution calendar into a starting grid for Conway’s Game of Life. The interactive JavaScript demo tracks population changes and detects repeating patterns.
+])
 
-#section("SELECTED RESEARCH")
-#text(weight: "bold", fill: ink)[BERTCaps: BERT Capsule for Persian Multi-Domain Sentiment Analysis] \
-Co-authored study combining BERT and capsule models; reported 97.12% sentiment and 85.09% domain classification accuracy on Persian Digikala reviews. 2024. #link(bert)[arXiv] · #link(bert-rg)[ResearchGate]
-#v(4pt)
-#text(weight: "bold", fill: ink)[A Survey of Generative Adversarial Network on Next Generation Network] \
-A survey of generative adversarial networks and their applications in next-generation networks. #link(gan)[ResearchGate]
-#v(4pt)
-#text(weight: "bold", fill: ink)[Deep Face Identification Using Incomplete Facial Data] \
-Research on facial recognition with partial image data; International Congress of Science and Engineering, Japan. Title translated from Persian. #link(paper)[Paper record]
+= Selected research
+#entry([*BERTCaps: BERT Capsule for Persian Multi-Domain Sentiment Analysis*], [#link(bert)[arXiv] · #link(bert-rg)[ResearchGate]], body: [
+  Co-authored a 2024 study combining BERT and capsule networks. On Persian Digikala reviews, the model achieved 97.12% accuracy for sentiment classification and 85.09% for domain classification.
+])
+#entry([*A Survey of Generative Adversarial Network on Next Generation Network*], link(gan)[ResearchGate], body: [
+  Reviewed how researchers use generative adversarial networks for prediction and classification in 4G, 5G and 6G networks. Compared the metrics used to predict quality of service across generations.
+])
+#entry([*Deep Face Identification Using Incomplete Facial Data*], link(paper)[Paper record], body: [
+  Tested how well VGG-Face features support recognition from partial, rotated and zoomed images. International Congress of Science and Engineering, Japan. Title translated from Persian.
+])
 
-#section("RECOGNITION & MEDIA")
-#text(weight: "bold", fill: ink)[First place, IRAN CTF] — national cybersecurity competition, 1402 SH. #link(isca)[ISCA News]
-#v(3pt)
-#text(weight: "bold", fill: ink)[Second place, Khwarizmi Youth Festival] — provincial student project recognition, 1396 SH. #link(pana)[PANA]
-#v(3pt)
-#text(weight: "bold", fill: ink)[Cybersecurity and information protection] — interview with ANA News Agency. #link(ana)[Interview]
+= Recognition & media
+#entry([*First place, IRAN CTF* · National cybersecurity competition, 1402 SH], link(isca)[ISCA News])
+#entry([*Second place, Khwarizmi Youth Festival* · Provincial competition, 1396 SH], link(pana)[PANA])
+#entry([*Cybersecurity and information protection* · Interview], link(ana)[ANA News Agency])
 
-#section("FOCUS & EDUCATION")
-#text(weight: "bold", fill: ink)[Focus:] Machine learning, quantitative finance, security operations, Linux and systems, Python, Rust, containers. \
-#text(weight: "bold", fill: ink)[Education:] Software engineering studies, Islamic Azad University, Hamadan.
+= Education & skills
+*Software engineering studies* · Islamic Azad University, Hamadan
+#v(12pt)
+*Tools* · Python, Rust, Linux, containers
+#v(12pt)
+*Focus* · Machine learning, security operations, quantitative finance

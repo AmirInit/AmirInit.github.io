@@ -1,135 +1,241 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#08090c">
-  <meta name="description" content="Amir Parsa Rabiei — AI, cybersecurity, and quantitative finance. Explore experience, publications, awards, and a downloadable CV.">
-  <meta property="og:title" content="Amir Parsa Rabiei — AI, Security &amp; Systems">
-  <meta property="og:description" content="A compact profile of research, experience, and work at the intersection of artificial intelligence and cybersecurity.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://amirinit.github.io/">
-  <meta property="og:image" content="https://amirinit.github.io/assets/img/og.png">
-  <meta property="og:image:alt" content="Amir Parsa Rabiei — AI, Security and Systems">
-  <meta name="twitter:card" content="summary_large_image">
-  <title>Amir Parsa Rabiei — AI, Security &amp; Systems</title>
+  <title>Amir Parsa Rabiei — AI Researcher &amp; Security Engineer</title>
+  <meta name="description" content="Amir Parsa Rabiei researches Persian language models and builds privacy tools for the browser. Explore selected projects, publications and his CV.">
+  <meta name="theme-color" content="#090a10">
+  <link rel="canonical" href="https://amirinit.github.io/">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:title" content="Amir Parsa Rabiei — AI Researcher &amp; Security Engineer">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://amirinit.github.io/">
+  <meta property="og:description" content="Browser privacy, software performance and machine learning for Persian. Selected projects, research and CV.">
+  <meta property="og:image" content="https://amirinit.github.io/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Amir Parsa Rabiei and an interactive trefoil knot made of light">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Amir Parsa Rabiei",
+      "alternateName": "AmirInit",
+      "url": "https://amirinit.github.io/",
+      "sameAs": ["https://github.com/AmirInit", "https://www.researchgate.net/profile/Amirparsa-Rabiei"],
+      "knowsAbout": ["Natural language processing", "Security operations", "Browser extensions"]
+    }
+  </script>
+  <script src="assets/js/theme.js"></script>
   <link rel="stylesheet" href="assets/css/site.css">
-  <script src="assets/js/starfield.js" defer></script>
   <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/sculpture.js" defer></script>
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <canvas id="bg-canvas" aria-hidden="true"></canvas>
-  <div class="shell" id="top">
-    <header class="topbar">
-      <a class="brand" href="#top" aria-label="AmirInit, back to top">
-        <span class="brand-mark" aria-hidden="true">A<span>.</span></span>
-        <span class="brand-word">AMIRINIT <small>RESEARCH / SYSTEMS</small></span>
-      </a>
-      <div class="top-actions">
-        <button class="shortcut" id="command-trigger" type="button" aria-haspopup="dialog" aria-controls="command-menu" hidden><span>Navigate</span><kbd>⌘ K</kbd></button>
-        <div class="sound" aria-label="Background music">
-          <audio id="bgm" controls preload="none" loop aria-label="Background music"><source src="assets/audio/bg.mp3" type="audio/mpeg">Your browser does not support audio playback.</audio>
-          <div class="sound-controls" id="sound-controls" hidden>
-            <button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="false" aria-label="Background music"><span class="sound-icon" aria-hidden="true">▶</span><span id="sound-label">SOUND OFF</span></button>
-            <label class="sr-only" for="sound-volume">Music volume</label>
-            <input id="sound-volume" type="range" min="0" max="100" value="30" aria-label="Music volume">
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="AmirInit home"><img src="assets/img/mark.svg" width="38" height="35" alt="">AmirInit</a>
+      <nav class="navigation" id="navigation" aria-label="Main">
+        <a href="#top" aria-current="location">Home</a>
+        <a href="#work">Work</a>
+        <a href="#research">Research</a>
+        <a href="#resume">Experience</a>
+        <a href="blog/">Journal</a>
+        <a href="#contact" class="mobile-contact">Contact</a>
+      </nav>
+      <div class="tools">
+        <div class="sound" hidden>
+          <button type="button" class="icon-button" id="sound-trigger" aria-expanded="false" aria-controls="player" aria-label="Music controls" title="Music controls">
+            <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          </button>
+          <div class="popup" id="player" hidden>
+            <div class="track">
+              <button type="button" class="icon-button" id="sound-toggle" aria-label="Play music"><svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#play"/></svg><svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#pause"/></svg></button>
+              <p>Zero Coordinates<small>All The Cold</small></p>
+            </div>
+            <label>Volume <input type="range" min="0" max="100" value="30" id="sound-volume"></label>
+            <small id="sound-status" role="status"></small>
           </div>
-          <span id="sound-status" class="sound-status" role="status" aria-live="polite"></span>
+        </div>
+        <button type="button" class="icon-button" id="theme" aria-label="Switch to light theme" hidden><svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#sun"/></svg><svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#moon"/></svg></button>
+        <a class="button contact-link" href="#contact">Get in touch <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
+        <button class="icon-button" type="button" id="menu-trigger" aria-expanded="false" aria-controls="navigation" aria-label="Navigation" hidden><svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#menu"/></svg><svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#close"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="name">
+      <div class="intro">
+        <p class="eyebrow"><span aria-hidden="true"></span>AI Researcher &amp; Security Engineer</p>
+        <h1 id="name">Amir Parsa<br>Rabiei<span>.</span></h1>
+        <p class="bio">I study how AI understands Persian and build browser tools that put privacy and performance first.</p>
+        <div class="actions">
+          <a class="button primary" href="#work">View my work <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#down"/></svg></a>
+          <a class="button" href="assets/resume.pdf" download="Amir-Parsa-Rabiei-CV.pdf">Download CV <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#download"/></svg></a>
         </div>
       </div>
-    </header>
+      <figure class="visual" aria-label="Interactive mathematical sculptures">
+        <div class="plot" role="group" aria-label="Trefoil knot">
+          <span class="ticks" aria-hidden="true"></span>
+          <img class="still" width="1000" height="800" alt="Trefoil knot formed from intertwining blue and violet filaments" src="assets/img/trefoil.webp" fetchpriority="high">
+          <canvas width="1200" height="960" id="sculpture" aria-hidden="true" hidden></canvas>
+          <button class="icon-button circle" type="button" id="reset" aria-label="Reset rotation" title="Reset rotation" hidden><svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#reset"/></svg></button>
+        </div>
+        <figcaption>
+          <button class="icon-button circle" type="button" id="prev" aria-label="Previous figure" hidden><svg class="icon flip" aria-hidden="true"><use href="assets/img/controls.svg#next"/></svg></button>
+          <span id="figure-label" aria-live="polite" aria-atomic="true"><span>Fig. 01</span> <b aria-hidden="true"></b> <span>Trefoil knot</span></span>
+          <button class="icon-button circle" type="button" id="next" aria-label="Next figure" hidden><svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#next"/></svg></button>
+        </figcaption>
+      </figure>
+    </section>
 
-    <main id="main">
-      <section class="workspace" aria-label="Amir Parsa Rabiei profile">
-        <div class="workspace-bar"><span><i class="live-dot" aria-hidden="true"></i> AMIRINIT <span class="bar-slash">/</span> PROFILE</span><span class="workspace-bar-right">PERSONAL INDEX <span class="bar-slash">● ● ●</span></span></div>
-        <div class="workspace-grid">
-          <div class="identity">
-            <p class="overline"><span>01 /</span> INTELLIGENCE · SECURITY · SYSTEMS</p>
-            <h1>Amir Parsa<br><em>Rabiei<span>.</span></em></h1>
-            <p class="identity-role">AI <span>/</span> SECURITY ENGINEER</p>
-            <p class="intro">Exploring intelligent systems, cybersecurity, and <strong>quantitative finance</strong> with a curiosity for how complex systems work.</p>
-            <div class="identity-actions">
-              <a class="button button-primary" href="assets/resume.pdf" download="Amir-Parsa-Rabiei-CV.pdf">Download CV <span aria-hidden="true">↓</span></a>
-            </div>
-            <div class="at-glance" aria-label="At a glance">
-              <div><span>RESEARCH</span><strong>AI + systems</strong></div>
-              <div><span>RECOGNITION</span><strong>1st · IRAN CTF</strong></div>
-              <div><span>EXPERIENCE</span><strong>Deep Nex / Arka</strong></div>
+    <section class="section wrap" id="work" aria-labelledby="work-heading">
+      <div class="section-head">
+        <h2 id="work-heading">Selected work</h2>
+        <a class="jump" href="https://github.com/AmirInit?tab=repositories" target="_blank" rel="noopener noreferrer">More on GitHub <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
+      </div>
+      <div class="projects">
+        <article class="project" id="archive">
+          <div class="cover"><img src="assets/img/work/archive.svg" alt="" width="800" height="400"></div>
+          <div class="project-body">
+            <p class="category">Browser extension</p>
+            <h3>ChatArchive</h3>
+            <p>I built a browser extension for reviewing and redacting AI chats locally. It exports Markdown, JSON and verified ZIP archives.</p>
+            <div class="links">
+              <a class="project-main" href="https://github.com/AmirInit/ChatArchive-Extension" target="_blank" rel="noopener noreferrer" aria-label="ChatArchive — View repository">View repository <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
+              <a href="https://github.com/AmirInit/ChatArchive-Extension/releases" target="_blank" rel="noopener noreferrer" aria-label="ChatArchive — Releases">Releases <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
             </div>
           </div>
-
-          <div class="directory" aria-labelledby="directory-title">
-            <div class="directory-heading"><div><p class="overline"><span>02 /</span> SELECT A SECTION</p><h2 id="directory-title">The profile<span class="lime">_</span></h2></div><span class="directory-command" aria-hidden="true">~/amirinit</span></div>
-            <div class="directory-list">
-              <details class="entry" id="resume">
-                <summary><span class="entry-index">01</span><span class="entry-copy"><strong>Résumé</strong><small>Experience, education &amp; focus</small></span><span class="entry-hint">OPEN <b aria-hidden="true">↗</b></span></summary>
-                <div class="entry-content">
-                  <div class="record"><span>1402–1403 SH <small>≈ 2023–2025</small></span><div><h3>AI Consultant</h3><p>Deep Nex</p></div></div>
-                  <div class="record"><span>1401 SH <small>≈ 2022–2023</small></span><div><h3>SOC Engineer</h3><p>Arka</p></div></div>
-                  <div class="record"><span>EDUCATION</span><div><h3>Software engineering studies</h3><p>Islamic Azad University, Hamadan</p></div></div>
-                  <p class="detail-note">SH indicates Solar Hijri years. Gregorian years describe the approximate calendar span, not exact employment dates.</p>
-                  <p class="detail-note">Focus: machine learning, quantitative finance, security operations, Linux, Python, Rust, and containers.</p>
-                  <a class="inline-link" href="assets/resume.pdf" target="_blank" rel="noopener noreferrer">View full CV as PDF <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
-                </div>
-              </details>
-              <details class="entry" id="research">
-                <summary><span class="entry-index">02</span><span class="entry-copy"><strong>Research</strong><small>Language, networks &amp; computer vision</small></span><span class="entry-hint">OPEN <b aria-hidden="true">↗</b></span></summary>
-                <div class="entry-content research-records">
-                  <article><p class="record-label">NATURAL LANGUAGE PROCESSING · 2024</p><h3>BERTCaps: BERT Capsule for Persian Multi-Domain Sentiment Analysis</h3><p>Co-authored research combining BERT and capsule models for Persian sentiment and domain classification.</p><div class="record-links"><a href="https://arxiv.org/abs/2412.05591" target="_blank" rel="noopener noreferrer">arXiv ↗</a><a href="https://www.researchgate.net/publication/386140009_BERTCaps_BERT_Capsule_for_Persian_Multi-Domain_Sentiment_Analysis" target="_blank" rel="noopener noreferrer">ResearchGate ↗</a></div></article>
-                  <article><p class="record-label">NETWORKS &amp; AI</p><h3>A Survey of Generative Adversarial Network on Next Generation Network</h3><div class="record-links"><a href="https://www.researchgate.net/publication/391561422_A_survey_of_generative_adversarial_network_on_next_generation_network" target="_blank" rel="noopener noreferrer">ResearchGate ↗</a></div></article>
-                  <article><p class="record-label">COMPUTER VISION · CONFERENCE</p><h3>Deep Face Identification Using Incomplete Facial Data</h3><p>International Congress of Science and Engineering, Japan. Title translated from Persian.</p><div class="record-links"><a href="https://isnac.ir/show-paper/50740" target="_blank" rel="noopener noreferrer">Paper record ↗</a></div></article>
-                  <a class="inline-link" href="https://www.researchgate.net/profile/Amirparsa-Rabiei" target="_blank" rel="noopener noreferrer">ResearchGate profile ↗</a>
-                </div>
-              </details>
-              <details class="entry" id="recognition">
-                <summary><span class="entry-index">03</span><span class="entry-copy"><strong>Recognition</strong><small>Awards &amp; conversations</small></span><span class="entry-hint">OPEN <b aria-hidden="true">↗</b></span></summary>
-                <div class="entry-content research-records">
-                  <article><p class="record-label">NATIONAL · 2023</p><h3>First place, IRAN CTF</h3><p>National cybersecurity capture-the-flag competition.</p><div class="record-links"><a href="https://www.iscanews.ir/news/1206733/" target="_blank" rel="noopener noreferrer">ISCA News ↗</a></div></article>
-                  <article><p class="record-label">PROVINCIAL · 2017</p><h3>Second place, Khwarizmi Youth Festival</h3><p>Provincial recognition for a student project.</p><div class="record-links"><a href="https://www.pana.ir/%D8%A8%D8%AE%D8%B4-%D8%A7%D8%AE%D8%A8%D8%A7%D8%B1-2/623615-%DA%A9%D8%B3%D8%A8-%D8%B1%D8%AA%D8%A8%D9%87-%D9%87%D8%A7%DB%8C-%D8%A8%D8%B1%D8%AA%D8%B1-%D8%A7%D8%B3%D8%AA%D8%A7%D9%86%DB%8C-%D8%AA%D9%88%D8%B3%D8%B7" target="_blank" rel="noopener noreferrer">PANA ↗</a></div></article>
-                  <article><p class="record-label">INTERVIEW</p><h3>Cybersecurity &amp; protecting information</h3><div class="record-links"><a href="https://ana.ir/fa/news/889549/" target="_blank" rel="noopener noreferrer">ANA News Agency ↗</a></div></article>
-                </div>
-              </details>
-              <a class="entry entry-link" href="blog/"><span class="entry-index">04</span><span class="entry-copy"><strong>Journal</strong><small>Notes on research, security &amp; systems</small></span><span class="entry-hint">VISIT <b aria-hidden="true">↗</b></span></a>
+        </article>
+        <article class="project" id="wind">
+          <div class="cover"><img src="assets/img/work/wind.svg" alt="" width="800" height="400"></div>
+          <div class="project-body">
+            <p class="category">Performance</p>
+            <h3>Windscribe</h3>
+            <p>I traced browser lag to redundant tab messages. In a 1,000-tab Vivaldi test, my proposed patch cut channel openings from 3,000 to zero across three updates.</p>
+            <div class="links">
+              <a class="project-main" href="https://github.com/Windscribe/browser-extension-mv3/pull/8" target="_blank" rel="noopener noreferrer" aria-label="Windscribe — View pull request">View pull request <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
             </div>
-            <p class="directory-foot"><span class="lime">↳</span> Choose a section to explore. <span class="external-hint">Source links open in a new tab.</span></p>
+          </div>
+        </article>
+        <article class="project" id="life">
+          <div class="cover"><img src="assets/img/work/life.svg" alt="" width="800" height="400"></div>
+          <div class="project-body">
+            <p class="category">Computational art</p>
+            <h3>Life Observatory</h3>
+            <p>I turned my GitHub contribution calendar into a simulation of Conway’s Game of Life. Each active day starts as a living cell.</p>
+            <div class="links">
+              <a class="project-main" href="https://amirinit.github.io/Amirinit/" target="_blank" rel="noopener noreferrer" aria-label="Life Observatory — Launch demo">Launch demo <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
+              <a href="https://github.com/AmirInit/Amirinit" target="_blank" rel="noopener noreferrer" aria-label="Life Observatory — Source">Source <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="research" aria-labelledby="research-heading">
+      <div class="section-head">
+        <h2 id="research-heading">Research</h2>
+        <a class="jump" href="https://www.researchgate.net/profile/Amirparsa-Rabiei" target="_blank" rel="noopener noreferrer">ResearchGate <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
+      </div>
+      <article class="paper" id="bertcaps">
+        <p class="category">Language models</p>
+        <div>
+          <h3>BERTCaps: BERT Capsule for Persian Multi-Domain Sentiment Analysis</h3>
+          <p>Can a model recognize sentiment across different product categories? We combined BERT with capsule networks and tested it on Persian reviews across ten Digikala categories. Accuracy reached 97.12% for sentiment and 85.09% for category.</p>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2412.05591" target="_blank" rel="noopener noreferrer">arXiv <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
+            <a href="https://www.researchgate.net/publication/386140009_BERTCaps_BERT_Capsule_for_Persian_Multi-Domain_Sentiment_Analysis" target="_blank" rel="noopener noreferrer">ResearchGate <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
+            <a href="assets/bertcaps.bib" download>BibTeX <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#download"/></svg></a>
           </div>
         </div>
-        <div class="workspace-footer"><span><i class="live-dot" aria-hidden="true"></i> RESEARCH / SECURITY / SYSTEMS</span><a href="mailto:amirparsarabii@gmail.com">LET'S CONNECT <span aria-hidden="true">↗</span></a></div>
+      </article>
+      <article class="paper" id="networks">
+        <p class="category">Networks</p>
+        <div>
+          <h3>A Survey of Generative Adversarial Network on Next Generation Network</h3>
+          <p>A review of how researchers use generative adversarial networks to predict service quality and classify data in 4G, 5G and 6G networks.</p>
+          <div class="links"><a href="https://www.researchgate.net/publication/391561422_A_survey_of_generative_adversarial_network_on_next_generation_network" target="_blank" rel="noopener noreferrer">ResearchGate <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a></div>
+        </div>
+      </article>
+      <article class="paper" id="vision">
+        <p class="category">Computer vision</p>
+        <div>
+          <h3>Deep Face Identification Using Incomplete Facial Data</h3>
+          <p>I tested how partial views, rotation and zoom affected face recognition using VGG-Face features. Combining facial regions worked better than using them individually.</p>
+          <div class="links"><a href="https://isnac.ir/show-paper/50740" target="_blank" rel="noopener noreferrer">Conference paper (Persian) <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a></div>
+        </div>
+      </article>
+    </section>
+
+    <div class="section wrap background" id="resume">
+      <section aria-labelledby="experience-heading">
+        <h2 id="experience-heading">Experience</h2>
+        <dl class="positions">
+          <div><dt>AI Consultant <span>Deep Nex</span></dt><dd>1402–1403 SH<small>≈ 2023–2025</small></dd></div>
+          <div><dt>SOC Engineer <span>Arka</span></dt><dd>1401 SH<small>≈ 2022–2023</small></dd></div>
+          <div><dt>Software engineering studies <span>Islamic Azad University, Hamadan</span></dt><dd>Education</dd></div>
+        </dl>
+        <p class="note">Dates follow the Solar Hijri calendar. Gregorian years are approximate.</p>
+        <a class="jump" href="assets/resume.pdf" target="_blank" rel="noopener">View full CV <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
       </section>
-    </main>
+      <section id="recognition" aria-labelledby="awards-heading">
+        <h2 id="awards-heading">Recognition</h2>
+        <ul class="awards">
+          <li><a href="https://www.iscanews.ir/news/1206733/" target="_blank" rel="noopener noreferrer"><span>First place, IRAN CTF<small>National cybersecurity competition · 2023</small></span> <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a></li>
+          <li><a href="https://www.pana.ir/%D8%A8%D8%AE%D8%B4-%D8%A7%D8%AE%D8%A8%D8%A7%D8%B1-2/623615-%DA%A9%D8%B3%D8%A8-%D8%B1%D8%AA%D8%A8%D9%87-%D9%87%D8%A7%DB%8C-%D8%A8%D8%B1%D8%AA%D8%B1-%D8%A7%D8%B3%D8%AA%D8%A7%D9%86%DB%8C-%D8%AA%D9%88%D8%B3%D8%B7" target="_blank" rel="noopener noreferrer"><span>Second place, Khwarizmi Youth Festival<small>Provincial student competition · 2017</small></span> <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a></li>
+          <li><a href="https://ana.ir/fa/news/889549/" target="_blank" rel="noopener noreferrer"><span>Protecting personal information<small>Cybersecurity interview · ANA News Agency</small></span> <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a></li>
+        </ul>
+      </section>
+    </div>
 
-    <footer class="footer">
-      <div class="footer-label"><span>FIND ME</span><span class="footer-line" aria-hidden="true"></span></div>
-      <nav class="socials" aria-label="Contact and social links">
-        <a href="mailto:amirparsarabii@gmail.com">Email <span>↗</span></a>
-        <a href="https://github.com/AmirInit" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
-        <a href="https://www.researchgate.net/profile/Amirparsa-Rabiei" target="_blank" rel="noopener noreferrer">ResearchGate <span>↗</span></a>
-        <a href="https://t.me/bootparsa" target="_blank" rel="noopener noreferrer">Telegram <span>↗</span></a>
-        <a href="https://discord.com/users/1062013918853210142" target="_blank" rel="noopener noreferrer">Discord <span>↗</span></a>
-        <a href="https://keyoxide.org/4DC5940B4423F1CF7AC8D633B195B11B9A7C37E4" target="_blank" rel="noopener noreferrer">PGP <span>↗</span></a>
+    <section class="wrap section contact" id="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Get in touch<span>.</span></h2>
+      <p class="contact-topics">I’m interested in machine learning, browser security and quantitative finance.</p>
+      <div class="email">
+        <a href="mailto:amirparsarabii@gmail.com" id="email">amirparsarabii@gmail.com</a>
+        <button type="button" class="icon-button circle" data-copy="email" aria-label="Copy email address" title="Copy email address" hidden><svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#copy"/></svg></button>
+      </div>
+      <nav class="links" aria-label="Social profiles">
+        <a href="https://github.com/AmirInit" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
+        <a href="https://www.researchgate.net/profile/Amirparsa-Rabiei" target="_blank" rel="noopener noreferrer">ResearchGate <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
+        <a href="https://t.me/bootparsa" target="_blank" rel="noopener noreferrer">Telegram <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
+        <a href="https://discord.com/users/1062013918853210142" target="_blank" rel="noopener noreferrer">Discord <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
+        <a href="https://keyoxide.org/4DC5940B4423F1CF7AC8D633B195B11B9A7C37E4" target="_blank" rel="noopener noreferrer">PGP <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
       </nav>
-      <details class="support"><summary>Support with Monero <span aria-hidden="true">+</span></summary><div class="support-body"><p>Monero address</p><code id="xmr-address">48aepDYeCBYPrqVbxCap1YiNKHoQP8N5phhEEEPECyUAVs5VULNqTjzVVXKRQmW8UmjdAFgFQ5qZkfcpELZpbnKwCxKvxVi</code><button id="copy-address" type="button" hidden>Copy address</button><p id="copy-status" role="status" aria-live="polite"></p></div></details>
-      <p class="footer-note">DESIGNED FOR THE CURIOUS <span>✳</span> AMIRINIT</p>
-    </footer>
-  </div>
+    </section>
+  </main>
 
-  <dialog id="command-menu" class="command-menu" aria-labelledby="command-title">
-    <div class="command-head"><div><p class="overline"><span>⌘ /</span> QUICK NAVIGATION</p><h2 id="command-title">Where to?</h2></div><form method="dialog"><button class="command-close" aria-label="Close navigation">×</button></form></div>
-    <label class="sr-only" for="command-search">Filter destinations</label>
-    <input id="command-search" type="search" placeholder="Search sections and links…" autocomplete="off">
-    <ul id="command-list" class="command-list">
-      <li><a href="#resume" data-reveal="resume"><span>Résumé &amp; experience</span><kbd>↗</kbd></a></li>
-      <li><a href="#research" data-reveal="research"><span>Research &amp; publications</span><kbd>↗</kbd></a></li>
-      <li><a href="#recognition" data-reveal="recognition"><span>Recognition &amp; awards</span><kbd>↗</kbd></a></li>
-      <li><a href="blog/"><span>Journal</span><kbd>↗</kbd></a></li>
-      <li><a href="assets/resume.pdf" download="Amir-Parsa-Rabiei-CV.pdf"><span>Download CV</span><kbd>↓</kbd></a></li>
-      <li><a href="mailto:amirparsarabii@gmail.com"><span>Send an email</span><kbd>↗</kbd></a></li>
-    </ul>
-    <p id="command-empty" class="command-empty" role="status" aria-live="polite" hidden>No matching destinations.</p>
-    <p class="command-tip">TYPE TO FILTER <span>·</span> ESC TO CLOSE</p>
+  <footer class="wrap footer">
+    <span>© 2026 Amir Parsa Rabiei</span>
+    <a href="blog/">Journal</a>
+    <details class="support">
+      <summary>Support with Monero</summary>
+      <div class="popup">
+        <p>Monero address</p>
+        <code id="xmr-address">48aepDYeCBYPrqVbxCap1YiNKHoQP8N5phhEEEPECyUAVs5VULNqTjzVVXKRQmW8UmjdAFgFQ5qZkfcpELZpbnKwCxKvxVi</code>
+        <button type="button" class="jump" data-copy="xmr-address" hidden>Copy address <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#copy"/></svg></button>
+      </div>
+    </details>
+    <button id="command-trigger" type="button" aria-haspopup="dialog" aria-controls="commands" hidden>Quick links <kbd>Ctrl K</kbd></button>
+    <a class="back" href="#top">Back to top <svg class="icon flip" aria-hidden="true"><use href="assets/img/controls.svg#down"/></svg></a>
+    <audio id="bgm" preload="none" loop controls src="assets/audio/bg.mp3" aria-label="Zero Coordinates by All The Cold"></audio>
+  </footer>
+
+  <div id="toast" role="status"></div>
+  <dialog id="commands" aria-labelledby="command-title">
+    <div class="command-head">
+      <h2 id="command-title">Quick links</h2>
+      <form method="dialog"><button type="submit" class="icon-button" aria-label="Close quick links"><svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#close"/></svg></button></form>
+    </div>
+    <input type="search" aria-label="Search projects, papers and links" placeholder="Search projects, papers and links…" autocomplete="off">
+    <ul></ul>
+    <p role="status" hidden>No matches. Try another name.</p>
   </dialog>
 </body>
 </html>

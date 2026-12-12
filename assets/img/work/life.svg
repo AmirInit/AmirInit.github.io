@@ -1,0 +1,243 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400">
+  <title>Life Observatory — five live cells in a glider</title>
+  <defs>
+    <radialGradient id="sky" cx=".51" cy=".4" r=".59">
+      <stop offset="0" stop-color="#087f77"/>
+      <stop offset="0.25" stop-color="#065052"/>
+      <stop offset="0.5" stop-color="#0b313c"/>
+      <stop offset="0.75" stop-color="#071e2b"/>
+      <stop offset="1" stop-color="#091322"/>
+    </radialGradient>
+    <linearGradient id="ice" x1=".1" y1=".1" x2=".83" y2=".9">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.33" stop-color="#c3fff7"/>
+      <stop offset="0.67" stop-color="#68f7dc"/>
+      <stop offset="1" stop-color="#22ebb6"/>
+    </linearGradient>
+    <linearGradient id="emerald" x1="0" y1="1" x2=".51" y2="0">
+      <stop offset="0" stop-color="#095965"/>
+      <stop offset="0.5" stop-color="#0eb194"/>
+      <stop offset="1" stop-color="#31ffe0"/>
+    </linearGradient>
+    <linearGradient id="deep" x1=".4" y1="1" x2=".6" y2="0">
+      <stop offset="0" stop-color="#021729"/>
+      <stop offset="0.5" stop-color="#0c5072"/>
+      <stop offset="1" stop-color="#20b4ce"/>
+    </linearGradient>
+    <linearGradient id="blank" x1=".12" y1=".8" x2=".9" y2=".38">
+      <stop offset="0" stop-color="#0c4c54"/>
+      <stop offset="0.5" stop-color="#0d2539"/>
+      <stop offset="1" stop-color="#0c2e3c"/>
+    </linearGradient>
+    <linearGradient id="sparkle" x1="0" y1=".9" x2="1" y2=".2">
+      <stop offset="0" stop-color="#adfff5"/>
+      <stop offset="0.33" stop-color="#bffffd" stop-opacity=".12"/>
+      <stop offset="0.67" stop-color="#68efff" stop-opacity=".76"/>
+      <stop offset="1" stop-color="#69f6fe" stop-opacity=".22"/>
+    </linearGradient>
+    <g id="block">
+      <path d="M-50 38L11 66V83L-50 55Z" fill="#062437"/>
+      <path d="M11 66L61 28V45L11 83Z" fill="#071729"/>
+      <path d="M0 0L61 28L11 66L-50 38Z" fill="url(#blank)" stroke="#2c98a2" stroke-width="1.15"/>
+    </g>
+    <g id="active" stroke="#57ebd1" stroke-width="1.15">
+      <path d="M-50 38L11 66V145L-50 117Z" fill="url(#emerald)"/>
+      <path d="M11 66L61 28V107L11 145Z" fill="url(#deep)"/>
+      <path d="M-50 114V52L11 80L61 42V105L11 142Z" stroke="url(#sparkle)" stroke-width="2.25" fill="none"/>
+      <path d="M-50 105L11 133L61 95M-50 110L11 138L61 100" fill="none" stroke="#57ffee" opacity=".8"/>
+      <path d="M-50 38L11 66V145L-50 105Z" fill="url(#sparkle)" opacity=".3"/>
+      <path d="M11 66L61 28V107L11 145Z" fill="url(#sparkle)" opacity=".42"/>
+      <path d="M0 0L61 28L11 66L-50 38Z" fill="url(#ice)" stroke="#ebfffc" stroke-width="2.5"/>
+      <path d="M-50 38L11 66L61 28M11 66V142" stroke="#edfffa" stroke-width="2" fill="none"/>
+      <path d="M-50 38L0 0L61 28L11 66Z" stroke="#a2ffe2" stroke-width="5" filter="url(#glow)" fill="none"/>
+    </g>
+    <filter id="fog" x="-80%" y="-80%" width="260%" height="260%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <path id="spark" d="M0 -15 Q1 -1 16 0 Q1 1 0 15 Q-1 1 -16 0 Q-1 -1 0 -15Z" fill="#fff"/>
+    <path id="cross" fill="none" stroke="currentColor" d="M-6 0H6M0 -6V6"/>
+  </defs>
+  <rect width="800" height="400" fill="url(#sky)"/>
+  <g fill="#99ffde">
+    <circle cx="257" cy="322" r="0.5" opacity="0.22"/>
+    <circle cx="307" cy="328" r="1.96" opacity="0.58"/>
+    <circle cx="35" cy="308" r="0.51" opacity="0.79"/>
+    <circle cx="632" cy="201" r="0.51" opacity="0.35"/>
+    <circle cx="315" cy="307" r="0.5" opacity="0.49"/>
+    <circle cx="317" cy="2" r="0.5" opacity="0.59"/>
+    <circle cx="450" cy="178" r="1.02" opacity="0.71"/>
+    <circle cx="60" cy="394" r="0.56" opacity="0.71"/>
+    <circle cx="291" cy="128" r="0.51" opacity="0.54"/>
+    <circle cx="94" cy="56" r="0.63" opacity="0.57"/>
+    <circle cx="601" cy="85" r="0.89" opacity="0.24"/>
+    <circle cx="440" cy="172" r="0.94" opacity="0.45"/>
+    <circle cx="401" cy="348" r="1.46" opacity="0.35"/>
+    <circle cx="444" cy="16" r="1.86" opacity="0.35"/>
+    <circle cx="400" cy="85" r="1.24" opacity="0.31"/>
+    <circle cx="603" cy="32" r="0.9" opacity="0.3"/>
+    <circle cx="287" cy="85" r="0.58" opacity="0.66"/>
+    <circle cx="526" cy="273" r="1.08" opacity="0.57"/>
+    <circle cx="439" cy="304" r="1.06" opacity="0.53"/>
+    <circle cx="182" cy="97" r="1.3" opacity="0.19"/>
+    <circle cx="355" cy="49" r="1.34" opacity="0.7"/>
+    <circle cx="577" cy="377" r="0.5" opacity="0.18"/>
+    <circle cx="512" cy="41" r="0.6" opacity="0.79"/>
+    <circle cx="317" cy="59" r="0.73" opacity="0.91"/>
+    <circle cx="222" cy="288" r="1.62" opacity="0.79"/>
+    <circle cx="166" cy="25" r="0.86" opacity="0.59"/>
+    <circle cx="180" cy="216" r="1.72" opacity="0.82"/>
+    <circle cx="668" cy="295" r="0.51" opacity="0.35"/>
+    <circle cx="366" cy="4" r="1.43" opacity="0.26"/>
+    <circle cx="764" cy="380" r="0.53" opacity="0.25"/>
+    <circle cx="523" cy="64" r="0.56" opacity="0.92"/>
+    <circle cx="203" cy="155" r="0.51" opacity="0.54"/>
+    <circle cx="629" cy="284" r="0.54" opacity="0.21"/>
+    <circle cx="309" cy="65" r="1.77" opacity="0.49"/>
+    <circle cx="112" cy="136" r="0.65" opacity="0.43"/>
+    <circle cx="550" cy="321" r="0.62" opacity="0.82"/>
+    <circle cx="391" cy="334" r="0.5" opacity="0.49"/>
+    <circle cx="479" cy="29" r="0.92" opacity="0.25"/>
+    <circle cx="409" cy="347" r="1.07" opacity="0.68"/>
+    <circle cx="61" cy="294" r="0.68" opacity="0.65"/>
+    <circle cx="382" cy="162" r="1.74" opacity="0.75"/>
+    <circle cx="113" cy="395" r="0.51" opacity="0.9"/>
+    <circle cx="667" cy="399" r="0.5" opacity="0.32"/>
+    <circle cx="335" cy="278" r="0.79" opacity="0.59"/>
+    <circle cx="37" cy="367" r="0.95" opacity="0.63"/>
+    <circle cx="711" cy="136" r="1.77" opacity="0.77"/>
+    <circle cx="603" cy="396" r="0.51" opacity="0.76"/>
+    <circle cx="197" cy="267" r="0.63" opacity="0.81"/>
+    <circle cx="309" cy="33" r="1.14" opacity="0.39"/>
+    <circle cx="55" cy="352" r="0.53" opacity="0.86"/>
+    <circle cx="573" cy="248" r="0.63" opacity="0.45"/>
+    <circle cx="356" cy="229" r="1.54" opacity="0.32"/>
+    <circle cx="502" cy="246" r="1.93" opacity="0.33"/>
+    <circle cx="150" cy="387" r="0.87" opacity="0.26"/>
+    <circle cx="556" cy="323" r="0.65" opacity="0.89"/>
+    <circle cx="265" cy="293" r="0.5" opacity="0.91"/>
+    <circle cx="528" cy="396" r="0.5" opacity="0.28"/>
+    <circle cx="122" cy="137" r="0.5" opacity="0.65"/>
+    <circle cx="104" cy="147" r="1.81" opacity="0.75"/>
+    <circle cx="373" cy="341" r="0.68" opacity="0.26"/>
+    <circle cx="145" cy="269" r="1.29" opacity="0.43"/>
+    <circle cx="475" cy="50" r="0.62" opacity="0.85"/>
+    <circle cx="171" cy="224" r="0.5" opacity="0.89"/>
+    <circle cx="673" cy="282" r="1.35" opacity="0.96"/>
+    <circle cx="573" cy="34" r="0.52" opacity="0.7"/>
+    <circle cx="346" cy="4" r="0.77" opacity="0.74"/>
+    <circle cx="53" cy="152" r="0.69" opacity="0.94"/>
+    <circle cx="242" cy="373" r="0.75" opacity="0.96"/>
+    <circle cx="568" cy="222" r="0.71" opacity="0.65"/>
+    <circle cx="555" cy="313" r="0.63" opacity="0.39"/>
+  </g>
+  <g color="#99ffde" opacity=".65">
+    <use href="#cross" x="113" y="72"/>
+    <use href="#cross" x="132" y="310"/>
+    <use href="#cross" x="677" y="94"/>
+    <use href="#cross" x="715" y="321"/>
+  </g>
+  <g transform="matrix(0.66 0.31 -0.55 0.42 389 106)" stroke="#4edbd0" stroke-width="1.25" fill="none">
+    <path opacity=".13" d="M-1600 -800V800M-800 -1600H800M-1500 -800V800M-800 -1500H800M-1400 -800V800M-800 -1400H800M-1300 -800V800M-800 -1300H800M-1200 -800V800M-800 -1200H800M-1100 -800V800M-800 -1100H800M-1000 -800V800M-800 -1000H800M-900 -800V800M-800 -900H800M-800 -800V800M-800 -800H800M-700 -800V800M-800 -700H800M-600 -800V800M-800 -600H800M-500 -800V800M-800 -500H800M-400 -800V800M-800 -400H800M-300 -800V800M-800 -300H800M-200 -800V800M-800 -200H800M-100 -800V800M-800 -100H800M0 -800V800M-800 0H800M100 -800V800M-800 100H800M200 -800V800M-800 200H800M300 -800V800M-800 300H800M400 -800V800M-800 400H800M500 -800V800M-800 500H800M600 -800V800M-800 600H800M700 -800V800M-800 700H800M800 -800V800M-800 800H800M900 -800V800M-800 900H800M1000 -800V800M-800 1000H800M1100 -800V800M-800 1100H800M1200 -800V800M-800 1200H800M1300 -800V800M-800 1300H800M1400 -800V800M-800 1400H800M1500 -800V800M-800 1500H800"/>
+    <path opacity=".32" stroke-width="2" stroke-dasharray="3 9" d="M-800 0H800M0 -800V800"/>
+  </g>
+  <use href="#block" x="180" y="-81" opacity="0.51"/>
+  <use href="#block" x="488" y="-71" opacity="0.7"/>
+  <use href="#block" x="796" y="-59" opacity="0.27"/>
+  <use href="#block" x="675" y="-50" opacity="0.69"/>
+  <use href="#block" x="246" y="-46" opacity="0.52"/>
+  <use href="#block" x="554" y="-53" opacity="0.45"/>
+  <use href="#block" x="741" y="-37" opacity="0.31"/>
+  <use href="#block" x="312" y="-27" opacity="0.58"/>
+  <use href="#block" x="191" y="-8" opacity="0.52"/>
+  <use href="#block" x="499" y="3" opacity="0.7"/>
+  <use href="#block" x="378" y="9" opacity="0.66"/>
+  <use href="#block" x="-51" y="2" opacity="0.5"/>
+  <use href="#block" x="686" y="11" opacity="0.34"/>
+  <use href="#block" x="257" y="27" opacity="0.34"/>
+  <use href="#block" x="565" y="36" opacity="0.25"/>
+  <use href="#block" x="752" y="56" opacity="0.64"/>
+  <use href="#block" x="323" y="58" opacity="0.51"/>
+  <use href="#block" x="202" y="68" opacity="0.56"/>
+  <use href="#block" x="510" y="78" opacity="0.46"/>
+  <use href="#block" x="818" y="77" opacity="0.55"/>
+  <use href="#block" x="389" y="89" opacity="0.98"/>
+  <use href="#block" x="-40" y="83" opacity="0.35"/>
+  <use href="#block" x="697" y="87" opacity="0.45"/>
+  <use href="#block" x="268" y="97" opacity="0.69"/>
+  <use href="#block" x="576" y="109" opacity="0.7"/>
+  <use href="#block" x="147" y="102" opacity="0.74"/>
+  <use href="#block" x="455" y="120" opacity="0.98"/>
+  <use href="#block" x="26" y="122" opacity="0.28"/>
+  <use href="#block" x="763" y="129" opacity="0.48"/>
+  <use href="#block" x="334" y="131" opacity="0.98"/>
+  <use href="#block" x="642" y="130" opacity="0.47"/>
+  <use href="#block" x="213" y="127" opacity="0.43"/>
+  <use href="#block" x="521" y="151" opacity="0.98"/>
+  <use href="#block" x="92" y="149" opacity="0.53"/>
+  <use href="#block" x="400" y="162" opacity="0.98"/>
+  <use href="#block" x="-29" y="143" opacity="0.39"/>
+  <use href="#block" x="708" y="155" opacity="0.71"/>
+  <use href="#block" x="279" y="173" opacity="0.98"/>
+  <use href="#block" x="587" y="180" opacity="0.36"/>
+  <use href="#block" x="158" y="168" opacity="0.61"/>
+  <use href="#block" x="466" y="193" opacity="0.98"/>
+  <use href="#block" x="37" y="187" opacity="0.32"/>
+  <use href="#block" x="774" y="190" opacity="0.56"/>
+  <use href="#block" x="345" y="204" opacity="0.98"/>
+  <use href="#block" x="653" y="193" opacity="0.55"/>
+  <use href="#block" x="224" y="213" opacity="0.42"/>
+  <use href="#block" x="840" y="217" opacity="0.71"/>
+  <use href="#block" x="411" y="235" opacity="0.98"/>
+  <use href="#block" x="-18" y="219" opacity="0.7"/>
+  <use href="#block" x="719" y="244" opacity="0.36"/>
+  <use href="#block" x="290" y="243" opacity="0.31"/>
+  <use href="#block" x="598" y="235" opacity="0.57"/>
+  <use href="#block" x="169" y="257" opacity="0.42"/>
+  <use href="#block" x="48" y="266" opacity="0.33"/>
+  <use href="#block" x="785" y="272" opacity="0.43"/>
+  <use href="#block" x="664" y="283" opacity="0.59"/>
+  <use href="#block" x="235" y="282" opacity="0.61"/>
+  <use href="#block" x="543" y="291" opacity="0.4"/>
+  <use href="#block" x="422" y="291" opacity="0.69"/>
+  <use href="#block" x="-7" y="310" opacity="0.67"/>
+  <use href="#block" x="730" y="312" opacity="0.62"/>
+  <use href="#block" x="301" y="311" opacity="0.33"/>
+  <use href="#block" x="796" y="347" opacity="0.23"/>
+  <use href="#block" x="4" y="380" opacity="0.33"/>
+  <use href="#block" x="741" y="390" opacity="0.34"/>
+  <use href="#block" x="620" y="389" opacity="0.67"/>
+  <use href="#block" x="499" y="411" opacity="0.31"/>
+  <use href="#block" x="70" y="393" opacity="0.28"/>
+  <use href="#block" x="257" y="432" opacity="0.5"/>
+  <g opacity=".37" filter="url(#fog)" fill="#00ffc5">
+    <circle cx="455" cy="120" r="63"/>
+    <circle cx="279" cy="173" r="63"/>
+    <circle cx="466" cy="193" r="63"/>
+    <circle cx="345" cy="204" r="63"/>
+    <circle cx="411" cy="235" r="63"/>
+  </g>
+  <g stroke="#6ffff3" fill="none" opacity=".55">
+    <path stroke-dasharray="3 7" d="M208 65V191M649 87V255M201 341V269M579 325V218"/>
+    <path d="M129 20V111M699 186V285M369 37V121M516 22V101M189 236V168"/>
+  </g>
+  <use href="#active" x="455" y="58"/>
+  <use href="#active" x="279" y="111"/>
+  <use href="#active" x="466" y="131"/>
+  <use href="#active" x="345" y="142"/>
+  <use href="#active" x="411" y="173"/>
+  <g transform="translate(454 58) scale(0.69)">
+    <circle r="10" filter="url(#glow)" fill="#aeffe9"/>
+    <use href="#spark"/>
+  </g>
+  <g transform="translate(229 149) scale(0.96)">
+    <circle r="10" filter="url(#glow)" fill="#b6ffff"/>
+    <use href="#spark"/>
+  </g>
+  <g transform="translate(422 254) scale(0.6)">
+    <circle r="10" filter="url(#glow)" fill="#b6ffff"/>
+    <use href="#spark"/>
+  </g>
+</svg>
