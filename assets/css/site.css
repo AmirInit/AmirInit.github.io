@@ -224,9 +224,6 @@ figcaption button.circle { width: 36px; height: 36px; font-size: 13px; border-co
   line-height: 1.8;
   text-wrap: pretty;
 }
-.portrait a { color: var(--accent); text-decoration: underline; text-underline-offset: .24em; text-decoration-thickness: 1px }
-.portrait a:hover { color: var(--ink) }
-.portrait bdi { margin-inline: .15em; color: var(--ink); font-family: Tahoma, sans-serif; font-size: 1.07em; white-space: nowrap }
 .portrait .persian-name {
   font: clamp(25px, 2.15vw, 32px)/2.3 Nastaliq, serif;
   width: fit-content;
@@ -470,10 +467,11 @@ h3 + p { padding: 11px 0 25px; color: var(--text); font-size: 15px; line-height:
 .press-language label:hover { color: var(--ink) }
 .press-language label:has(:checked) { background: var(--solid); color: var(--button-text) }
 .press-language label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px }
+.press-list li { padding-block: 25px }
 .press-list li + li { border-top: 1px solid var(--line) }
-.press-list a { display: flex; gap: 32px; align-items: center; padding-block: 25px }
-.press-list li:first-child a { padding-top: 4px }
-.press-list li:last-child a { padding-bottom: 4px }
+.press-list li:first-child { padding-top: 4px }
+.press-list li:last-child { padding-bottom: 4px }
+.press-list a { display: flex; gap: 32px; align-items: center }
 .press-list span { flex: 1; min-width: 0 }
 .press-list small {
   display: flex;
@@ -488,6 +486,15 @@ h3 + p { padding: 11px 0 25px; color: var(--text); font-size: 15px; line-height:
 .press-list time { color: var(--muted); white-space: nowrap; font: 12px/1.5 var(--mono) }
 .press-list strong { display: block; margin-top: 7px; font-size: clamp(17px, 1.45vw, 21px); font-weight: 610; line-height: 1.45; letter-spacing: -.025em; text-wrap: pretty }
 .press-list .icon { color: var(--text); font-size: 19px; transition: translate .18s }
+.press-related { display: flex; flex-wrap: wrap; gap: 2px 24px; margin-top: 6px }
+.press-related a {
+  min-height: 34px;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 580;
+  color: var(--text);
+}
+.press-related .icon { font-size: 14px }
 .press-list a:is(:hover, :focus-visible) { color: var(--accent) }
 .press-list a:is(:hover, :focus-visible) .icon { color: inherit; translate: 2px -2px }
 .press [lang="fa"], .press [lang="fa"] time { font-family: Tahoma, Arial, sans-serif }
@@ -495,7 +502,7 @@ h3 + p { padding: 11px 0 25px; color: var(--text); font-size: 15px; line-height:
 .press-list [lang="fa"] small { font-size: 14px }
 @supports selector(:has(*)) {
   .press-language { display: inline-grid; grid-template-columns: 1fr 1fr }
-  .press:has([value="fa"]:checked) .press-list a { flex-direction: row-reverse }
+  .press:has([value="fa"]:checked) :is(a, .press-related) { flex-direction: row-reverse }
   .press:has([value="fa"]:checked) .press-list [lang="fa"] { display: block }
   .press:has([value="fa"]:checked) .press-list [lang="en"] { display: none }
 }
@@ -503,13 +510,16 @@ h3 + p { padding: 11px 0 25px; color: var(--text); font-size: 15px; line-height:
   .press { display: block }
   .press-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px; margin-bottom: 30px }
   .press-language { margin: 0 }
-  .press-list a { gap: 14px; padding-block: 21px }
+  .press-list li { padding-block: 21px }
+  .press-list li > a { gap: 14px }
   .press-language label { padding-inline: 12px }
 }
 @media (max-width: 520px) {
   .press-list small { display: block }
   .press-list time { display: block; margin-top: 4px }
-  .press-list .icon { align-self: flex-start }
+  .press-list li > a .icon { align-self: flex-start }
+  .press-related { flex-direction: column; align-items: flex-start }
+  .press:has([value="fa"]:checked) .press-related { flex-direction: column; align-items: flex-end }
 }
 
 .contact { padding-block: 88px; text-align: center; background: radial-gradient(ellipse at 50% 50%, #8266ff13, transparent 72%) }

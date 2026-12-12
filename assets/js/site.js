@@ -196,15 +196,16 @@
     link.addEventListener('click', () => { input.checked = true; });
   }
   addCommand('Research', '#research', 'publications articles');
-  addCommand('Only two hours', $('.portrait a'), 'Persian sentiment example');
   addCommand('Experience & education', '#resume', 'résumé resume Deep Nex Arka');
   addCommand('Recognition', '#recognition', 'awards CTF Khwarizmi');
   addCommand('Public projects', '#work', 'software open source');
   addCommand('In the media', '#press', 'press news interviews coverage رسانه اخبار مصاحبه');
   for (const story of document.querySelectorAll('.press-list a')) {
-    const source = story.querySelector('small').textContent.split(' · ')[0];
-    const headline = story.querySelector('strong').textContent;
-    addCommand(source + ' — ' + headline, story, story.textContent);
+    const title = story.querySelector('strong');
+    const label = title
+      ? story.querySelector('small').textContent.split(' · ')[0] + ' — ' + title.textContent
+      : story.querySelector('[lang="en"]').textContent;
+    addCommand(label, story, story.textContent);
   }
   addCommand('Download CV', $('.actions [download]'), 'résumé resume pdf');
   addCommand('Get in touch', '#contact', 'email contact');

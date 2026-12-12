@@ -4,7 +4,7 @@
 
 [![Amir Parsa Rabiei and a trefoil knot drawn with blue and violet filaments](assets/img/og.png)](https://amirinit.github.io/)
 
-The [About section](https://amirinit.github.io/#about) pairs five influences with five questions. The star map is symbolic. You can use the arrow keys to select a star, even with JavaScript off. The [interactive language note](blog/posts/only-two-hours.html) uses original examples to show how the same Persian phrase changes meaning with context.
+The [About section](https://amirinit.github.io/#about) pairs five influences with five questions. The star map is symbolic. You can use the arrow keys to select a star, even with JavaScript off.
 
 The portfolio runs on GitHub Pages as static HTML, CSS and JavaScript. Projects, publications, contact details and the CV remain accessible with JavaScript disabled. Press **Ctrl K** or **⌘ K** to search the site.
 
