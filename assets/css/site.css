@@ -205,6 +205,175 @@ figcaption button.circle { width: 36px; height: 36px; font-size: 13px; border-co
 #figure-label span:first-child { color: var(--accent) }
 #figure-label b { display: block; width: 26px; height: 1px; background: var(--stroke) }
 
+@font-face {
+  font-family: Nastaliq;
+  src: url(../fonts/nastaliq.woff2) format("woff2");
+  font-display: swap;
+}
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+  align-items: center;
+  column-gap: 8%;
+  row-gap: 42px;
+}
+.portrait p {
+  margin-top: 21px;
+  color: var(--text);
+  font-size: clamp(16px, 1.25vw, 18px);
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+.portrait a { color: var(--accent); text-decoration: underline; text-underline-offset: .24em; text-decoration-thickness: 1px }
+.portrait a:hover { color: var(--ink) }
+.portrait bdi { margin-inline: .15em; color: var(--ink); font-family: Tahoma, sans-serif; font-size: 1.07em; white-space: nowrap }
+.portrait .persian-name {
+  font: clamp(25px, 2.15vw, 32px)/2.3 Nastaliq, serif;
+  width: fit-content;
+  margin-top: 16px;
+  color: var(--accent);
+}
+
+/* Radio buttons stay in the document so the constellation works without scripting. */
+.influences {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  position: relative;
+  --sky-height: clamp(220px, 18vw, 268px);
+  --light: #dbd5ff;
+}
+[data-theme="light"] .influences { --light: #513cc4 }
+.influences legend { padding: 0; float: left; margin-bottom: 10px }
+.star-hint { float: right; color: var(--muted); font-size: 12px; line-height: 1.4 }
+.constellation {
+  clear: both;
+  position: relative;
+  display: grid;
+  grid-template-rows: var(--sky-height) auto 1fr;
+}
+.sky {
+  grid-area: 1/1;
+  position: relative;
+  background: radial-gradient(ellipse at 60% 48%, #5d43bb29, transparent 63%),
+              radial-gradient(ellipse at 28% 62%, #4386ed1a, transparent 45%);
+  mask-image: radial-gradient(ellipse 66% 64%, black 57%, transparent 92%);
+  pointer-events: none;
+}
+.sky svg, .sky canvas { position: absolute; inset: 0; width: 100%; height: 100% }
+[data-theme="light"] .sky canvas { filter: invert(1) hue-rotate(180deg); opacity: .56 }
+.sky svg { fill: none; stroke: var(--accent); stroke-width: 1 }
+.sky .graticule { opacity: .13; stroke-width: .8 }
+.orbit { opacity: .32; stroke-dasharray: 3 6 }
+.asterism { opacity: .6 }
+.star { display: contents }
+.star input, .star label {
+  position: absolute;
+  grid-area: 1 / 1;
+  left: var(--x);
+  top: calc(var(--sky-height) * var(--y));
+  translate: -50% -50%;
+}
+.star input { margin: 0; width: 1px; height: 1px; opacity: 0 }
+.star label {
+  width: max-content;
+  font-size: clamp(12px, .99vw, 14px);
+  line-height: 20px;
+  font-weight: 570;
+  cursor: pointer;
+  padding: 3px 4px 27px;
+  translate: -50% -76%;
+  color: var(--text);
+  text-shadow: 0 1px 5px var(--bg), 0 0 8px var(--bg);
+  border-radius: 6px;
+  transition: color .18s;
+}
+.star.below label { padding: 27px 4px 3px; translate: -50% -24% }
+.star input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 3px }
+.star label::before, .star label::after {
+  content: "";
+  position: absolute;
+  top: 76%; left: 50%;
+  translate: -50% -50%;
+  border-radius: 50%;
+}
+.star.below label::before, .star.below label::after { top: 24% }
+.star label::before {
+  width: 6px; height: 6px;
+  background: var(--ink);
+  box-shadow: 0 0 3px 1px var(--light), 0 0 11px 3px #8e84ff, 0 0 24px 6px #795cff66;
+  transition: transform .24s;
+}
+.star label::after {
+  width: 22px; height: 22px;
+  border: 1px solid var(--light);
+  opacity: 0; transform: scale(.5);
+  transition: transform .25s, opacity .25s;
+}
+.star input:checked + label, .star label:hover { color: var(--ink) }
+.star input:checked + label { font-weight: 760 }
+.star input:checked + label::before { transform: scale(1.35) }
+.star label:hover::after, .star input:checked + label::after { opacity: .72; transform: scale(1) }
+.constellation .category { grid-area: 2/1; margin: 12px 0 }
+.star p {
+  grid-area: 3/1;
+  visibility: hidden;
+  opacity: 0;
+  font-size: clamp(18px, 1.5vw, 22px);
+  line-height: 1.46;
+  font-weight: 540;
+  letter-spacing: -.025em;
+  text-wrap: pretty;
+}
+.star input:checked ~ p { visibility: visible; opacity: 1; transition: opacity .32s }
+
+/* Preserve the illustrated archive for readers who want the code. */
+.software { border-top: 1px solid var(--line) }
+.software summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  list-style: none;
+  padding-block: 27px;
+  font-size: clamp(19px, 1.55vw, 22px);
+  font-weight: 590;
+  letter-spacing: -.03em;
+}
+.software summary::-webkit-details-marker { display: none }
+.software summary:hover { color: var(--accent) }
+.software summary span { display: grid; width: 32px; height: 32px; place-content: center; border: 1px solid var(--stroke); border-radius: 50% }
+.software summary span::before, .software summary span::after {
+  content: "";
+  grid-area: 1/1;
+  width: 13px;
+  height: 1.5px;
+  background: var(--accent);
+}
+.software summary span::after { transform: rotate(90deg); transition: transform .2s }
+.software[open] summary span::after { transform: none }
+.software > .jump { margin-block: 24px 46px }
+@media (max-width: 1100px) {
+  .about { column-gap: 5%; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr) }
+}
+@media (max-width: 870px) {
+  .about { grid-template-columns: 1fr }
+  .influences { --sky-height: clamp(220px, 42vw, 268px) }
+  .star label { font-size: 14px }
+}
+@media (max-width: 490px) {
+  .star label { font-size: clamp(10px, 3.08vw, 13px); padding-inline: 1px }
+  .star-hint { font-size: 11px }
+  .constellation .category { margin: 2px 0 10px }
+  .influences { --sky-height: 208px }
+}
+@media print {
+  .sky, .star-hint { display: none }
+  .star label, .star p { position: static; translate: none; padding: 0 !important; visibility: visible; opacity: 1 }
+  .star label::before, .star label::after { display: none }
+  .constellation { display: block }
+}
+
 /* Work and publications */
 .section { border-top: 1px solid var(--line); padding-block: clamp(42px, 3.6vw, 60px) clamp(64px, 6vw, 100px) }
 .section-head { justify-content: space-between; margin-bottom: 29px; gap: 20px }

@@ -4,6 +4,8 @@
 
 [![Amir Parsa Rabiei and a trefoil knot drawn with blue and violet filaments](assets/img/og.png)](https://amirinit.github.io/)
 
+The [About section](https://amirinit.github.io/#about) pairs five influences with five questions. The star map is symbolic. You can use the arrow keys to select a star, even with JavaScript off. The [interactive language note](blog/posts/only-two-hours.html) uses original examples to show how the same Persian phrase changes meaning with context.
+
 The portfolio runs on GitHub Pages as static HTML, CSS and JavaScript. Projects, publications, contact details and the CV remain accessible with JavaScript disabled. Press **Ctrl K** or **⌘ K** to search the site.
 
 ## The figures
@@ -21,4 +23,4 @@ Run `python3 -m http.server 8000` from the repository root and open [localhost](
 - Edit [resume/resume.typ](resume/resume.typ) and preview with `typst compile resume/resume.typ assets/resume.pdf`. The existing Actions workflow rebuilds the PDF when the résumé source changes on main.
 - Check dark and light themes, the narrow navigation menu, keyboard controls, direct fragment links and the CV download. The audio track should stay unloaded until playback starts.
 
-Manrope and DM Mono are hosted locally. Their SIL Open Font Licenses are in [assets/fonts](assets/fonts).
+Manrope, DM Mono and a text-specific subset of Noto Nastaliq Urdu are hosted locally. If the Persian copy changes, regenerate the Nastaliq subset for the new characters. Their SIL Open Font Licenses are in [assets/fonts](assets/fonts).

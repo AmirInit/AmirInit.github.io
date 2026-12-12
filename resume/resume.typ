@@ -53,33 +53,25 @@
   ],
 )
 
+#v(17pt)
+I’m a software engineering student with experience in AI consulting and security operations. My research explores how models interpret Persian product reviews, recognize faces from partial images and predict service quality in mobile networks.
+
+= Selected research
+#entry([*BERTCaps: BERT Capsule for Persian Multi-Domain Sentiment Analysis*], [#link(bert)[arXiv] · #link(bert-rg)[ResearchGate]], body: [
+  Co-authored a 2024 study combining BERT and capsule networks. On Persian reviews from Digikala, the model identified positive or negative sentiment with 97.12% accuracy and classified reviews into ten product categories with 85.09% accuracy.
+])
+#entry([*A Survey of Generative Adversarial Network on Next Generation Network*], link(gan)[ResearchGate], body: [
+  Co-authored a survey of generative adversarial networks for prediction and classification in 4G, 5G and 6G networks. Compared the metrics used to predict quality of service across generations.
+])
+#entry([*Deep Face Identification Using Incomplete Facial Data*], link(paper)[Paper record], body: [
+  Tested how well VGG-Face features support recognition from partial, rotated and zoomed images. Combining facial regions improved recognition compared with using one region at a time. International Congress of Science and Engineering, Japan. Title translated from Persian.
+])
+
 = Experience
 #entry([*AI Consultant* · Deep Nex], [1402–1403 SH / approx. 2023–2025])
 #entry([*SOC Engineer* · Arka, Security Operations Center], [1401 SH / approx. 2022–2023])
 #v(12pt)
 #text(size: 8.5pt, fill: muted)[SH denotes Solar Hijri calendar years. Gregorian years indicate the approximate calendar span, not exact employment dates.]
-
-= Selected projects
-#entry([*ChatArchive* · Browser extension], link(archive)[GitHub], body: [
-  Built a browser extension for reviewing and redacting AI chats locally. It exports Markdown and JSON, verifies ZIP archives on the device and can save to a private GitHub repository.
-])
-#entry([*Windscribe* · Browser extension performance], link(windscribe)[Pull request \#8], body: [
-  Proposed a patch to stop redundant Redux broadcasts to browser tabs. In an isolated Vivaldi test with 1,000 tabs, three updates opened 3,000 message channels before the patch and zero after.
-])
-#entry([*Life Observatory* · Computational art], [#link(life)[GitHub] · #link(lab)[Live demo]], body: [
-  Built a Python tool that turns a GitHub contribution calendar into a starting grid for Conway’s Game of Life. The interactive JavaScript demo tracks population changes and detects repeating patterns.
-])
-
-= Selected research
-#entry([*BERTCaps: BERT Capsule for Persian Multi-Domain Sentiment Analysis*], [#link(bert)[arXiv] · #link(bert-rg)[ResearchGate]], body: [
-  Co-authored a 2024 study combining BERT and capsule networks. On Persian Digikala reviews, the model achieved 97.12% accuracy for sentiment classification and 85.09% for domain classification.
-])
-#entry([*A Survey of Generative Adversarial Network on Next Generation Network*], link(gan)[ResearchGate], body: [
-  Reviewed how researchers use generative adversarial networks for prediction and classification in 4G, 5G and 6G networks. Compared the metrics used to predict quality of service across generations.
-])
-#entry([*Deep Face Identification Using Incomplete Facial Data*], link(paper)[Paper record], body: [
-  Tested how well VGG-Face features support recognition from partial, rotated and zoomed images. International Congress of Science and Engineering, Japan. Title translated from Persian.
-])
 
 = Recognition & media
 #entry([*First place, IRAN CTF* · National cybersecurity competition, 1402 SH], link(isca)[ISCA News])
@@ -92,3 +84,16 @@
 *Tools* · Python, Rust, Linux, containers
 #v(12pt)
 *Focus* · Machine learning, security operations, quantitative finance
+
+= Selected software
+#block[
+  #set text(size: 10pt)
+  #grid(columns: (auto, 1fr), column-gutter: 13pt, row-gutter: 10pt,
+    link(archive)[*ChatArchive*],
+    [Built a browser extension for reviewing, redacting and exporting AI chats locally.],
+    link(windscribe)[*Windscribe PR \#8*],
+    [Proposed a fix for redundant Redux broadcasts. In an isolated Vivaldi test with 1,000 tabs, three updates opened 3,000 message channels before the patch and zero after.],
+    link(life)[*Life Observatory*],
+    [Turned GitHub activity into an interactive #link(lab)[simulation of Conway’s Game of Life].],
+  )
+]

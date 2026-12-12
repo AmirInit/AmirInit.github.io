@@ -1,6 +1,6 @@
 # Journal
 
-The index links directly to technical notes already published on GitHub. It also supports local articles without a build step.
+The index includes an interactive language example and technical notes published on GitHub. Local articles work without a build step.
 
 1. Copy `blog/post-template.html` to `blog/posts/your-post-slug.html`.
 2. Replace the title, description, date, introduction and article body. Remove the `noindex` meta tag in the copy before publishing. Use `<html lang="fa" dir="rtl">` for Persian writing.

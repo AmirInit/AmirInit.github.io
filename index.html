@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Amir Parsa Rabiei — AI Researcher &amp; Security Engineer</title>
-  <meta name="description" content="Amir Parsa Rabiei researches Persian language models and builds privacy tools for the browser. Explore selected projects, publications and his CV.">
+  <meta name="description" content="Amir Parsa Rabiei studies how AI interprets Persian. Explore his research, background in security engineering and interest in quantitative finance.">
   <meta name="theme-color" content="#090a10">
   <link rel="canonical" href="https://amirinit.github.io/">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -12,11 +12,11 @@
   <meta property="og:title" content="Amir Parsa Rabiei — AI Researcher &amp; Security Engineer">
   <meta property="og:type" content="profile">
   <meta property="og:url" content="https://amirinit.github.io/">
-  <meta property="og:description" content="Browser privacy, software performance and machine learning for Persian. Selected projects, research and CV.">
+  <meta property="og:description" content="Research on Persian language, experience in cybersecurity and an interest in patterns in financial markets.">
   <meta property="og:image" content="https://amirinit.github.io/assets/img/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Amir Parsa Rabiei and an interactive trefoil knot made of light">
+  <meta property="og:image:alt" content="Amir Parsa Rabiei and a trefoil knot made of light">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
     {
@@ -26,7 +26,7 @@
       "alternateName": "AmirInit",
       "url": "https://amirinit.github.io/",
       "sameAs": ["https://github.com/AmirInit", "https://www.researchgate.net/profile/Amirparsa-Rabiei"],
-      "knowsAbout": ["Natural language processing", "Security operations", "Browser extensions"]
+      "knowsAbout": ["Natural language processing", "Security operations", "Browser extensions", "Quantitative finance"]
     }
   </script>
   <script src="assets/js/theme.js"></script>
@@ -41,7 +41,7 @@
       <a class="brand" href="#top" aria-label="AmirInit home"><img src="assets/img/mark.svg" width="38" height="35" alt="">AmirInit</a>
       <nav class="navigation" id="navigation" aria-label="Main">
         <a href="#top" aria-current="location">Home</a>
-        <a href="#work">Work</a>
+        <a href="#about">About</a>
         <a href="#research">Research</a>
         <a href="#resume">Experience</a>
         <a href="blog/">Journal</a>
@@ -73,9 +73,9 @@
       <div class="intro">
         <p class="eyebrow"><span aria-hidden="true"></span>AI Researcher &amp; Security Engineer</p>
         <h1 id="name">Amir Parsa<br>Rabiei<span>.</span></h1>
-        <p class="bio">I study how AI understands Persian and build browser tools that put privacy and performance first.</p>
+        <p class="bio">I look for patterns in language, code and markets. I’m just as curious about the ones that fool us.</p>
         <div class="actions">
-          <a class="button primary" href="#work">View my work <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#down"/></svg></a>
+          <a class="button primary" href="#about">More about me <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#down"/></svg></a>
           <a class="button" href="assets/resume.pdf" download="Amir-Parsa-Rabiei-CV.pdf">Download CV <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#download"/></svg></a>
         </div>
       </div>
@@ -94,48 +94,57 @@
       </figure>
     </section>
 
-    <section class="section wrap" id="work" aria-labelledby="work-heading">
-      <div class="section-head">
-        <h2 id="work-heading">Selected work</h2>
-        <a class="jump" href="https://github.com/AmirInit?tab=repositories" target="_blank" rel="noopener noreferrer">More on GitHub <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
+    <section class="section wrap about" id="about" aria-labelledby="about-heading">
+      <div class="portrait">
+        <h2 id="about-heading">About me</h2>
+        <p>I study software engineering in Hamadan, Iran. I’ve worked in security operations and AI consulting. One of my favorite research questions comes from my own language, Persian.</p>
+        <p>Take <bdi lang="fa" dir="rtl">فقط دو ساعت</bdi> (“only two hours”). That could be praise for a delivery service or a complaint about a laptop battery. <a href="blog/posts/only-two-hours.html">How can we tell the difference?</a></p>
+        <p class="persian-name" lang="fa" dir="rtl">امیرپارسا ربیعی</p>
       </div>
-      <div class="projects">
-        <article class="project" id="archive">
-          <div class="cover"><img src="assets/img/work/archive.svg" alt="" width="800" height="400"></div>
-          <div class="project-body">
-            <p class="category">Browser extension</p>
-            <h3>ChatArchive</h3>
-            <p>I built a browser extension for reviewing and redacting AI chats locally. It exports Markdown, JSON and verified ZIP archives.</p>
-            <div class="links">
-              <a class="project-main" href="https://github.com/AmirInit/ChatArchive-Extension" target="_blank" rel="noopener noreferrer" aria-label="ChatArchive — View repository">View repository <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
-              <a href="https://github.com/AmirInit/ChatArchive-Extension/releases" target="_blank" rel="noopener noreferrer" aria-label="ChatArchive — Releases">Releases <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
-            </div>
+
+      <fieldset class="influences" id="influences">
+        <legend class="category">My influences</legend>
+        <span class="star-hint">Select a star</span>
+        <div class="constellation">
+          <div class="sky" aria-hidden="true">
+            <canvas width="1320" height="520"></canvas>
+            <svg viewBox="0 0 600 240" preserveAspectRatio="none">
+              <g class="graticule">
+                <path d="M-20 27Q270 165 620 0M-20 88Q270 221 620 72M-20 146Q270 282 620 135M-20 208Q270 340 620 196"/>
+                <path d="M30 -20L-45 245M123 -20L67 245M213 -20L180 245M305 -20L298 245M390 -20L415 245M481 -20L529 245M565 -20L638 245"/>
+              </g>
+              <path class="orbit" d="M-20 202Q248 148 620 6"/>
+              <path class="asterism" d="M66 103.2L174 160.8 288 57.6 396 141.6 522 79.2"/>
+            </svg>
           </div>
-        </article>
-        <article class="project" id="wind">
-          <div class="cover"><img src="assets/img/work/wind.svg" alt="" width="800" height="400"></div>
-          <div class="project-body">
-            <p class="category">Performance</p>
-            <h3>Windscribe</h3>
-            <p>I traced browser lag to redundant tab messages. In a 1,000-tab Vivaldi test, my proposed patch cut channel openings from 3,000 to zero across three updates.</p>
-            <div class="links">
-              <a class="project-main" href="https://github.com/Windscribe/browser-extension-mv3/pull/8" target="_blank" rel="noopener noreferrer" aria-label="Windscribe — View pull request">View pull request <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
-            </div>
+          <p class="category">Questions I ask myself</p>
+          <div class="star" style="--x:11%; --y:.43">
+            <input id="turing" type="radio" name="influence" aria-describedby="turing-question">
+            <label for="turing">Alan Turing</label>
+            <p id="turing-question">When a machine gets the answer right, how can I tell what it actually learned?</p>
           </div>
-        </article>
-        <article class="project" id="life">
-          <div class="cover"><img src="assets/img/work/life.svg" alt="" width="800" height="400"></div>
-          <div class="project-body">
-            <p class="category">Computational art</p>
-            <h3>Life Observatory</h3>
-            <p>I turned my GitHub contribution calendar into a simulation of Conway’s Game of Life. Each active day starts as a living cell.</p>
-            <div class="links">
-              <a class="project-main" href="https://amirinit.github.io/Amirinit/" target="_blank" rel="noopener noreferrer" aria-label="Life Observatory — Launch demo">Launch demo <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
-              <a href="https://github.com/AmirInit/Amirinit" target="_blank" rel="noopener noreferrer" aria-label="Life Observatory — Source">Source <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
-            </div>
+          <div class="star below" style="--x:29%; --y:.67">
+            <input id="von-neumann" type="radio" name="influence" aria-describedby="von-neumann-question">
+            <label for="von-neumann">John von Neumann</label>
+            <p id="von-neumann-question">How much complexity can I get from a handful of simple rules?</p>
           </div>
-        </article>
-      </div>
+          <div class="star" style="--x:48%; --y:.24">
+            <input id="mirzakhani" type="radio" name="influence" aria-describedby="mirzakhani-question" checked>
+            <label for="mirzakhani">Maryam Mirzakhani</label>
+            <p id="mirzakhani-question">What might I notice if I drew the problem and looked at it from another angle?</p>
+          </div>
+          <div class="star below" style="--x:66%; --y:.59">
+            <input id="simons" type="radio" name="influence" aria-describedby="simons-question">
+            <label for="simons">Jim Simons</label>
+            <p id="simons-question">Would this pattern hold up in a year of market data I’ve never seen?</p>
+          </div>
+          <div class="star" style="--x:87%; --y:.33">
+            <input id="sagan" type="radio" name="influence" aria-describedby="sagan-question">
+            <label for="sagan">Carl Sagan</label>
+            <p id="sagan-question">Can I explain a discovery to a friend and still be honest about what we don’t know?</p>
+          </div>
+        </div>
+      </fieldset>
     </section>
 
     <section class="section wrap" id="research" aria-labelledby="research-heading">
@@ -147,10 +156,11 @@
         <p class="category">Language models</p>
         <div>
           <h3>BERTCaps: BERT Capsule for Persian Multi-Domain Sentiment Analysis</h3>
-          <p>Can a model recognize sentiment across different product categories? We combined BERT with capsule networks and tested it on Persian reviews across ten Digikala categories. Accuracy reached 97.12% for sentiment and 85.09% for category.</p>
+          <p>We combined BERT with capsule networks to classify Persian reviews across ten Digikala product categories. The model identified positive or negative sentiment with 97.12% accuracy and the product category with 85.09% accuracy.</p>
           <div class="links">
             <a href="https://arxiv.org/abs/2412.05591" target="_blank" rel="noopener noreferrer">arXiv <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
             <a href="https://www.researchgate.net/publication/386140009_BERTCaps_BERT_Capsule_for_Persian_Multi-Domain_Sentiment_Analysis" target="_blank" rel="noopener noreferrer">ResearchGate <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
+            <a href="blog/posts/only-two-hours.html">Try an example <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#arrow"/></svg></a>
             <a href="assets/bertcaps.bib" download>BibTeX <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#download"/></svg></a>
           </div>
         </div>
@@ -194,9 +204,51 @@
       </section>
     </div>
 
+    <details class="wrap software" id="work">
+      <summary>Public projects <span aria-hidden="true"></span></summary>
+      <div class="projects">
+        <article class="project" id="archive">
+          <div class="cover"><img loading="lazy" src="assets/img/work/archive.svg" alt="" width="800" height="400"></div>
+          <div class="project-body">
+            <p class="category">Browser extension</p>
+            <h3>ChatArchive</h3>
+            <p>I built a browser extension for reviewing and redacting AI chats locally. It exports Markdown, JSON and verified ZIP archives.</p>
+            <div class="links">
+              <a class="project-main" href="https://github.com/AmirInit/ChatArchive-Extension" target="_blank" rel="noopener noreferrer" aria-label="ChatArchive — View repository">View repository <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
+              <a href="https://github.com/AmirInit/ChatArchive-Extension/releases" target="_blank" rel="noopener noreferrer" aria-label="ChatArchive — Releases">Releases <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
+            </div>
+          </div>
+        </article>
+        <article class="project" id="wind">
+          <div class="cover"><img loading="lazy" src="assets/img/work/wind.svg" alt="" width="800" height="400"></div>
+          <div class="project-body">
+            <p class="category">Performance</p>
+            <h3>Windscribe</h3>
+            <p>I traced browser lag to redundant tab messages. In a 1,000-tab Vivaldi test, my proposed patch cut channel openings from 3,000 to zero across three updates.</p>
+            <div class="links">
+              <a class="project-main" href="https://github.com/Windscribe/browser-extension-mv3/pull/8" target="_blank" rel="noopener noreferrer" aria-label="Windscribe — View pull request">View pull request <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
+            </div>
+          </div>
+        </article>
+        <article class="project" id="life">
+          <div class="cover"><img loading="lazy" src="assets/img/work/life.svg" alt="" width="800" height="400"></div>
+          <div class="project-body">
+            <p class="category">Computational art</p>
+            <h3>Life Observatory</h3>
+            <p>I turned my GitHub contribution calendar into a simulation of Conway’s Game of Life. Each active day starts as a living cell.</p>
+            <div class="links">
+              <a class="project-main" href="https://amirinit.github.io/Amirinit/" target="_blank" rel="noopener noreferrer" aria-label="Life Observatory — Launch demo">Launch demo <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
+              <a href="https://github.com/AmirInit/Amirinit" target="_blank" rel="noopener noreferrer" aria-label="Life Observatory — Source">Source <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
+            </div>
+          </div>
+        </article>
+      </div>
+      <a class="jump" href="https://github.com/AmirInit?tab=repositories" target="_blank" rel="noopener noreferrer">More on GitHub <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
+    </details>
+
     <section class="wrap section contact" id="contact" aria-labelledby="contact-heading">
       <h2 id="contact-heading">Get in touch<span>.</span></h2>
-      <p class="contact-topics">I’m interested in machine learning, browser security and quantitative finance.</p>
+      <p class="contact-topics">Have a question about a paper or an idea for a collaboration? I’d love to hear from you.</p>
       <div class="email">
         <a href="mailto:amirparsarabii@gmail.com" id="email">amirparsarabii@gmail.com</a>
         <button type="button" class="icon-button circle" data-copy="email" aria-label="Copy email address" title="Copy email address" hidden><svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#copy"/></svg></button>
@@ -213,6 +265,7 @@
 
   <footer class="wrap footer">
     <span>© 2026 Amir Parsa Rabiei</span>
+    <a href="#work">Projects</a>
     <a href="blog/">Journal</a>
     <details class="support">
       <summary>Support with Monero</summary>
@@ -233,7 +286,7 @@
       <h2 id="command-title">Quick links</h2>
       <form method="dialog"><button type="submit" class="icon-button" aria-label="Close quick links"><svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#close"/></svg></button></form>
     </div>
-    <input type="search" aria-label="Search projects, papers and links" placeholder="Search projects, papers and links…" autocomplete="off">
+    <input type="search" aria-label="Search research, people and links" placeholder="Search research, people and links…" autocomplete="off">
     <ul></ul>
     <p role="status" hidden>No matches. Try another name.</p>
   </dialog>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a10">
+  <meta name="description" content="Does “only two hours” sound good or bad? Change the context of a short Persian review to explore how sentiment depends on expectations.">
+  <link rel="canonical" href="https://amirinit.github.io/blog/posts/only-two-hours.html">
+  <meta property="og:title" content="Only two hours — Amir Parsa Rabiei">
+  <meta property="og:description" content="Try reading the same three Persian words in two different reviews.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://amirinit.github.io/blog/posts/only-two-hours.html">
+  <meta property="og:image" content="https://amirinit.github.io/assets/img/og.png">
+  <title>Only two hours — Amir Parsa Rabiei</title>
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <script src="../../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/review.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="brand" href="../../" aria-label="AmirInit home"><img src="../../assets/img/mark.svg" width="38" height="35" alt="">AmirInit</a>
+      <a class="jump" href="../">← Journal</a>
+    </div>
+  </header>
+  <main class="wrap journal" id="main">
+    <article>
+      <header>
+        <p class="eyebrow"><span aria-hidden="true"></span>Persian sentiment analysis</p>
+        <h1>Only two hours<span>.</span></h1>
+        <p class="bio">A reviewer writes three words in Persian. Are they pleased or disappointed? Change the context and see how you read them.</p>
+      </header>
+
+      <fieldset class="example">
+        <legend>Review context</legend>
+        <input id="alone" type="radio" name="context" aria-describedby="fragment" checked>
+        <label for="alone">On its own</label>
+        <input id="order" type="radio" name="context" aria-describedby="delivery">
+        <label for="order">Delivery</label>
+        <input id="laptop" type="radio" name="context" aria-describedby="battery">
+        <label for="laptop">Battery life</label>
+        <div class="readings">
+          <div id="fragment">
+            <p lang="fa" dir="rtl"><em>فقط دو ساعت</em></p>
+            <p>Only two hours.</p>
+            <p>Two hours is short for some things and long for others. What was the reviewer expecting?</p>
+          </div>
+          <div id="delivery">
+            <p lang="fa" dir="rtl">سفارشم <em>فقط دو ساعت</em> بعد رسید.</p>
+            <p>My order arrived only two hours later.</p>
+            <p>If the buyer expected a two-day wait, this sounds like praise. The order arrived much sooner than they thought.</p>
+          </div>
+          <div id="battery">
+            <p lang="fa" dir="rtl">باتری لپ‌تاپ <em>فقط دو ساعت</em> دوام آورد.</p>
+            <p>The laptop battery lasted only two hours.</p>
+            <p>If the buyer expected a full day of work on one charge, the same three words now sound like a complaint.</p>
+          </div>
+        </div>
+      </fieldset>
+      <div class="article-body">
+        <h2>One more change</h2>
+        <p>Go back to the delivery review. This time, imagine the shop promised delivery in thirty minutes. Keep every word of the review the same. Does “only” start to sound sarcastic?</p>
+        <p>That’s the part of sentiment analysis I find interesting. Even after we work out what a person is reviewing, we might still be missing what they expected.</p>
+        <h2>What we measured in BERTCaps</h2>
+        <p>My co-authors and I tested whether a model could identify the sentiment and product category of Persian reviews across ten categories on Digikala. The model achieved 97.12% accuracy on positive versus negative sentiment and 85.09% on category classification.</p>
+        <p>Those scores don’t tell us whether the model understood a buyer’s expectations. The examples above use invented reviews and show possible readings. No model runs on this page.</p>
+        <div class="links">
+          <a href="https://arxiv.org/abs/2412.05591" target="_blank" rel="noopener noreferrer">Read the paper <svg class="icon" aria-hidden="true"><use href="../../assets/img/controls.svg#out"/></svg></a>
+          <a href="../../#research">More research <svg class="icon" aria-hidden="true"><use href="../../assets/img/controls.svg#arrow"/></svg></a>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="wrap footer">
+    <span>© 2026 Amir Parsa Rabiei</span>
+    <a href="../../#about">About</a>
+    <a href="../">Journal</a>
+    <a href="../../#contact">Get in touch</a>
+  </footer>
+</body>
+</html>

@@ -53,6 +53,42 @@
   menu.hidden = false;
   $('.bar').classList.add('enhanced');
 
+  // A symbolic star chart. Render the background dust once, with a fixed seed.
+  function drawSky(canvas) {
+    const ctx = canvas?.getContext('2d');
+    if (!ctx) return;
+    let seed = 127;
+    function random() {
+      seed = Math.imul(48271, seed) >>> 0;
+      return seed / 4294967296;
+    }
+    const {width, height} = canvas;
+    const colors = ['#d3d9ff', '#85bbff', '#c2abff', '#fdf7ff'];
+    for (let i = 0; i < 9800; i++) {
+      const x = random();
+      const dust = i > 620;
+      const y = dust ? .84 - x*.7 + (random()+random()+random()-1.5)*.24 : random();
+      const r = dust ? .5+random() : .75 + 2.5*random()**6;
+      ctx.globalAlpha = dust ? .18*random() : .22 + .64*random();
+      ctx.fillStyle = colors[Math.floor(random()*colors.length)];
+      ctx.fillRect(x*width, y*height, r, r);
+    }
+  }
+  drawSky($('.sky canvas'));
+
+  // Keep old project links and results from Quick links usable while the archive is folded.
+  const software = $('#work');
+  function revealProject(hash) {
+    const target = document.getElementById(hash.slice(1));
+    if (target && software.contains(target)) software.open = true;
+  }
+  revealProject(location.hash);
+  window.addEventListener('hashchange', () => revealProject(location.hash));
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (link) revealProject(link.hash);
+  });
+
   const locations = [...nav.querySelectorAll('a[href^="#"]:not(.mobile-contact)'), $('.contact-link')].map(link => ({
     link, section: $(link.hash)
   }));
@@ -148,11 +184,19 @@
     item.append(link);
     list.append(item);
     commands.push({item, link, search: (name + ' ' + keywords).toLowerCase()});
+    return link;
   }
-  addCommand('Selected work', '#work', 'projects');
+  addCommand('About me', '#about', 'background Hamadan');
+  addCommand('My influences', '#influences', 'stars');
+  for (const input of document.querySelectorAll('.star input')) {
+    const link = addCommand(input.labels[0].textContent, '#influences', 'influence');
+    link.addEventListener('click', () => { input.checked = true; });
+  }
   addCommand('Research', '#research', 'publications articles');
+  addCommand('Only two hours', $('.portrait a'), 'Persian sentiment example');
   addCommand('Experience & education', '#resume', 'résumé resume Deep Nex Arka');
   addCommand('Recognition', '#recognition', 'awards CTF Khwarizmi');
+  addCommand('Public projects', '#work', 'software open source');
   addCommand('Download CV', $('.actions [download]'), 'résumé resume pdf');
   addCommand('Get in touch', '#contact', 'email contact');
   for (const article of document.querySelectorAll('main article')) {
