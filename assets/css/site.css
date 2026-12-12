@@ -447,8 +447,71 @@ h3 + p { padding: 11px 0 25px; color: var(--text); font-size: 15px; line-height:
 .positions small { display: block; color: var(--muted); font-size: 12px }
 .positions span, .awards small { color: var(--muted); font-weight: 500; display: block; font-size: 14px; margin-top: 5px; letter-spacing: 0 }
 .awards a .icon { color: var(--accent) }
+.awards + .jump { margin-top: 20px }
 .awards a:hover, .footer a:hover, .footer summary:hover, .footer button:hover, .email a:hover { color: var(--accent) }
 .note { font-size: 13px; color: var(--muted); margin: 0 0 17px }
+
+/* Original Persian headlines and English summaries share each source link. */
+.press { display: grid; grid-template-columns: 28% minmax(0, 1fr); gap: 4%; padding-bottom: clamp(42px, 4vw, 72px) }
+.press-language, .press-list [lang="fa"] { display: none }
+.press-language { margin-top: 22px; border: 1px solid var(--stroke); padding: 3px; border-radius: 30px }
+.press-language label {
+  position: relative;
+  padding: 8px 16px;
+  border-radius: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 20px;
+  color: var(--text);
+  text-align: center;
+  cursor: pointer;
+}
+.press-language input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer }
+.press-language label:hover { color: var(--ink) }
+.press-language label:has(:checked) { background: var(--solid); color: var(--button-text) }
+.press-language label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px }
+.press-list li + li { border-top: 1px solid var(--line) }
+.press-list a { display: flex; gap: 32px; align-items: center; padding-block: 25px }
+.press-list li:first-child a { padding-top: 4px }
+.press-list li:last-child a { padding-bottom: 4px }
+.press-list span { flex: 1; min-width: 0 }
+.press-list small {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 14px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 610;
+}
+.press-list time { color: var(--muted); white-space: nowrap; font: 12px/1.5 var(--mono) }
+.press-list strong { display: block; margin-top: 7px; font-size: clamp(17px, 1.45vw, 21px); font-weight: 610; line-height: 1.45; letter-spacing: -.025em; text-wrap: pretty }
+.press-list .icon { color: var(--text); font-size: 19px; transition: translate .18s }
+.press-list a:is(:hover, :focus-visible) { color: var(--accent) }
+.press-list a:is(:hover, :focus-visible) .icon { color: inherit; translate: 2px -2px }
+.press [lang="fa"], .press [lang="fa"] time { font-family: Tahoma, Arial, sans-serif }
+.press-list [lang="fa"] strong { letter-spacing: normal; line-height: 1.8 }
+.press-list [lang="fa"] small { font-size: 14px }
+@supports selector(:has(*)) {
+  .press-language { display: inline-grid; grid-template-columns: 1fr 1fr }
+  .press:has([value="fa"]:checked) .press-list a { flex-direction: row-reverse }
+  .press:has([value="fa"]:checked) .press-list [lang="fa"] { display: block }
+  .press:has([value="fa"]:checked) .press-list [lang="en"] { display: none }
+}
+@media (max-width: 870px) {
+  .press { display: block }
+  .press-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px; margin-bottom: 30px }
+  .press-language { margin: 0 }
+  .press-list a { gap: 14px; padding-block: 21px }
+  .press-language label { padding-inline: 12px }
+}
+@media (max-width: 520px) {
+  .press-list small { display: block }
+  .press-list time { display: block; margin-top: 4px }
+  .press-list .icon { align-self: flex-start }
+}
+
 .contact { padding-block: 88px; text-align: center; background: radial-gradient(ellipse at 50% 50%, #8266ff13, transparent 72%) }
 .contact-topics { margin: 20px auto 0; color: var(--text); max-width: 39em; text-wrap: balance }
 .contact h2 { font-size: clamp(50px, 5.5vw, 80px) }

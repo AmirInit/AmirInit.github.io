@@ -89,7 +89,10 @@
     if (link) revealProject(link.hash);
   });
 
-  const locations = [...nav.querySelectorAll('a[href^="#"]:not(.mobile-contact)'), $('.contact-link')].map(link => ({
+  const locations = [
+    ...nav.querySelectorAll('a[href^="#"]:not(.mobile-contact)'),
+    $('.footer a[href="#work"]'), $('.footer a[href="#press"]'), $('.contact-link')
+  ].filter(Boolean).map(link => ({
     link, section: $(link.hash)
   }));
   function markLocation() {
@@ -197,6 +200,12 @@
   addCommand('Experience & education', '#resume', 'résumé resume Deep Nex Arka');
   addCommand('Recognition', '#recognition', 'awards CTF Khwarizmi');
   addCommand('Public projects', '#work', 'software open source');
+  addCommand('In the media', '#press', 'press news interviews coverage رسانه اخبار مصاحبه');
+  for (const story of document.querySelectorAll('.press-list a')) {
+    const source = story.querySelector('small').textContent.split(' · ')[0];
+    const headline = story.querySelector('strong').textContent;
+    addCommand(source + ' — ' + headline, story, story.textContent);
+  }
   addCommand('Download CV', $('.actions [download]'), 'résumé resume pdf');
   addCommand('Get in touch', '#contact', 'email contact');
   for (const article of document.querySelectorAll('main article')) {

@@ -19,6 +19,7 @@ The first drawing is a trefoil knot. Drag it to rotate, or focus it and use the 
 Run `python3 -m http.server 8000` from the repository root and open [localhost](http://localhost:8000/). The site needs no package installation or build step.
 
 - Edit the project and paper articles in [index.html](index.html). Quick links use their headings and IDs.
+- Each [media entry](https://amirinit.github.io/#press) pairs a short English summary with the original Persian headline. Both point to the same source. Keep local reposts labeled separately from interviews and reports.
 - The [journal guide](blog/README.md) covers local posts. Keep [sitemap.xml](sitemap.xml) in sync with public URLs.
 - Edit [resume/resume.typ](resume/resume.typ) and preview with `typst compile resume/resume.typ assets/resume.pdf`. The existing Actions workflow rebuilds the PDF when the résumé source changes on main.
 - Check dark and light themes, the narrow navigation menu, keyboard controls, direct fragment links and the CV download. The audio track should stay unloaded until playback starts.
