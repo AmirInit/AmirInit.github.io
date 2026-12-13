@@ -16,6 +16,8 @@
     },
     {
       name: 'Figure eight', radius: .53, twist: 3, camera: [.2, -.09, .24],
+      // The outer arcs cover more distance per radian. Sample them more densely.
+      sample: t => t - .15*sin(2*t),
       curve: t => [(2 + cos(2*t))*cos(3*t), (2 + cos(2*t))*sin(3*t), sin(4*t)]
     },
     {
@@ -39,21 +41,25 @@
 
   // Cache cross sections, not finished frames. Each filament keeps the same
   // neighbours as the bundle rolls and a wave travels along the centreline.
-  function geometry({curve, radius, twist, taper}) {
+  function geometry({curve, radius, twist, taper, sample}) {
     seed = 23;
     const rings = [];
-    const points = new Float32Array(220*1600*4);
+    // Spend more of the point budget along each filament to avoid broken
+    // lines as the bundle turns, especially on the large outer loops.
+    const sections = 2560, strandCount = 132;
+    const points = new Float32Array(strandCount*sections*4);
     const strands = [];
-    for (let j = 0; j < 220; j++) {
-      const outer = j >= 150;
-      const dust = j >= 178;
+    for (let j = 0; j < strandCount; j++) {
+      const outer = j >= 100;
+      const dust = j >= 114;
       const angle = j * 2.399963;
-      const r = radius * (outer ? 1 + (dust ? .6 : .3)*random() : .75 + .25*random());
+      const r = radius * (outer ? 1 + (dust ? .46 : .25)*random() : .75 + .25*random());
       strands.push({angle, r, outer, dust, power: .32 + .75 * random()**2});
     }
     let index = 0;
-    for (let i = 0; i < 1600; i++) {
-      const t = i*tau/1600;
+    for (let i = 0; i < sections; i++) {
+      const phase = i*tau/sections;
+      const t = sample ? sample(phase) : phase;
       const [x,y,z] = curve(t);
       const [x1,y1,z1] = curve(t+.001);
       const dx = x1-x, dy = y1-y, dz = z1-z;
@@ -64,8 +70,10 @@
       for (const {angle,r,outer,dust,power} of strands) {
         if (outer && random() < (dust ? .88 : .3)) continue;
         const u = angle + twist*t + .5*sin(3*t + angle) + .4*sin(t*4);
-        const radial = (r * (1 + .12*sin(2*u + 3*t) + .08*cos(4*t + angle)) + (dust ? random()**3 * .85 : 0)) * thickness;
-        const strength = power * (outer ? (dust ? 1.33 : .10) : 1) * (.56 + 2.2*random()**6);
+        const radial = (r * (1 + .12*sin(2*u + 3*t) + .08*cos(4*t + angle)) + (dust ? random()**3 * .54 : 0)) * thickness;
+        // Keep the light on the threads, with just a little scattered dust.
+        const grain = random();
+        const strength = power * (dust ? .55 : outer ? .085 : 1) * (.75 + .62*grain*grain*grain*grain);
         points[index++] = cos(u);
         points[index++] = sin(u);
         points[index++] = radial;
@@ -110,7 +118,7 @@
       ring.bu = (bx*xx+by*xy+bz*xz)*1.19*scale;
       ring.bv = (bx*yx+by*yy+bz*yz)*scale;
       ring.bzView = bx*zx+by*zy+bz*zz;
-      if (j % 6) continue;
+      if (j % 10) continue;
       const radius = selected.radius * thickness * scale;
       const bound = Math.ceil(1.2*radius);
       for (let dy = -bound; dy <= bound; dy++) {
@@ -129,7 +137,19 @@
     return front;
   }
 
-  let image, light, tint, front;
+  // Precompute the blue-to-violet ramp. A packed pixel lookup avoids doing
+  // four clamped channel conversions per pixel on every animation frame.
+  const levels = 1024, lightScale = 112;
+  const ramp = new Uint8ClampedArray(60*levels*4);
+  for (let i = 0; i < ramp.length/4; i++) {
+    const hue = Math.floor(i/levels), l = (i % levels)/lightScale;
+    ramp[i*4] = 60 + hue + l*23;
+    ramp[i*4+1] = 125 - hue + l*25;
+    ramp[i*4+2] = 255;
+    ramp[i*4+3] = 255*l*.96;
+  }
+  const colors = new Uint32Array(ramp.buffer);
+  let image, pixels, light, tint, front;
   // A small light buffer gives each filament a soft halo without blurring
   // a full-resolution canvas every frame.
   const glow = document.createElement('canvas');
@@ -140,10 +160,11 @@
     canvas.width = width;
     canvas.height = width * .8;
     image = ctx.createImageData(width,canvas.height);
+    pixels = new Uint32Array(image.data.buffer);
     light = new Float32Array(width*canvas.height);
-    tint = new Uint8Array(light.length);
+    tint = new Uint16Array(light.length);
     for (let i = 0; i < light.length; i++) {
-      tint[i] = 29.5 + 29.5*sin(i%width/width*7 + i/light.length*4 - 1);
+      tint[i] = Math.floor(29.5 + 29.5*sin(i%width/width*7 + i/light.length*4 - 1))*levels;
     }
   }
 
@@ -151,26 +172,26 @@
     if (!image || width !== canvas.width) resizeBuffer(width);
     if (!front) front = projectModel();
     const height = canvas.height;
-    const pixels = image.data;
     const scale = width/200;
     const {points, rings} = model;
-    const amplitude = 1 - Math.exp(-1.75*time);
+    const amplitude = (1 - Math.exp(-1.2*time))**2;
+    const roll = -.36*(time - (1 - Math.exp(-2*time))*.5);
     light.fill(0);
     for (let j = 0; j < rings.length; j++) {
       const ring = rings[j];
       const {t,au,av,az,bu,bv,bzView,depth} = ring;
-      // Two travelling waves twist the normal plane at different rates.
-      // Integral frequencies meet at the seam in all three closed curves.
-      const wave = 3*t - 1.85*time;
-      const turn = -.62*time + amplitude*(.36*sin(wave) + .18*sin(5*t - 2.7*time));
+      // The waves modulate the roll without ever reversing it. Whole turns
+      // around the curve keep the flow continuous across the closing seam.
+      const wave = 3*t - .9*time;
+      const turn = roll + amplitude*(.19*sin(wave) + .07*sin(5*t - 1.16*time));
       const c = cos(turn), s = sin(turn);
-      const swell = 1 + amplitude*(.055*cos(wave) + .025*sin(2*t - 1.37*time));
+      const swell = 1 + amplitude*(.032*cos(wave) + .012*sin(2*t - .68*time));
       const xu = (au*c + bu*s)*swell, xv = (av*c + bv*s)*swell;
       const yu = (bu*c - au*s)*swell, yv = (bv*c - av*s)*swell;
       const xz = az*c + bzView*s, yz = bzView*c - az*s;
       const keyX = .43*xz - .52*xv/viewScale, keyY = .43*yz - .52*yv/viewScale;
-      const crest = .5 + .5*cos(2*t - 1.55*time);
-      const energy = width/265 * (.94 + .42*crest**8) * ring.thickness**.69;
+      const crest = .5 + .5*cos(2*t - .86*time);
+      const energy = width/280 * (.96 + .24*crest**4) * ring.thickness**.69;
       for (let i = ring.start; i < ring.end; i += 4) {
         const a = points[i], b = points[i+1], r = points[i+2];
         const x = ring.u + (a*xu + b*yu)*r;
@@ -189,12 +210,8 @@
       }
     }
     for (let i = 0; i < light.length; i++) {
-      const l = light[i], k = i*4;
-      if (!l) { pixels[k+3] = 0; continue; }
-      pixels[k] = 60 + tint[i] + l*23;
-      pixels[k+1] = 125 - tint[i] + l*25;
-      pixels[k+2] = 255;
-      pixels[k+3] = 255*l*.96;
+      const l = light[i];
+      pixels[i] = colors[tint[i] + min(levels-1, (l*lightScale + .5)|0)];
     }
     ctx.putImageData(image,0,0);
     if (!bloom) return;
@@ -273,22 +290,23 @@
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
     const night = ['#9bbaff', '#a28cff', '#80d8ff', '#e1d6ff'];
     const day = ['#4d62c7', '#6943c5', '#2573b8', '#504097'];
-    const reach = 134;
-    const motes = Array.from({length: 1100}, (_, i) => ({
+    const reach = 115;
+    const motes = Array.from({length: 420}, (_, i) => ({
       ambient: i % 4 === 0,
-      phase: random()*tau, angle: random()*tau, speed: .045 + random()*.092,
-      spread: 1 + 1.75*random()**2, size: .85 + 1.5*random()**3,
+      phase: random()*tau, angle: random()*tau, speed: .012 + random()*.022,
+      spread: 1 + 1.45*random()**2, size: .85 + 1.25*random()**3,
       x: (random() - .5)*675, y: (random() - .5)*540,
-      dx: 0, dy: 0
+      dx: 0, dy: 0, lift: 0
     }));
 
     // Work in a 600 × 480 plot, with a small margin for drifting particles.
     const grid = [];
-    let pointer = null, width, height;
+    let pointer = null, width, height, count;
     function resize() {
       const ratio = min(2, window.devicePixelRatio || 1);
       const bounds = field.getBoundingClientRect();
       const unit = 600/plot.getBoundingClientRect().width;
+      count = plot.clientWidth < 430 ? 260 : motes.length;
       width = bounds.width*unit;
       height = bounds.height*unit;
       field.width = Math.round(bounds.width*ratio);
@@ -299,7 +317,7 @@
       const step = 20*unit;
       for (let x = -Math.floor(width/2/step)*step; x < width/2; x += step) {
         for (let y = -Math.floor(height/2/step)*step; y < height/2; y += step) {
-          grid.push({x, y, dx: 0, dy: 0, size: 1.55*unit});
+          grid.push({x, y, dx: 0, dy: 0, lift: 0, size: 1.45*unit});
         }
       }
       pointer = null;
@@ -309,7 +327,7 @@
       const {xx, xy, xz, yx, yy, yz, offset} = projection();
       const light = document.documentElement.dataset.theme === 'light';
       const palette = light ? day : night;
-      const ease = 1 - Math.exp(-dt*9);
+      const ease = 1 - Math.exp(-dt*6);
       const scale = 600/9.7;
       brush.clearRect(-width/2, -height/2, width, height);
 
@@ -318,38 +336,39 @@
         const dx = pointer ? u - pointer.x : 0;
         const dy = pointer ? v - pointer.y : 0;
         const influence = pointer ? max(0, 1 - (dx*dx + dy*dy)/(reach*reach))**2 : 0;
-        p.dx += ((dx*.68 - dy*.49)*influence - p.dx)*ease;
-        p.dy += ((dy*.68 + dx*.49)*influence - p.dy)*ease;
-        const size = p.size + .7*influence;
-        brush.globalAlpha = min(1, alpha + .36*influence);
+        p.dx += ((dx*.48 - dy*.24)*influence - p.dx)*ease;
+        p.dy += ((dy*.48 + dx*.24)*influence - p.dy)*ease;
+        p.lift += (influence - p.lift)*ease;
+        const size = p.size + .5*p.lift;
+        brush.globalAlpha = alpha*(1 + .68*p.lift);
         brush.fillRect(u + p.dx - size/2, v + p.dy - size/2, size, size);
       }
 
       brush.fillStyle = light ? '#575970' : '#9c9fb4';
-      for (const p of grid) {
-        const wave = time*.89 + p.x*.011 + p.y*.016;
-        dot(p, p.x + 3.5*sin(wave), p.y + 3.5*cos(wave), .29);
-      }
+      // The grid stays still until the pointer brushes past.
+      for (const p of grid) dot(p, p.x, p.y, .23);
 
-      const groupSize = motes.length / palette.length;
-      for (let i = 0; i < motes.length; i++) {
+      const groupSize = count / palette.length;
+      for (let i = 0; i < count; i++) {
         if (i % groupSize === 0) brush.fillStyle = palette[i/groupSize];
         const p = motes[i];
-        const angle = p.angle + time*p.speed*5;
-        let u, v;
+        const angle = p.angle + time*p.speed*3;
+        let u, v, fade = 1;
         if (p.ambient) {
-          u = p.x + 30*cos(angle);
-          v = p.y + 24*sin(angle + p.phase);
+          u = p.x + 16*cos(angle);
+          v = p.y + 12*sin(angle + p.phase);
         } else {
           const t = (p.phase + time*p.speed) % tau;
           const [x,y,z] = selected.curve(t);
           const r = selected.radius*p.spread * (selected.taper ? selected.taper(t) : 1);
+          // The spiral is open. Fade at both tips so a wrap never flashes.
+          if (selected.taper) fade = min(1, t*4, tau-t);
           u = (x*xx + y*xy + z*xz + r*cos(angle))*1.19*scale + offset*600;
           v = (x*yx + y*yy + z*yz + r*sin(angle))*scale;
         }
 
-        const pulse = .72 + .28*sin(time*(.8 + p.speed*12) + p.phase*3);
-        dot(p, u, v, (.3 + .24*p.size)*pulse);
+        const pulse = .85 + .15*sin(time*(.32 + p.speed*8) + p.phase*3);
+        dot(p, u, v, (.18 + .18*p.size)*pulse*fade);
       }
     }
 
@@ -357,16 +376,18 @@
     let animation = null, last = 0, slowFrames = 0;
     function tick(now) {
       animation = requestAnimationFrame(tick);
-      if (now - last < 1000/30 - 1) return;
-      const dt = min(.066, (now - last)/1000);
+      // Draw every refresh at 60 Hz and every other refresh at 120/144 Hz.
+      if (now - last < 1000/72 - .5) return;
+      const dt = min(.05, (now - last)/1000);
       last = now;
       elapsed += dt;
       const before = performance.now();
       if (frame === null) paint();
       draw(elapsed, dt);
-      // Lower the pixel budget on sustained slow frames, never the animation speed.
-      slowFrames = performance.now() - before > 21 ? slowFrames + 1 : 0;
-      if (slowFrames >= 6 && detail > 650) {
+      // Let the renderer warm up before judging sustained frame cost.
+      if (elapsed < 1 || detail <= 650) return;
+      slowFrames = performance.now() - before > 16 ? slowFrames + 1 : 0;
+      if (slowFrames >= 16) {
         detail -= 100;
         slowFrames = 0;
       }

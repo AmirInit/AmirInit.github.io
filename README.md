@@ -14,7 +14,7 @@ The first drawing is a trefoil knot. Drag it to rotate, or focus it and use the 
 
 [The renderer](assets/js/sculpture.js) sweeps filaments around a parametric curve. Two waves twist the bundle as light travels along it. A cached depth map dims the far side of each crossing. A local WebP supplies the first frame and a still image for visitors who prefer reduced motion.
 
-A separate canvas animates the dotted grid and particles around each curve. Move the pointer near a figure to nudge the dots aside. The lower-left button pauses both layers. The animation stops when the figure or tab is out of view.
+A separate canvas draws slowly drifting particles around each curve. The dotted grid stays still until the pointer moves nearby, then eases back into place. The lower-left button pauses both layers. The animation stops when the figure or tab is out of view.
 
 ## Interview archive
 
