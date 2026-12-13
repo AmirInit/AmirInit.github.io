@@ -202,10 +202,13 @@
   addCommand('In the media', '#press', 'press news interviews coverage رسانه اخبار مصاحبه');
   for (const story of document.querySelectorAll('.press-list a')) {
     const title = story.querySelector('strong');
+    const group = story.closest('.press-related')?.querySelector('h3');
     const label = title
       ? story.querySelector('small').textContent.split(' · ')[0] + ' — ' + title.textContent
       : story.querySelector('[lang="en"]').textContent;
-    addCommand(label, story, story.textContent);
+    const context = group ? ' — ' + group.querySelector('[lang="en"]').textContent : '';
+    const keywords = group ? group.textContent + ' ' + story.closest('li').querySelector('strong').textContent : '';
+    addCommand(label + context, story, story.textContent + ' ' + keywords);
   }
   addCommand('Download CV', $('.actions [download]'), 'résumé resume pdf');
   addCommand('Get in touch', '#contact', 'email contact');
