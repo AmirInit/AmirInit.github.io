@@ -30,9 +30,9 @@
     }
   </script>
   <script src="assets/js/theme.js"></script>
-  <link rel="stylesheet" href="assets/css/site.css?v=f1a57535">
+  <link rel="stylesheet" href="assets/css/site.css?v=6a6fbca7">
   <script src="assets/js/site.js?v=4116f352" defer></script>
-  <script src="assets/js/sculpture.js" defer></script>
+  <script src="assets/js/sculpture.js?v=2d12cd9a" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -81,9 +81,11 @@
       </div>
       <figure class="visual" aria-label="Interactive mathematical sculptures">
         <div class="plot" role="group" aria-label="Trefoil knot">
+          <canvas id="particles" width="720" height="576" aria-hidden="true" hidden></canvas>
           <span class="ticks" aria-hidden="true"></span>
           <img class="still" width="1000" height="800" alt="Trefoil knot formed from intertwining blue and violet filaments" src="assets/img/trefoil.webp" fetchpriority="high">
           <canvas width="1200" height="960" id="sculpture" aria-hidden="true" hidden></canvas>
+          <button class="icon-button circle" type="button" id="motion" aria-label="Pause particles" title="Pause particles" hidden><svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#pause"/></svg></button>
           <button class="icon-button circle" type="button" id="reset" aria-label="Reset rotation" title="Reset rotation" hidden><svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#reset"/></svg></button>
         </div>
         <figcaption>
@@ -99,7 +101,6 @@
         <h2 id="about-heading">About me</h2>
         <p>I study software engineering in Hamadan, Iran. I’ve worked in security operations and AI consulting.</p>
         <p>I’m interested in the limits of prediction, especially in financial markets. How do we know if a pattern we found in the past will hold up tomorrow?</p>
-        <p class="persian-name" lang="fa" dir="rtl">امیرپارسا ربیعی</p>
       </div>
 
       <fieldset class="influences" id="influences">

@@ -65,20 +65,26 @@
   }
 
   let model, camera, selected;
-  function render(width = 1200) {
-    const height = width * .8;
-    canvas.width = width;
-    canvas.height = height;
+  // Both layers use the same camera, including the off-centre trefoil.
+  function projection() {
     const [pitch,yaw,roll] = camera;
     const cp = cos(pitch), sp = sin(pitch), cy = cos(yaw), sy = sin(yaw), cr = cos(roll), sr = sin(roll);
     const xx = cy*cr, xy = sp*sy*cr - cp*sr, xz = cp*sy*cr + sp*sr;
     const yx = cy*sr, yy = sp*sy*sr + cp*cr, yz = cp*sy*sr - sp*cr;
     const zx = -sy, zy = sp*cy, zz = cp*cy;
+    const offset = selected === figures[0] ? .047*cr*cy : 0;
+    return {xx, xy, xz, yx, yy, yz, zx, zy, zz, offset};
+  }
+
+  function render(width = 1200) {
+    const height = width * .8;
+    canvas.width = width;
+    canvas.height = height;
+    const {xx, xy, xz, yx, yy, yz, zx, zy, zz, offset} = projection();
     const image = ctx.createImageData(width,height);
     const pixels = image.data;
     const light = new Float32Array(width*height);
     const scale = width/9.7;
-    const offset = selected === figures[0] ? .047*cos(roll)*cos(yaw) : 0;
 
     // Approximate depth on a coarse grid to dim the far side at each crossing.
     const front = new Float32Array(200 * 160).fill(-10);
@@ -187,6 +193,149 @@
     }
   }
 
+  // Only the sparse halo is redrawn at rest. The dense filaments stay cached.
+  function animateParticles() {
+    const field = plot.querySelector('#particles');
+    const brush = field?.getContext('2d');
+    const motion = plot.querySelector('#motion');
+    if (!brush || !motion || !('IntersectionObserver' in window)) return;
+
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const night = ['#9bbaff', '#a28cff', '#80d8ff', '#e1d6ff'];
+    const day = ['#4d62c7', '#6943c5', '#2573b8', '#504097'];
+    const reach = 112;
+    const motes = Array.from({length: 900}, (_, i) => ({
+      ambient: i % 4 === 0,
+      phase: random()*tau, angle: random()*tau, speed: .014 + random()*.026,
+      spread: 1 + 1.65*random()**2, size: .7 + 1.35*random()**3,
+      x: (random() - .5)*675, y: (random() - .5)*540,
+      dx: 0, dy: 0
+    }));
+
+    // Work in a 600 × 480 plot, with a small margin for drifting particles.
+    const grid = [];
+    let pointer = null, width, height;
+    function resize() {
+      const ratio = min(2, window.devicePixelRatio || 1);
+      const bounds = field.getBoundingClientRect();
+      const unit = 600/plot.getBoundingClientRect().width;
+      width = bounds.width*unit;
+      height = bounds.height*unit;
+      field.width = Math.round(bounds.width*ratio);
+      field.height = Math.round(bounds.height*ratio);
+      brush.setTransform(field.width/width, 0, 0, field.height/height, field.width/2, field.height/2);
+      // Retain the spacing of the static CSS grid on small screens.
+      grid.length = 0;
+      const step = 20*unit;
+      for (let x = -Math.floor(width/2/step)*step; x < width/2; x += step) {
+        for (let y = -Math.floor(height/2/step)*step; y < height/2; y += step) {
+          grid.push({x, y, dx: 0, dy: 0, size: 1.55*unit});
+        }
+      }
+      pointer = null;
+    }
+
+    function draw(time, dt) {
+      const {xx, xy, xz, yx, yy, yz, offset} = projection();
+      const light = document.documentElement.dataset.theme === 'light';
+      const palette = light ? day : night;
+      const ease = 1 - Math.exp(-dt*9);
+      const scale = 600/9.7;
+      brush.clearRect(-width/2, -height/2, width, height);
+
+      // Ease outwards and slightly around the pointer, then back to the orbit.
+      function dot(p, u, v, alpha) {
+        const dx = pointer ? u - pointer.x : 0;
+        const dy = pointer ? v - pointer.y : 0;
+        const influence = pointer ? max(0, 1 - (dx*dx + dy*dy)/(reach*reach))**2 : 0;
+        p.dx += ((dx*.58 - dy*.22)*influence - p.dx)*ease;
+        p.dy += ((dy*.58 + dx*.22)*influence - p.dy)*ease;
+        const size = p.size + .7*influence;
+        brush.globalAlpha = min(1, alpha + .36*influence);
+        brush.fillRect(u + p.dx - size/2, v + p.dy - size/2, size, size);
+      }
+
+      brush.fillStyle = light ? '#575970' : '#9c9fb4';
+      for (const p of grid) {
+        const wave = time*.55 + p.x*.011 + p.y*.016;
+        dot(p, p.x + 2.4*sin(wave), p.y + 2.4*cos(wave), .29);
+      }
+
+      const groupSize = motes.length / palette.length;
+      for (let i = 0; i < motes.length; i++) {
+        if (i % groupSize === 0) brush.fillStyle = palette[i/groupSize];
+        const p = motes[i];
+        const angle = p.angle + time*p.speed*4;
+        let u, v;
+        if (p.ambient) {
+          u = p.x + 23*cos(angle);
+          v = p.y + 17*sin(angle + p.phase);
+        } else {
+          const [x,y,z] = selected.curve(p.phase + time*p.speed);
+          const r = selected.radius*p.spread;
+          u = (x*xx + y*xy + z*xz + r*cos(angle))*1.19*scale + offset*600;
+          v = (x*yx + y*yy + z*yz + r*sin(angle))*scale;
+        }
+
+        const pulse = .76 + .24*sin(time*(.5 + p.speed*12) + p.phase*3);
+        dot(p, u, v, (.24 + .22*p.size)*pulse);
+      }
+    }
+
+    let visible = false, paused = reduce.matches;
+    let animation = null, last = 0, elapsed = 0;
+    function tick(now) {
+      animation = requestAnimationFrame(tick);
+      if (now - last < 1000/30 - 1) return;
+      const dt = min(.066, (now - last)/1000);
+      last = now;
+      elapsed += dt;
+      draw(elapsed, dt);
+    }
+    function sync() {
+      const running = visible && !document.hidden && !paused;
+      field.hidden = paused;
+      if (running && animation === null) {
+        resize();
+        last = performance.now();
+        animation = requestAnimationFrame(tick);
+      } else if (!running) {
+        cancelAnimationFrame(animation);
+        animation = null;
+        pointer = null;
+      }
+    }
+    function setPaused(value) {
+      paused = value;
+      motion.title = paused ? 'Play particles' : 'Pause particles';
+      motion.setAttribute('aria-label', motion.title);
+      motion.querySelector('use').setAttribute('href', 'assets/img/controls.svg#' + (paused ? 'play' : 'pause'));
+      sync();
+    }
+
+    function release() { pointer = null; }
+    plot.addEventListener('pointermove', e => {
+      if (animation === null || !e.isPrimary || e.target.closest('button')) return release();
+      const box = plot.getBoundingClientRect();
+      pointer = {x: ((e.clientX - box.left)/box.width - .5)*600,
+                 y: ((e.clientY - box.top)/box.height - .5)*480};
+    });
+    plot.addEventListener('pointerleave', release);
+    plot.addEventListener('pointercancel', release);
+    plot.addEventListener('pointerup', e => { if (e.pointerType === 'touch') release(); });
+    window.addEventListener('blur', release);
+    window.addEventListener('resize', () => { if (animation !== null) resize(); });
+    document.addEventListener('visibilitychange', sync);
+    reduce.addEventListener('change', () => setPaused(reduce.matches));
+    motion.addEventListener('click', () => setPaused(!paused));
+    setPaused(paused);
+    motion.hidden = false;
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }).observe(plot);
+  }
+
   if (!ctx) return;
   previous.hidden = next.hidden = false;
   plot.tabIndex = 0;
@@ -229,4 +378,5 @@
     if (changed && frame === null) paint();
   });
   show(0);
+  animateParticles();
 })();

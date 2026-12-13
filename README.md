@@ -14,6 +14,8 @@ The first drawing is a trefoil knot. Drag it to rotate, or focus it and use the 
 
 [The renderer](assets/js/sculpture.js) sweeps filaments around a parametric curve. A coarse depth map dims the far side of each crossing. A local WebP supplies the first frame, so the browser only builds the point cloud after interaction. Dragging uses a smaller buffer and releasing the pointer restores full detail.
 
+A separate canvas animates the dotted grid and particles around each curve. Move the pointer near a figure to nudge the dots aside. The lower-left button pauses or resumes the animation. It starts paused if you prefer reduced motion and stops drawing while the figure or tab is out of view.
+
 ## Local development
 
 Run `python3 -m http.server 8000` from the repository root and open [localhost](http://localhost:8000/). The site needs no package installation or build step.
@@ -24,4 +26,4 @@ Run `python3 -m http.server 8000` from the repository root and open [localhost](
 - Edit [resume/resume.typ](resume/resume.typ) and preview with `typst compile resume/resume.typ assets/resume.pdf`. The existing Actions workflow rebuilds the PDF when the résumé source changes on main.
 - Check dark and light themes, the narrow navigation menu, keyboard controls, direct fragment links and the CV download. The audio track should stay unloaded until playback starts.
 
-Manrope, DM Mono and a text-specific subset of Noto Nastaliq Urdu are hosted locally. If the Persian copy changes, regenerate the Nastaliq subset for the new characters. Their SIL Open Font Licenses are in [assets/fonts](assets/fonts).
+Manrope and DM Mono are hosted locally. Their SIL Open Font Licenses are in [assets/fonts](assets/fonts).
