@@ -500,6 +500,11 @@ h3 + p { padding: 11px 0 25px; color: var(--text); font-size: 15px; line-height:
 .press-related .icon { font-size: 14px }
 .press-list a:is(:hover, :focus-visible) { color: var(--accent) }
 .press-list a:is(:hover, :focus-visible) .icon { color: inherit; translate: 2px -2px }
+.press-list .watch .icon {
+  width: 42px; height: 42px; padding: 12px; color: var(--accent);
+  border: 1px solid var(--stroke); border-radius: 50%;
+}
+.press-list .watch:is(:hover, :focus-visible) .icon { translate: none; background: var(--solid); color: var(--button-text) }
 .press [lang="fa"], .press [lang="fa"] time { font-family: Tahoma, Arial, sans-serif }
 .press-list [lang="fa"] strong { letter-spacing: normal; line-height: 1.8 }
 .press-list [lang="fa"] small { font-size: 14px }

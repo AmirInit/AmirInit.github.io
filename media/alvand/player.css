@@ -1,0 +1,65 @@
+.screening { padding-block: clamp(36px, 5vw, 72px) 50px }
+.screening h1 {
+  font-size: clamp(39px, 4.65vw, 68px);
+  text-wrap: balance;
+  margin: 20px 0 clamp(30px, 3.2vw, 48px);
+  line-height: 1.08;
+}
+.screen {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(306px, 1fr);
+  column-gap: 5%;
+  row-gap: 18px;
+  align-items: start;
+}
+.player { position: relative; border-radius: 12px; overflow: hidden; background: #000; box-shadow: 0 16px 70px #4434bd19 }
+.player video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover }
+.player video:fullscreen { object-fit: contain }
+.player video:focus-visible { outline-offset: -3px }
+.player video::cue { background: rgb(0 0 0 / 80%) }
+.start {
+  position: absolute; inset: 0;
+  display: flex; padding: 5%; align-items: flex-end;
+  background: linear-gradient(40deg, #000b, transparent 44%);
+}
+.start .icon {
+  width: clamp(52px, 5vw, 74px); height: auto; aspect-ratio: 1; padding: 18px;
+  border-radius: 50%; background: var(--solid); color: var(--button-text);
+  transition: transform .25s;
+}
+.start:hover .icon { transform: scale(1.07) }
+.start:focus-visible { outline-offset: -5px }
+.guide { grid-area: 1 / 2 / span 2 }
+.guide h2 {
+  margin: 18px 0 12px;
+  font: bold clamp(20px, 1.75vw, 26px)/1.7 Tahoma, Arial, sans-serif;
+  text-wrap: balance;
+}
+.credit, .under { font-size: 14px; color: var(--muted) }
+.chapters { margin: 30px 0 0; padding: 0; list-style: none }
+.chapters li { border-top: 1px solid var(--line) }
+.chapters button {
+  display: flex; width: 100%; align-items: baseline; gap: 18px;
+  padding: clamp(12px, 1.15vw, 18px) 0;
+  font-size: 15px; font-weight: 580; text-align: left;
+}
+.chapters time { font: 13px/1.5 var(--mono); color: var(--muted) }
+.chapters button:is(:hover, [aria-current]) { color: var(--accent) }
+.chapters button:is(:hover, [aria-current]) time { color: inherit }
+.under { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px }
+.under .links { margin: 0; color: var(--ink) }
+@media (max-width: 930px) {
+  .screen { grid-template-columns: 1fr }
+  .guide { grid-area: auto; order: 1; margin-top: 20px }
+  .guide h2 { margin: 12px 0; text-align: left }
+  .chapters { margin-top: 22px }
+  .chapters button { padding: 15px 0 }
+}
+@media (max-width: 520px) {
+  .screening h1 { font-size: clamp(30px, 8.6vw, 40px) }
+  .screening .eyebrow { font-size: 10px }
+  .under { font-size: 13px }
+  .start .icon { padding: 16px }
+  .tools .contact-link { margin: 0; font-size: 12px; padding: 0 12px }
+  .guide h2 { text-align: right }
+}

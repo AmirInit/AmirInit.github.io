@@ -10,11 +10,17 @@ The portfolio runs on GitHub Pages as static HTML, CSS and JavaScript. Projects,
 
 ## The figures
 
-The first drawing is a trefoil knot. Drag it to rotate, or focus it and use the arrow keys. **Home** restores the original angle. The buttons under the drawing switch between the knot, a toroidal wave and a figure eight.
+The first drawing is a trefoil knot. Drag it to rotate, or focus it and use the arrow keys. **Home** restores the original angle. The buttons under the drawing switch between the knot, a toroidal wave, a figure eight and a [death spiral](https://amirinit.github.io/?figure=death-spiral).
 
-[The renderer](assets/js/sculpture.js) sweeps filaments around a parametric curve. A coarse depth map dims the far side of each crossing. A local WebP supplies the first frame, so the browser only builds the point cloud after interaction. Dragging uses a smaller buffer and releasing the pointer restores full detail.
+[The renderer](assets/js/sculpture.js) sweeps filaments around a parametric curve. Two waves twist the bundle as light travels along it. A cached depth map dims the far side of each crossing. A local WebP supplies the first frame and a still image for visitors who prefer reduced motion.
 
-A separate canvas animates the dotted grid and particles around each curve. Move the pointer near a figure to nudge the dots aside. The lower-left button pauses or resumes the animation. It starts paused if you prefer reduced motion and stops drawing while the figure or tab is out of view.
+A separate canvas animates the dotted grid and particles around each curve. Move the pointer near a figure to nudge the dots aside. The lower-left button pauses both layers. The animation stops when the figure or tab is out of view.
+
+## Interview archive
+
+The [Shab-haye Alvand page](https://amirinit.github.io/media/alvand/) plays the 2:42 excerpt published by [Hamadan TV](https://t.me/tvhamedan/56313) on 29 November 2023, the day after broadcast. The poster comes from [Telewebion](https://static.telewebion.ir/episodeImages/fb1c6c56-f27e-4bf5-bdf9-d1d9cc9bdf4c/default). The original broadcast and poster belong to their respective rights holders.
+
+The portfolio links to the player with `#play`. Direct visits show a poster until the visitor starts playback. The video, [Persian captions](media/alvand/fa.vtt) and [English subtitles](media/alvand/en.vtt) load only on the interview page. Use a server with HTTP range support to test chapter seeking locally.
 
 ## Local development
 

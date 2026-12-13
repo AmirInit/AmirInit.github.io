@@ -17,6 +17,7 @@
   theme.hidden = false;
 
   const nav = $('#navigation');
+  if (!nav) return;
   const menu = $('#menu-trigger');
   const music = $('#sound-trigger');
   const player = $('#player');
@@ -191,12 +192,13 @@
   }
   addCommand('About me', '#about', 'background Hamadan');
   addCommand('My influences', '#influences', 'stars');
+  addCommand('Death spiral', '?figure=death-spiral', 'sculpture vortex figure 04');
   for (const input of document.querySelectorAll('.star input')) {
     const link = addCommand(input.labels[0].textContent, '#influences', 'influence');
     link.addEventListener('click', () => { input.checked = true; });
   }
   addCommand('Research', '#research', 'publications articles');
-  addCommand('Experience & education', '#resume', 'résumé resume Deep Nex Arka');
+  addCommand('Experience & education', '#resume', 'résumé resume کوئرا المپیک فناوری داور ' + $('.positions').innerText);
   addCommand('Recognition', '#recognition', 'awards CTF Khwarizmi');
   addCommand('Public projects', '#work', 'software open source');
   addCommand('In the media', '#press', 'press news interviews coverage رسانه اخبار مصاحبه');
