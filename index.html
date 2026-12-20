@@ -30,8 +30,8 @@
     }
   </script>
   <script src="assets/js/theme.js"></script>
-  <link rel="stylesheet" href="assets/css/site.css?v=7df6d4a0">
-  <script src="assets/js/site.js?v=e6046c1e" defer></script>
+  <link rel="stylesheet" href="assets/css/site.css?v=a6ab9b73">
+  <script src="assets/js/site.js?v=42ba3ad5" defer></script>
   <script src="assets/js/sculpture.js?v=72734ad1" defer></script>
 </head>
 <body id="top">
@@ -108,41 +108,105 @@
         <span class="star-hint">Select a star</span>
         <div class="constellation">
           <div class="sky" aria-hidden="true">
-            <canvas width="1320" height="520"></canvas>
-            <svg viewBox="0 0 600 240" preserveAspectRatio="none">
+            <canvas width="1440" height="672"></canvas>
+            <svg viewBox="0 0 600 280" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="starlight">
+                  <stop stop-color="#609eea"/>
+                  <stop offset=".46" stop-color="#a492ff"/>
+                  <stop offset="1" stop-color="#ba83e9"/>
+                </linearGradient>
+                <path id="infinity" pathLength="1000" d="M372 179
+                  C414 197 464 208 504 188
+                  C554 163 568 119 528 86
+                  C495 59 450 43 404 55
+                  C347 70 292 132 242 172
+                  C192 212 134 236 96 222
+                  C41 202 27 144 68 114
+                  C97 93 142 69 192 81
+                  C250 95 312 153 372 179Z"/>
+              </defs>
               <g class="graticule">
-                <path d="M-20 27Q270 165 620 0M-20 88Q270 221 620 72M-20 146Q270 282 620 135M-20 208Q270 340 620 196"/>
-                <path d="M30 -20L-45 245M123 -20L67 245M213 -20L180 245M305 -20L298 245M390 -20L415 245M481 -20L529 245M565 -20L638 245"/>
+                <path d="M-30 15Q270 150 640 -4M-30 72Q270 212 640 58M-30 134Q270 274 640 120M-30 196Q270 336 640 182"/>
+                <path d="M38 -20L-48 290M119 -20L55 290M209 -20L169 290M305 -20L298 290M391 -20L417 290M481 -20L538 290M565 -20L646 290"/>
               </g>
-              <path class="orbit" d="M-20 202Q248 148 620 6"/>
-              <path class="asterism" d="M66 103.2L174 160.8 288 57.6 396 141.6 522 79.2"/>
+              <g class="orbits" stroke="url(#starlight)">
+                <use href="#infinity"/>
+                <use href="#infinity" transform="translate(300 140) rotate(-3) scale(1.025 .9) translate(-300 -140)"/>
+                <use href="#infinity" transform="translate(300 140) rotate(4) scale(.98 1.09) translate(-300 -140)"/>
+              </g>
+              <use class="star-signal" href="#infinity"/>
             </svg>
           </div>
-          <p class="category">Questions I ask myself</p>
-          <div class="star" style="--x:11%; --y:.43">
-            <input id="turing" type="radio" name="influence" aria-describedby="turing-question">
-            <label for="turing">Alan Turing</label>
-            <p id="turing-question">When a machine gets the answer right, how can I tell what it actually learned?</p>
-          </div>
-          <div class="star below" style="--x:29%; --y:.67">
-            <input id="von-neumann" type="radio" name="influence" aria-describedby="von-neumann-question">
-            <label for="von-neumann">John von Neumann</label>
-            <p id="von-neumann-question">How much complexity can I get from a handful of simple rules?</p>
-          </div>
-          <div class="star" style="--x:48%; --y:.24">
+          <div class="star below" style="--x:372; --y:179">
             <input id="mirzakhani" type="radio" name="influence" aria-describedby="mirzakhani-question" checked>
-            <label for="mirzakhani">Maryam Mirzakhani</label>
-            <p id="mirzakhani-question">What might I notice if I drew the problem and looked at it from another angle?</p>
+            <label for="mirzakhani"><span>Maryam </span>Mirzakhani</label>
+            <div class="reflection">
+              <h3><span>Inspired by </span>Maryam Mirzakhani</h3>
+              <p id="mirzakhani-question">What might I notice if I drew the problem and looked at it from another angle?</p>
+            </div>
           </div>
-          <div class="star below" style="--x:66%; --y:.59">
+          <div class="star below" style="--x:504; --y:188">
             <input id="simons" type="radio" name="influence" aria-describedby="simons-question">
-            <label for="simons">Jim Simons</label>
-            <p id="simons-question">Would this pattern hold up in a year of market data I’ve never seen?</p>
+            <label for="simons"><span>Jim </span>Simons</label>
+            <div class="reflection">
+              <h3><span>Inspired by </span>Jim Simons</h3>
+              <p id="simons-question">Would this pattern hold up in a year of market data I’ve never seen?</p>
+            </div>
           </div>
-          <div class="star" style="--x:87%; --y:.33">
+          <div class="star" style="--x:528; --y:86">
             <input id="sagan" type="radio" name="influence" aria-describedby="sagan-question">
-            <label for="sagan">Carl Sagan</label>
-            <p id="sagan-question">Can I explain a discovery to a friend and still be honest about what we don’t know?</p>
+            <label for="sagan"><span>Carl </span>Sagan</label>
+            <div class="reflection">
+              <h3><span>Inspired by </span>Carl Sagan</h3>
+              <p id="sagan-question">Can I explain a discovery to a friend and still be honest about what we don’t know?</p>
+            </div>
+          </div>
+          <div class="star" style="--x:404; --y:55">
+            <input id="einstein" type="radio" name="influence" aria-describedby="einstein-question">
+            <label for="einstein"><span>Albert </span>Einstein</label>
+            <div class="reflection">
+              <h3><span>Inspired by </span>Albert Einstein</h3>
+              <p id="einstein-question">If two lightning strikes seem simultaneous to me, would someone on a moving train agree?</p>
+            </div>
+          </div>
+          <div class="star below" style="--x:242; --y:172">
+            <input id="friston" type="radio" name="influence" aria-describedby="friston-question">
+            <label for="friston"><span>Karl </span>Friston</label>
+            <div class="reflection">
+              <h3><span>Inspired by </span>Karl Friston</h3>
+              <p id="friston-question">If my model guides every question I ask, how can I discover what it’s missing?</p>
+            </div>
+          </div>
+          <div class="star below" style="--x:96; --y:222">
+            <input id="von-neumann" type="radio" name="influence" aria-describedby="von-neumann-question">
+            <label for="von-neumann"><span>John </span>von Neumann</label>
+            <div class="reflection">
+              <h3><span>Inspired by </span>John von Neumann</h3>
+              <p id="von-neumann-question">How much complexity can I get from a handful of simple rules?</p>
+            </div>
+          </div>
+          <div class="star" style="--x:68; --y:114">
+            <input id="turing" type="radio" name="influence" aria-describedby="turing-question">
+            <label for="turing"><span>Alan </span>Turing</label>
+            <div class="reflection">
+              <h3><span>Inspired by </span>Alan Turing</h3>
+              <p id="turing-question">When a machine gets the answer right, how can I tell what it actually learned?</p>
+            </div>
+          </div>
+          <div class="star" style="--x:192; --y:81">
+            <input id="hinton" type="radio" name="influence" aria-describedby="hinton-question">
+            <label for="hinton"><span>Geoffrey </span>Hinton</label>
+            <div class="reflection">
+              <h3><span>Inspired by </span>Geoffrey Hinton</h3>
+              <p id="hinton-question">If I cover half a face, which clues does a neural network still use to recognize it?</p>
+            </div>
+          </div>
+          <div class="star-nav" hidden>
+            <button class="icon-button circle" type="button" aria-label="Previous influence" data-move="-1"><svg class="icon flip" aria-hidden="true"><use href="assets/img/controls.svg#next"/></svg></button>
+            <span class="star-count"></span>
+            <span class="star-status" role="status"></span>
+            <button class="icon-button circle" type="button" aria-label="Next influence" data-move="1"><svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#next"/></svg></button>
           </div>
         </div>
       </fieldset>

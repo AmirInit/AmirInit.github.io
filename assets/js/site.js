@@ -54,8 +54,8 @@
   menu.hidden = false;
   $('.bar').classList.add('enhanced');
 
-  // A symbolic star chart. Render the background dust once, with a fixed seed.
-  function drawSky(canvas) {
+  // Draw stardust along the same orbit as the stars. Paint once, even with motion enabled.
+  function drawSky(canvas, points) {
     const ctx = canvas?.getContext('2d');
     if (!ctx) return;
     let seed = 127;
@@ -63,19 +63,72 @@
       seed = Math.imul(48271, seed) >>> 0;
       return seed / 4294967296;
     }
-    const {width, height} = canvas;
     const colors = ['#d3d9ff', '#85bbff', '#c2abff', '#fdf7ff'];
-    for (let i = 0; i < 9800; i++) {
-      const x = random();
-      const dust = i > 620;
-      const y = dust ? .84 - x*.7 + (random()+random()+random()-1.5)*.24 : random();
-      const r = dust ? .5+random() : .75 + 2.5*random()**6;
-      ctx.globalAlpha = dust ? .18*random() : .22 + .64*random();
-      ctx.fillStyle = colors[Math.floor(random()*colors.length)];
-      ctx.fillRect(x*width, y*height, r, r);
+    ctx.scale(canvas.width / 600, canvas.height / 280);
+    function speck(x, y, size, alpha) {
+      ctx.fillStyle = colors[Math.floor(random() * colors.length)];
+      ctx.globalAlpha = alpha;
+      ctx.fillRect(x, y, size, size);
+    }
+    for (let i = 0; i < 680; i++) {
+      speck(random() * 600, random() * 280, .35 + 1.15 * random()**6, .18 + .5 * random());
+    }
+    for (const point of points) {
+      for (let j = 0; j < 16; j++) {
+        const spread = 5 + 39 * random()**2;
+        speck(point.x + spread * (random() - random()), point.y + spread * (random() - random()),
+          .25 + random() * .65, .06 + .36 * random());
+      }
     }
   }
-  drawSky($('.sky canvas'));
+  const orbit = $('#infinity');
+  const length = orbit.getTotalLength();
+  const points = Array.from({length: 500}, (_, i) => orbit.getPointAtLength(i * length / 500));
+  drawSky($('.sky canvas'), points);
+
+  const stars = [...document.querySelectorAll('.star input')];
+  const starNav = $('.star-nav');
+  const signal = $('.star-signal');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const starIndex = () => stars.findIndex(star => star.checked);
+  // Project each marker onto the orbit, whose SVG pathLength is normalized to 1000.
+  const stops = stars.map(star => {
+    const style = star.parentElement.style;
+    const x = Number(style.getPropertyValue('--x'));
+    const y = Number(style.getPropertyValue('--y'));
+    const distance = points.map(p => (p.x - x)**2 + (p.y - y)**2);
+    return 1000 * distance.indexOf(Math.min(...distance)) / points.length;
+  });
+  let previous = starIndex();
+  function reflectStar() {
+    const index = starIndex();
+    const pad = number => String(number).padStart(2, '0');
+    $('.star-count').textContent = pad(index + 1) + ' / ' + pad(stars.length);
+    // Follow the shorter arc on selection. Nothing moves while the visitor reads.
+    const start = stops[previous];
+    const delta = (stops[index] - start + 1500) % 1000 - 500;
+    previous = index;
+    if (!delta || reducedMotion.matches || !signal.animate) return;
+    signal.getAnimations().forEach(animation => animation.cancel());
+    signal.animate({
+      strokeDashoffset: [-start + 'px', -(start + delta) + 'px'],
+      opacity: [0, 1, 0]
+    }, {duration: 300 + Math.abs(delta) * .65, easing: 'ease-in-out'});
+  }
+  function selectStar(star) {
+    star.checked = true;
+    reflectStar();
+  }
+  $('#influences').addEventListener('change', reflectStar);
+  starNav.addEventListener('click', event => {
+    const button = event.target.closest('[data-move]');
+    if (!button) return;
+    const next = stars[(starIndex() + Number(button.dataset.move) + stars.length) % stars.length];
+    selectStar(next);
+    $('.star-status').textContent = next.parentElement.querySelector('.reflection').innerText;
+  });
+  reflectStar();
+  starNav.hidden = false;
 
   // Reveal folded sections for shared links and Quick links, including individual projects.
   function revealCollection(hash) {
@@ -275,9 +328,9 @@
   addCommand('About me', '#about', 'background Hamadan');
   addCommand('My influences', '#influences', 'stars');
   addCommand('Death spiral', '?figure=death-spiral', 'sculpture vortex figure 04');
-  for (const input of document.querySelectorAll('.star input')) {
-    const link = addCommand(input.labels[0].textContent, '#influences', 'influence');
-    link.addEventListener('click', () => { input.checked = true; });
+  for (const input of stars) {
+    const link = addCommand(input.labels[0].textContent, '#influences', 'influence ' + input.parentElement.querySelector('p').textContent);
+    link.addEventListener('click', () => selectStar(input));
   }
   addCommand('Research', '#research', 'publications articles');
   addCommand('Experience & education', '#resume', 'résumé resume کوئرا المپیک فناوری داور ' + $('.positions').innerText);

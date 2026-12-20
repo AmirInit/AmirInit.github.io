@@ -4,7 +4,7 @@
 
 [![Amir Parsa Rabiei and a trefoil knot drawn with blue and violet filaments](assets/img/og.png)](https://amirinit.github.io/)
 
-The [About section](https://amirinit.github.io/#about) pairs five influences with five questions. The star map is symbolic. You can use the arrow keys to select a star, even with JavaScript off.
+The [star map](https://amirinit.github.io/#influences) pairs eight influences with questions I ask myself. Select a star or use the arrow keys to follow the figure eight. The markers and questions also work without JavaScript. A brief light traces the orbit on selection unless you prefer reduced motion.
 
 The portfolio runs on GitHub Pages as static HTML, CSS and JavaScript. Projects, publications, contact details and the CV remain accessible with JavaScript disabled. Press **Ctrl K** or **⌘ K** to search the site.
 
