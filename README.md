@@ -27,6 +27,7 @@ The portfolio links to the player with `#play`. Direct visits show a poster unti
 Run `python3 -m http.server 8000` from the repository root and open [localhost](http://localhost:8000/). The site needs no package installation or build step.
 
 - Edit the project and paper articles in [index.html](index.html). Quick links use their headings and IDs.
+- The [certificate gallery](https://amirinit.github.io/#certificates) groups documents by event. Add each preview and its related links to the same list item. The viewer uses the preview’s alt text or the related link’s `data-caption` and follows document order.
 - Each [media entry](https://amirinit.github.io/#press) pairs a short English summary with the original Persian headline. Both point to the same source. Keep local reposts labeled separately from interviews and reports.
 - The [journal guide](blog/README.md) covers local posts. Keep [sitemap.xml](sitemap.xml) in sync with public URLs.
 - Edit [resume/resume.typ](resume/resume.typ) and preview with `typst compile resume/resume.typ assets/resume.pdf`. The existing Actions workflow rebuilds the PDF when the résumé source changes on main.

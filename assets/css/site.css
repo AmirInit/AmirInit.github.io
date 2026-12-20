@@ -327,9 +327,9 @@ figcaption button.circle { width: 36px; height: 36px; font-size: 13px; border-co
 }
 .star input:checked ~ p { visibility: visible; opacity: 1; transition: opacity .32s }
 
-/* Preserve the illustrated archive for readers who want the code. */
-.software { border-top: 1px solid var(--line) }
-.software summary {
+/* Collapsible collections below the résumé. */
+.collection { border-top: 1px solid var(--line) }
+.collection summary {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -339,19 +339,104 @@ figcaption button.circle { width: 36px; height: 36px; font-size: 13px; border-co
   font-weight: 590;
   letter-spacing: -.03em;
 }
-.software summary::-webkit-details-marker { display: none }
-.software summary:hover { color: var(--accent) }
-.software summary span { display: grid; width: 32px; height: 32px; place-content: center; border: 1px solid var(--stroke); border-radius: 50% }
-.software summary span::before, .software summary span::after {
+.collection summary::-webkit-details-marker { display: none }
+.collection summary:hover { color: var(--accent) }
+.collection summary span { display: grid; width: 32px; height: 32px; place-content: center; border: 1px solid var(--stroke); border-radius: 50% }
+.collection summary span::before, .collection summary span::after {
   content: "";
   grid-area: 1/1;
   width: 13px;
   height: 1.5px;
   background: var(--accent);
 }
-.software summary span::after { transform: rotate(90deg); transition: transform .2s }
-.software[open] summary span::after { transform: none }
+.collection summary span::after { transform: rotate(90deg); transition: transform .2s }
+.collection[open] summary span::after { transform: none }
 .software > .jump { margin-block: 24px 46px }
+.collection summary small { margin: 0 18px 0 auto; color: var(--muted); font: 400 12px var(--mono); letter-spacing: .05em }
+.certificate-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 30px clamp(18px, 1.8vw, 28px);
+  padding-bottom: 46px;
+}
+.certificate-grid li { min-width: 0; break-inside: avoid }
+.certificate-grid time { margin: 17px 0 6px }
+.certificate-grid h3 { font-size: 18px }
+.certificate-grid p { padding: 4px 0 0; color: var(--text); font-size: 14px; line-height: 1.5 }
+.related-scan {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  font-size: 13px;
+  font-weight: 575;
+  color: var(--accent);
+}
+.related-scan + .related-scan { margin-left: 14px }
+.related-scan:hover { color: var(--ink) }
+.mount, .viewer-page {
+  container-type: size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.mount {
+  aspect-ratio: 1.75;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(circle, var(--line) .7px, transparent .9px) center / 16px 16px,
+    radial-gradient(ellipse at center, #9471ff1c, transparent 80%), var(--surface);
+  cursor: zoom-in;
+}
+.mount img, .viewer-page img {
+  width: auto;
+  flex: none;
+  max-width: var(--fit-width);
+  max-height: var(--fit-height);
+  box-shadow: 0 6px 22px #06051b40;
+}
+/* Keep the original photograph intact. Its height becomes its displayed width. */
+img.quarter-turn { rotate: -90deg; max-width: var(--fit-height); max-height: var(--fit-width) }
+.mount img {
+  --fit-width: 86cqw;
+  --fit-height: 79cqh;
+  border-radius: 2px;
+  filter: saturate(.78) brightness(.94);
+  transition: scale .35s, filter .35s;
+}
+.mount:is(:hover,:focus-visible) { border-color: var(--stroke) }
+.mount:is(:hover,:focus-visible) img { scale: 1.035; filter: none }
+#certificate-viewer {
+  width: min(1100px, 96vw);
+  height: 92vh;
+  height: 92dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+}
+#certificate-viewer[open] { display: flex; flex-direction: column }
+.viewer-tools { display: flex; align-items: center; gap: 4px; padding: 8px 12px }
+.viewer-count { color: var(--text); font: 400 13px var(--mono) }
+#zoom-scan { margin-left: auto }
+#zoom-scan[aria-pressed="true"] path:last-child { display: none }
+.viewer-scroll { flex: 1; overflow: auto; overscroll-behavior: contain; background: var(--bg) }
+.viewer-scroll:focus-visible { outline-offset: -2px }
+.viewer-page:not(.zoomed) { touch-action: pinch-zoom }
+.viewer-page { height: 100%; width: 100% }
+.viewer-page img { --fit-width: 100cqw; --fit-height: 100cqh; cursor: zoom-in }
+.viewer-page.zoomed { width: max(100%, var(--page-width)); height: max(100%, var(--page-height)) }
+.viewer-page.zoomed img { cursor: zoom-out }
+.viewer-caption { padding: 16px 22px; font-size: 14px; text-align: center; line-height: 1.5; text-wrap: balance }
+@media (max-width: 600px), (max-height: 520px) {
+  #certificate-viewer { width: 100%; height: 100vh; height: 100dvh; border: none; border-radius: 0 }
+  .viewer-caption { padding: 12px 16px; font-size: 13px }
+  .viewer-tools { padding: 5px 8px }
+}
+@media (max-height: 420px) {
+  .viewer-caption { padding-block: 6px; max-height: 24dvh; overflow: auto }
+}
 @media (max-width: 1100px) {
   .about { column-gap: 5%; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr) }
 }

@@ -30,8 +30,8 @@
     }
   </script>
   <script src="assets/js/theme.js"></script>
-  <link rel="stylesheet" href="assets/css/site.css?v=31e5aab8">
-  <script src="assets/js/site.js?v=acbbec7c" defer></script>
+  <link rel="stylesheet" href="assets/css/site.css?v=7df6d4a0">
+  <script src="assets/js/site.js?v=e6046c1e" defer></script>
   <script src="assets/js/sculpture.js?v=72734ad1" defer></script>
 </head>
 <body id="top">
@@ -209,7 +209,73 @@
       </section>
     </div>
 
-    <details class="wrap software" id="work">
+    <details class="wrap collection" id="certificates">
+      <summary>Certificates <small>2019–2021</small><span aria-hidden="true"></span></summary>
+      <ul class="certificate-grid">
+        <li>
+          <a class="mount" href="assets/img/certificates/khayyam.webp">
+            <img loading="lazy" decoding="async" src="assets/img/certificates/khayyam.webp" width="1536" height="1067"
+                 alt="Participation in the Khayyam International Invention and Innovation Festival at Isfahan University of Technology">
+          </a>
+          <time class="category" datetime="2021-05-15">May 2021</time>
+          <h3>Khayyam Innovation Festival</h3>
+          <p>Participation · Isfahan University of Technology</p>
+        </li>
+        <li>
+          <a class="mount" href="assets/img/certificates/ibn-sina-award.webp">
+            <img loading="lazy" decoding="async" src="assets/img/certificates/ibn-sina-award.webp" width="1536" height="1053"
+                 alt="Third place in physics and astronomy seminars at the 5th National Ibn Sina Student Festival">
+          </a>
+          <time class="category" datetime="2020-09">Sep 2020</time>
+          <h3>Ibn Sina Student Festival</h3>
+          <p>Third place · Physics and astronomy seminars</p>
+          <a class="related-scan" href="assets/img/certificates/ibn-sina-participation.webp"
+             data-caption="Participation in the 5th National Ibn Sina Student Festival, International Avicenna Research Center">Participation certificate <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
+        </li>
+        <li>
+          <a class="mount" href="assets/img/certificates/basic-robotics.webp">
+            <img loading="lazy" decoding="async" src="assets/img/certificates/basic-robotics.webp" width="1536" height="1064"
+                 alt="Attendance at the 10-hour Robotics Basic course at Ali Khorshidi Benam Academy">
+          </a>
+          <time class="category" datetime="2020-03">Mar 2020</time>
+          <h3>Basic Robotics</h3>
+          <p>10 hours · Ali Khorshidi Benam Academy</p>
+        </li>
+        <li>
+          <a class="mount" href="assets/img/certificates/hamadan-research.webp">
+            <img loading="lazy" decoding="async" src="assets/img/certificates/hamadan-research.webp" width="1107" height="1536"
+                 alt="Recognition as an outstanding student researcher and innovator by the Hamadan Provincial Department of Education">
+          </a>
+          <time class="category" datetime="2019-12">Dec 2019</time>
+          <h3>Student Research &amp; Innovation</h3>
+          <p>Hamadan Provincial Department of Education</p>
+        </li>
+        <li>
+          <a class="mount" href="assets/img/certificates/tokyo-paper.webp">
+            <img class="quarter-turn" loading="lazy" decoding="async" src="assets/img/certificates/tokyo-paper.webp" width="1058" height="1536"
+                 alt="“Deep face recognition using imperfect facial data” — paper accepted for oral presentation at the International Congress on Science and Engineering, Tokyo">
+          </a>
+          <time class="category" datetime="2019-11">Nov 2019</time>
+          <h3>Deep Face Recognition</h3>
+          <p>Oral presentation · Tokyo, Japan</p>
+          <a class="related-scan" href="assets/img/certificates/tokyo-wissen.webp"
+             data-caption="Wissen certificate of attendance and presentation at the International Congress on Science and Engineering, Tokyo">Wissen <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
+          <a class="related-scan" href="assets/img/certificates/tokyo-science-nordic.webp"
+             data-caption="Science Nordic certificate of completion for the International Congress on Science and Engineering, Tokyo">Science Nordic <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
+        </li>
+        <li>
+          <a class="mount" href="assets/img/certificates/kotlin.webp">
+            <img loading="lazy" decoding="async" src="assets/img/certificates/kotlin.webp" width="1086" height="1536"
+                 alt="Kotlin training completed with Clicksite, certified by OxfordCert Universal Academy">
+          </a>
+          <time class="category" datetime="2019-04-21">Apr 2019</time>
+          <h3>Kotlin Programming</h3>
+          <p>8 hours · Clicksite and OxfordCert</p>
+        </li>
+      </ul>
+    </details>
+
+    <details class="wrap collection software" id="work">
       <summary>Public projects <span aria-hidden="true"></span></summary>
       <div class="projects">
         <article class="project" id="archive">
@@ -442,6 +508,21 @@
   </footer>
 
   <div id="toast" role="status"></div>
+  <dialog id="certificate-viewer" aria-label="Certificate viewer" aria-describedby="scan-caption">
+    <div class="viewer-tools">
+      <button class="icon-button" type="button" aria-label="Previous certificate" data-step="-1"><svg class="icon flip" aria-hidden="true"><use href="assets/img/controls.svg#next"/></svg></button>
+      <span class="viewer-count"></span>
+      <button class="icon-button" type="button" aria-label="Next certificate" data-step="1"><svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#next"/></svg></button>
+      <button class="icon-button" type="button" aria-label="Zoom in" aria-pressed="false" id="zoom-scan">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6"/><path d="M10 7v6"/></svg>
+      </button>
+      <form method="dialog"><button class="icon-button" aria-label="Close viewer" autofocus><svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#close"/></svg></button></form>
+    </div>
+    <div class="viewer-scroll" tabindex="0" aria-label="Certificate image">
+      <div class="viewer-page"><img alt=""></div>
+    </div>
+    <p id="scan-caption" class="viewer-caption" aria-live="polite"></p>
+  </dialog>
   <dialog id="commands" aria-labelledby="command-title">
     <div class="command-head">
       <h2 id="command-title">Quick links</h2>

@@ -77,17 +77,16 @@
   }
   drawSky($('.sky canvas'));
 
-  // Keep old project links and results from Quick links usable while the archive is folded.
-  const software = $('#work');
-  function revealProject(hash) {
-    const target = document.getElementById(hash.slice(1));
-    if (target && software.contains(target)) software.open = true;
+  // Reveal folded sections for shared links and Quick links, including individual projects.
+  function revealCollection(hash) {
+    const collection = document.getElementById(hash.slice(1))?.closest('details.collection');
+    if (collection) collection.open = true;
   }
-  revealProject(location.hash);
-  window.addEventListener('hashchange', () => revealProject(location.hash));
+  revealCollection(location.hash);
+  window.addEventListener('hashchange', () => revealCollection(location.hash));
   document.addEventListener('click', event => {
     const link = event.target.closest('a[href^="#"]');
-    if (link) revealProject(link.hash);
+    if (link) revealCollection(link.hash);
   });
 
   const locations = [
@@ -166,9 +165,92 @@
     }
   }
 
-  // Reuse actual destinations so the quick links stay in sync with the portfolio.
   const dialog = $('#commands');
   if (typeof dialog.showModal !== 'function') return;
+
+  // The gallery links still open the files directly without dialog support.
+  const viewer = $('#certificate-viewer');
+  const scans = [...document.querySelectorAll('.certificate-grid a')];
+  const viewport = $('.viewer-scroll');
+  const page = $('.viewer-page');
+  const photo = page.querySelector('img');
+  const zoom = $('#zoom-scan');
+  const scanCaption = link => link.querySelector('img')?.alt || link.dataset.caption;
+  let scanIndex = 0;
+
+  function setZoom(enlarged, x = .5, y = .5) {
+    if (enlarged && !photo.naturalWidth) return;
+    if (enlarged) {
+      const turned = photo.classList.contains('quarter-turn');
+      page.style.setProperty('--page-width', (turned ? photo.naturalHeight : photo.naturalWidth) + 'px');
+      page.style.setProperty('--page-height', (turned ? photo.naturalWidth : photo.naturalHeight) + 'px');
+    }
+    page.classList.toggle('zoomed', enlarged);
+    zoom.setAttribute('aria-pressed', String(enlarged));
+    zoom.setAttribute('aria-label', enlarged ? 'Zoom out' : 'Zoom in');
+    viewport.scrollLeft = x * page.clientWidth - viewport.clientWidth / 2;
+    viewport.scrollTop = y * page.clientHeight - viewport.clientHeight / 2;
+  }
+  function showScan(index) {
+    scanIndex = (index + scans.length) % scans.length;
+    const link = scans[scanIndex];
+    const preview = link.querySelector('img');
+    setZoom(false);
+    photo.className = preview?.className || '';
+    photo.src = link.href;
+    $('.viewer-count').textContent = (scanIndex + 1) + ' / ' + scans.length;
+    $('#scan-caption').textContent = scanCaption(link) + ' · ' +
+      link.closest('li').querySelector('time').textContent;
+    if (!viewer.open) viewer.showModal();
+  }
+  scans.forEach((link, index) => {
+    link.setAttribute('aria-haspopup', 'dialog');
+    if (link.dataset.caption) link.setAttribute('aria-label', link.dataset.caption);
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      showScan(index);
+    });
+  });
+  viewer.addEventListener('click', event => {
+    const step = event.target.closest('[data-step]');
+    if (step) showScan(scanIndex + Number(step.dataset.step));
+    if (event.target === viewer) viewer.close();
+  });
+  viewer.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || page.classList.contains('zoomed')) return;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      event.preventDefault();
+      showScan(scanIndex + (event.key === 'ArrowRight' ? 1 : -1));
+    }
+  });
+  zoom.addEventListener('click', () => setZoom(!page.classList.contains('zoomed')));
+  photo.addEventListener('click', event => {
+    const rect = photo.getBoundingClientRect();
+    setZoom(!page.classList.contains('zoomed'),
+      (event.clientX - rect.left) / rect.width, (event.clientY - rect.top) / rect.height);
+  });
+  let start;
+  viewport.addEventListener('touchstart', event => {
+    start = event.touches.length === 1 && !page.classList.contains('zoomed') ? event.touches[0] : null;
+  }, {passive: true});
+  // Consume a horizontal swipe so a browser fling cannot swallow the next tap.
+  // Leave pinch gestures and scrolling a magnified page to the browser.
+  viewport.addEventListener('touchmove', event => {
+    if (start && event.cancelable && Math.abs(event.touches[0].clientX - start.clientX) > 10) {
+      event.preventDefault();
+    }
+  }, {passive: false});
+  viewport.addEventListener('touchcancel', () => { start = null; });
+  viewport.addEventListener('touchend', event => {
+    if (!start) return;
+    const dx = event.changedTouches[0].clientX - start.clientX;
+    const dy = event.changedTouches[0].clientY - start.clientY;
+    if (Math.abs(dx) > Math.max(50, Math.abs(dy) * 2)) showScan(scanIndex + Math.sign(-dx));
+    start = null;
+  });
+
+  // Reuse actual destinations so the quick links stay in sync with the portfolio.
   const trigger = $('#command-trigger');
   const list = dialog.querySelector('ul');
   const input = dialog.querySelector('input');
@@ -200,6 +282,7 @@
   addCommand('Research', '#research', 'publications articles');
   addCommand('Experience & education', '#resume', 'résumé resume کوئرا المپیک فناوری داور ' + $('.positions').innerText);
   addCommand('Recognition', '#recognition', 'awards CTF Khwarizmi');
+  addCommand('Certificates', '#certificates', 'مدارک گواهی افتخارات ' + $('.certificate-grid').textContent + ' ' + scans.map(scanCaption).join(' '));
   addCommand('Public projects', '#work', 'software open source');
   addCommand('In the media', '#press', 'press news interviews coverage رسانه اخبار مصاحبه');
   for (const story of document.querySelectorAll('.press-list a')) {
@@ -241,7 +324,7 @@
   }
   function openCommands() {
     openPanel(null);
-    if (dialog.open) return;
+    if (dialog.open || viewer.open) return;
     input.value = '';
     dialog.showModal();
     input.focus();
