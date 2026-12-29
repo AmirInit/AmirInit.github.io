@@ -1,0 +1,35 @@
+name: Verify live Pages sites
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check public DNS and HTTPS
+        shell: bash
+        run: |
+          for host in amirinit.github.io amirparsarabiei.ir www.amirparsarabiei.ir; do
+            echo "$host"
+            dig +short "$host" A
+            dig +short "$host" AAAA
+            openssl s_client -connect "$host:443" -servername "$host" -verify_hostname "$host" -verify_return_error </dev/null 2>/dev/null |
+              openssl x509 -noout -subject -issuer -dates
+            curl --fail --silent --show-error --compressed --max-time 15 -o /dev/null \
+              -w '%{http_code} %{url_effective} %{redirect_url}\n' "https://$host/"
+          done
+          curl --silent --show-error --compressed --max-time 15 -o /dev/null \
+            -w '%{http_code} %{url_effective} %header{x-robots-tag}\n' https://amirparsa-portfolio.pages.dev/
+      - name: Compare the release and exercise both sites in Chrome
+        run: |
+          python3 scripts/publish.py
+          npm install --prefix "$RUNNER_TEMP/browser" --no-audit --no-fund --ignore-scripts playwright-core@1.66.1
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/verify-production.cjs
