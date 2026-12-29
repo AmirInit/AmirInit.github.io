@@ -16,7 +16,9 @@ async function request(url, status, headers) {
 async function compare(origin) {
   async function checkFile(file) {
     const missing = file === '404.html';
-    const path = missing ? 'missing-page-check' : file.replace(/(^|\/)index\.html$/, '$1');
+    let path = missing ? 'missing-page-check' : file.replace(/(^|\/)index\.html$/, '$1');
+    // Pages serves standalone HTML articles at extensionless paths.
+    if (origin === mirror) path = path.replace(/\.html$/, '');
     const response = await request(origin + '/' + path, missing ? 404 : 200);
     const content = Buffer.from(await response.arrayBuffer());
     assert(content.equals(fs.readFileSync('dist/' + file)), 'Content differs at ' + response.url);

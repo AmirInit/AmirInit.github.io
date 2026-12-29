@@ -1,12 +1,12 @@
 # Amir Parsa Rabiei
 
-[Portfolio](https://amirinit.github.io/) · [Journal](https://amirinit.github.io/blog/) · [CV](https://amirinit.github.io/assets/resume.pdf)
+[Portfolio](https://amirinit.github.io/) · [amirparsarabiei.ir](https://amirparsarabiei.ir/) · [Journal](https://amirinit.github.io/blog/) · [CV](https://amirinit.github.io/assets/resume.pdf)
 
 [![Amir Parsa Rabiei and a trefoil knot drawn with blue and violet filaments](assets/img/og.png)](https://amirinit.github.io/)
 
 The [star map](https://amirinit.github.io/#influences) pairs eight influences with questions I ask myself. Select a star or use the arrow keys to follow the figure eight. The markers and questions also work without JavaScript. A brief light traces the orbit on selection unless you prefer reduced motion.
 
-The portfolio runs on GitHub Pages as static HTML, CSS and JavaScript. Projects, publications, contact details and the CV remain accessible with JavaScript disabled. Press **Ctrl K** or **⌘ K** to search the site.
+GitHub Pages and Cloudflare Pages publish the same static HTML, CSS and JavaScript from `main`. See the [deployment guide](DEPLOYMENT.md) for the build, domain settings, verification and rollback. Projects, publications, contact details and the CV remain accessible with JavaScript disabled. Press **Ctrl K** or **⌘ K** to search the site.
 
 ## The figures
 
