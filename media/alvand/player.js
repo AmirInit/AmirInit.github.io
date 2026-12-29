@@ -52,7 +52,10 @@
   film.controls = false;
   start.hidden = chapters.hidden = false;
   film.addEventListener('play', reveal);
-  film.addEventListener('error', reveal);
+  film.addEventListener('error', () => {
+    // The delivery handler may already have switched a failed preload to the mirror.
+    if (film.error) reveal();
+  });
   film.addEventListener('timeupdate', markChapter);
   start.addEventListener('click', () => {
     reveal();

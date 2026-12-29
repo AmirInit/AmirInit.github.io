@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+from urllib.parse import quote
 
 from journal import render
 from validate import validate
@@ -78,6 +79,14 @@ def bundle_page(path):
         html = html.replace("</body>", sprite + "</body>")
     logo = b64encode((images / "mark.svg").read_bytes()).decode("ascii")
     html = re.sub(r'src="(?:\.\./)*/?assets/img/mark\.svg"', f'src="data:image/svg+xml;base64,{logo}"', html)
+    if path == OUTPUT / "index.html":
+        # These three small vector illustrations compress together. Keep each
+        # SVG in its own image context so gradients with the same ID cannot clash.
+        def artwork(match):
+            svg = (images / "work" / match[1]).read_text(encoding="utf-8")
+            return 'src="data:image/svg+xml,' + quote(svg, safe="/:=(),") + '"'
+
+        html = re.sub(r'src="assets/img/work/([a-z0-9-]+\.svg)"', artwork, html)
     if path.name == "index.html":
         diagnostics = """<script>
 if (new URLSearchParams(location.search).get('vitals') === '1') {

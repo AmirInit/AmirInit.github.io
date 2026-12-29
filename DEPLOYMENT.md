@@ -18,7 +18,9 @@ Preview the output from a fresh checkout with `python3 scripts/publish.py` and `
 
 The build embeds theme initialization, styles, the mark, SVG controls and the page's scripts in every indexed HTML document. Scripts that depend on the DOM run near the end of the body. Keep the originals in the repository and edit those sources. The publisher recognizes the current script and stylesheet tags. After adding or renaming a dependency, check the built markup. Keep the font declarations at the start of `site.css`, before `:root`.
 
-The [delivery helper](assets/js/delivery.js) limits retries to public assets on the custom domain. The original host gets the first request. If font loading fails or times out after 1.2 seconds, the page tries the same files on GitHub Pages. The reduced-motion poster has a 1.8-second fallback. If audio or video playback makes no progress for 2.5 seconds after play, waiting or seeking, the player retries the original media on GitHub Pages at the selected position. This can send an additional asset request to GitHub. All navigation stays on the visitor's host. See [measurements and limitations](PERFORMANCE.md).
+The build embeds the three small SVG covers on the homepage as separate image data URLs. This lets a rapid scroll reveal the pictures without waiting for three additional requests. The larger certificate scans, interview and audio remain separate files.
+
+The [delivery helper](assets/js/delivery.js) limits retries to public assets on the custom domain. The original host gets the first request. If font loading fails or times out after 1.2 seconds, the page tries the same files on GitHub Pages. The reduced-motion poster has a 1.8-second fallback. If audio or video playback makes no progress for 2.5 seconds after play, waiting or seeking, the player retries the original media on GitHub Pages at the selected position. A video load error also triggers one immediate retry, including when metadata fails before the page finishes parsing. A paused video stays paused. This can send an additional asset request to GitHub. All navigation stays on the visitor's host. See [measurements and limitations](PERFORMANCE.md).
 
 The [Typst workflow](.github/workflows/typst-resume.yml) rebuilds the CV on résumé source changes. Its generated PDF commit must be eligible for Cloudflare builds. GitHub suppresses push workflows on commits from its workflow token, so the Pages workflow also checks the latest `main` after a successful Typst push run advances the branch.
 
@@ -67,7 +69,7 @@ Use the installed `cf` CLI with the personal profile. Before any change, inspect
 )
 ```
 
-Compare both deployment SHAs with `git rev-parse origin/main` after fetching. After publication, check [Verify live Pages sites](.github/workflows/verify-pages.yml) in Actions on `main`, or use `gh workflow run verify-pages.yml --ref main`. This read-only check uses public DNS, OpenSSL, curl and Chrome with Playwright. It verifies redirects, compares published bytes against a fresh build, checks media ranges, and exercises the desktop and mobile sites. Test external journal destinations separately when they change.
+Compare both deployment SHAs with `git rev-parse origin/main` after fetching. After publication, check [Verify live Pages sites](.github/workflows/verify-pages.yml) in Actions on `main`, or use `gh workflow run verify-pages.yml --ref main`. This read-only check uses public DNS, OpenSSL, curl and Chrome with Playwright. It verifies redirects, compares published bytes against a fresh build, checks media ranges, and exercises the desktop and mobile sites. It also logs project image readiness and time to the first playing event. One isolated Chrome page simulates an MP4 failure to check caption access and chapter playback from the second host. Test external journal destinations separately when they change.
 
 ### Migration check on 29 December 2026
 

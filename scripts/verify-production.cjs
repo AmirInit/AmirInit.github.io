@@ -176,6 +176,7 @@ async function exercise(browser, origin, mobile) {
       .filter(e => e.name.includes('/assets/img/work/')).map(e => Math.round(e.duration))};
   });
   assert.equal(covers.decoded.length, 3);
+  assert.deepEqual(covers.transfers, [], 'Artwork must not wait on separate image requests');
   console.log(origin, device, 'project covers at scroll, decode and transfer ms', JSON.stringify(covers));
   await page.evaluate(() => window.scrollTo({top: 0, behavior: 'instant'}));
   for (const project of ['archive', 'wind', 'life']) {
@@ -252,6 +253,38 @@ async function exercise(browser, origin, mobile) {
   console.log(origin, mobile ? 'mobile' : 'desktop', 'passed including', articles.length, 'articles');
 }
 
+// Simulate a failed metadata request in this browser context only. Verify
+// real cross-origin range playback and caption access without redirecting the page.
+async function checkVideoRecovery(browser) {
+  const page = await browser.newPage();
+  page.setDefaultTimeout(15000);
+  const clip = '/media/alvand/interview.mp4';
+  let failed = false;
+  try {
+    await page.route(mirror + clip, route => {
+      failed = true;
+      return route.abort('failed');
+    });
+    await page.goto(mirror + '/media/alvand/?t=79', {waitUntil: 'domcontentloaded'});
+    await page.waitForFunction(url => {
+      const film = document.querySelector('video');
+      return film.currentSrc === url && film.readyState >= 1;
+    }, primary + clip);
+    assert(failed);
+    assert(await page.locator('video').evaluate(video => video.paused));
+    await page.click('.start');
+    await page.waitForFunction(() => {
+      const film = document.querySelector('video');
+      return !film.paused && film.currentTime >= 79 && film.videoWidth > 0 &&
+        [...film.querySelectorAll('track')].some(track => track.readyState === 2);
+    });
+    assert.equal(new URL(page.url()).origin, mirror);
+    console.log('Simulated video failure recovered with captions and chapter position on', mirror);
+  } finally {
+    await page.context().close();
+  }
+}
+
 async function checkRedirects() {
   const path = '/blog/?a=1&b=two%20words';
   for (const [from, to] of [['http://amirinit.github.io', primary], ['http://amirparsarabiei.ir', mirror],
@@ -275,6 +308,7 @@ async function report(checks) {
 async function verifyHost(browser, origin) {
   await waitForRelease(origin);
   await report([compare(origin), exercise(browser, origin, false), exercise(browser, origin, true)]);
+  if (origin === mirror) await checkVideoRecovery(browser);
 }
 
 (async () => {
