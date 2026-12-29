@@ -12,7 +12,7 @@ GitHub Pages and Cloudflare Pages publish the same static HTML, CSS and JavaScri
 
 The first drawing is a trefoil knot. Drag it to rotate, or focus it and use the arrow keys. **Home** restores the original angle. The buttons under the drawing switch between the knot, a toroidal wave, a figure eight and a [death spiral](https://amirinit.github.io/?figure=death-spiral).
 
-[The renderer](assets/js/sculpture.js) sweeps filaments around a parametric curve. Two waves twist the bundle as light travels along it. A cached depth map dims the far side of each crossing. A local WebP supplies the first frame and a still image for visitors who prefer reduced motion.
+[The renderer](assets/js/sculpture.js) sweeps filaments around a parametric curve. Two waves twist the bundle as light travels along it. A cached depth map dims the far side of each crossing. The animated view draws directly to canvas. A full-resolution WebP supplies the still for reduced motion and browsers without JavaScript.
 
 A separate canvas draws slowly drifting particles around each curve. The dotted grid stays still until the pointer moves nearby, then eases back into place. The lower-left button pauses both layers. The animation stops when the figure or tab is out of view.
 
@@ -24,7 +24,7 @@ The portfolio links to the player with `#play`. Direct visits show a poster unti
 
 ## Local development
 
-Run `python3 -m http.server 8000` from the repository root and open [localhost](http://localhost:8000/). The site needs no package installation or build step.
+Run `python3 -m http.server 8000` from the repository root and open [localhost](http://localhost:8000/) to preview the source. The [deployment guide](DEPLOYMENT.md) explains how to preview the bundled site. See [performance measurements](PERFORMANCE.md) and the [content plan](CONTENT-PLAN.md) for follow-up work.
 
 - Edit the project and paper articles in [index.html](index.html). Quick links use their headings and IDs.
 - The [certificate gallery](https://amirinit.github.io/#certificates) groups documents by event. Add each preview and its related links to the same list item. The viewer uses the preview’s alt text or the related link’s `data-caption` and follows document order.
