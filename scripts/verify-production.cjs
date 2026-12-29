@@ -80,6 +80,15 @@ async function exercise(browser, origin, mobile) {
     : {viewport: {width: 1440, height: 950}, reducedMotion: 'no-preference'});
   const page = await context.newPage();
   page.setDefaultTimeout(12000);
+  // Synthetic timings only. Never send visitor data or enforce a network speed threshold.
+  const device = mobile ? 'mobile' : 'desktop';
+  await page.addInitScript(() => {
+    document.addEventListener('playing', event => {
+      if (event.target instanceof HTMLVideoElement && !performance.getEntriesByName('interview-start').length) {
+        performance.mark('interview-start');
+      }
+    }, true);
+  });
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
@@ -154,6 +163,21 @@ async function exercise(browser, origin, mobile) {
     await page.click('#next');
   }
   assert(await page.locator('#selected').isVisible());
+  const covers = await page.evaluate(async () => {
+    const images = [...document.querySelectorAll('#work .cover img')];
+    const start = performance.now();
+    document.querySelector('#work').scrollIntoView({behavior: 'instant'});
+    const ready = images.map(img => img.complete && img.naturalWidth > 0);
+    const decoded = await Promise.all(images.map(async img => {
+      await img.decode();
+      return Math.round(performance.now() - start);
+    }));
+    return {ready, decoded, transfers: performance.getEntriesByType('resource')
+      .filter(e => e.name.includes('/assets/img/work/')).map(e => Math.round(e.duration))};
+  });
+  assert.equal(covers.decoded.length, 3);
+  console.log(origin, device, 'project covers at scroll, decode and transfer ms', JSON.stringify(covers));
+  await page.evaluate(() => window.scrollTo({top: 0, behavior: 'instant'}));
   for (const project of ['archive', 'wind', 'life']) {
     assert(await page.locator('#work #' + project + ' a.project-main').isVisible(), project);
   }
@@ -186,6 +210,14 @@ async function exercise(browser, origin, mobile) {
     await page.keyboard.press('Escape');
     await page.click('.watch');
     await checkPage('/media/alvand/', '#play');
+    await page.waitForFunction(() => performance.getEntriesByName('interview-start').length > 0);
+    const startup = await page.evaluate(() => {
+      const film = document.querySelector('video');
+      return {msFromNavigation: Math.round(performance.getEntriesByName('interview-start')[0].startTime),
+        videoOrigin: new URL(film.currentSrc).origin,
+        posterMs: Math.round(performance.getEntriesByName(film.poster)[0]?.duration) || null};
+    });
+    console.log(origin, 'interview playback', JSON.stringify(startup));
     await page.click('.chapters button[data-start="78.85"]');
     await page.waitForFunction(() => {
       const v = document.querySelector('video');
