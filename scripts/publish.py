@@ -43,6 +43,12 @@ def bundle_page(path):
         text = source.read_text(encoding="utf-8")
         if source.suffix == ".css":
             text = text.replace("url(../fonts/", "url(/assets/fonts/")
+            if source.name == "site.css":
+                # The native @font-face rules remain the default, including without JS.
+                fonts, rest = text.split(":root", 1)
+                delivery = (OUTPUT / "assets/js/delivery.js").read_text(encoding="utf-8")
+                return (f'<style id="local-fonts">{fonts}</style>\n<script>\n{delivery}</script>\n'
+                        f'<style>:root{rest}</style>')
             return f"<style>\n{text}</style>"
         if "</script" in text.lower():
             raise ValueError(f"Closing script tag in {source}")
