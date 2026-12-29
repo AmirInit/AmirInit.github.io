@@ -1,0 +1,40 @@
+<p>Which single day on my GitHub calendar would change the most cells in Conway’s Game of Life? My first instinct was to look for the busiest square. But a day with twenty contributions and a day with one both start as a single live cell. Their neighbors make the difference.</p>
+<h2>Start with three days</h2>
+<p>Imagine that I contributed on Monday, Tuesday and Wednesday of the same week. On GitHub those days form a vertical line. Leave every other square empty and you get a pattern called a blinker.</p>
+<figure>
+  <svg viewBox="0 0 460 288" width="100%" role="img" aria-labelledby="blinker-title blinker-desc">
+    <title id="blinker-title">A blinker with and without its middle cell</title>
+    <desc id="blinker-desc">In the top row, three vertical cells become three horizontal cells in one generation. In the bottom row, removing Tuesday leaves two separated cells that both die. The final board is empty.</desc>
+    <rect width="460" height="288" rx="18" fill="#121524"/>
+    <g fill="#f4f5ff" font-size="18" font-weight="600">
+      <text x="192" y="33" text-anchor="middle">Start</text>
+      <text x="358" y="33" text-anchor="middle">One step</text>
+      <text x="22" y="105">All 3 days</text>
+      <text x="22" y="226">Skip Tue</text>
+    </g>
+    <g stroke="#757c9a" stroke-width="1.5" fill="none">
+      <path d="M144 52h96v96h-96z M176 52v96 M208 52v96 M144 84h96 M144 116h96"/>
+      <path d="M310 52h96v96h-96z M342 52v96 M374 52v96 M310 84h96 M310 116h96"/>
+      <path d="M144 172h96v96h-96z M176 172v96 M208 172v96 M144 204h96 M144 236h96"/>
+      <path d="M310 172h96v96h-96z M342 172v96 M374 172v96 M310 204h96 M310 236h96"/>
+    </g>
+    <g fill="#77f6d3">
+      <rect x="180" y="56" width="24" height="24" rx="4"/>
+      <rect x="180" y="88" width="24" height="24" rx="4"/>
+      <rect x="180" y="120" width="24" height="24" rx="4"/>
+      <rect x="314" y="88" width="24" height="24" rx="4"/>
+      <rect x="346" y="88" width="24" height="24" rx="4"/>
+      <rect x="378" y="88" width="24" height="24" rx="4"/>
+      <rect x="180" y="176" width="24" height="24" rx="4"/>
+      <rect x="180" y="240" width="24" height="24" rx="4"/>
+    </g>
+    <path d="M260 100h30l-9-9m9 9-9 9 M260 220h30l-9-9m9 9-9 9" stroke="#bdaeff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <figcaption>One missing cell at the start becomes three differing positions after a single step.</figcaption>
+</figure>
+<p>Tuesday survives because it has two live neighbors. Monday and Wednesday each have just one, so they die. The squares on either side of Tuesday each have three live neighbors and come alive. The line turns horizontal. One more step turns it vertical again.</p>
+<p>Now skip Tuesday. The two remaining cells are too far apart to touch. Both die and no new cells appear.</p>
+<h2>Why I count positions</h2>
+<p>The vertical and horizontal blinkers each contain three live cells. They share only the center, so four positions change between the two frames. A population chart alone would show a flat line.</p>
+<p>In <a href="https://amirinit.github.io/Amirinit/#one-day">Life Observatory</a>, I run the full calendar once, then remove each active day in turn. At generation 24, I count every position alive on exactly one board. The highest count wins, with ties going to the earliest date. Choosing a different generation could give a different winner.</p>
+<p>Try <strong>Replay 24 steps</strong> and watch the purple bars. Does the largest difference occur at the end? You can also <a href="https://github.com/AmirInit/Amirinit/blob/main/lab/impact.mjs">read the comparison code</a> to see how it reuses the original board outside the area a missing cell can reach.</p>

@@ -7,12 +7,15 @@ import re
 import shutil
 import subprocess
 
+from journal import render
+from validate import validate
+
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "dist"
 PUBLIC = {
     "index.html", "404.html", "robots.txt", "sitemap.xml", "LICENSE",
-    "blog/index.html", ".well-known/security.txt", ".well-known/openpgp4mps/proof.txt",
+    "blog/index.html", "assets/js/web-vitals-LICENSE.txt", ".well-known/security.txt", ".well-known/openpgp4mps/proof.txt",
 }
 EXTENSIONS = {
     ".bib", ".css", ".gif", ".html", ".ico", ".jpg", ".jpeg", ".js", ".mp3",
@@ -28,7 +31,7 @@ def public_file(path):
         return False
     if name.startswith("assets/fonts/") and name.endswith("-OFL.txt"):
         return True
-    return name.startswith(("assets/", "blog/posts/", "media/")) and path.suffix.lower() in EXTENSIONS
+    return name.startswith(("assets/", "media/")) and path.suffix.lower() in EXTENSIONS
 
 
 def bundle_page(path):
@@ -61,9 +64,9 @@ def bundle_page(path):
     # Only bundle the known first-party tags. Keep JSON-LD and other markup intact.
     prefix = r'(?:\.\./)*'
     html = re.sub(r'<link rel="stylesheet" href="(' + prefix +
-                  r'(?:assets/css/site|player)\.css)(?:\?v=\w+)?">', embed, html)
+                  r'(?:assets/css/(?:site|reading)|player)\.css)(?:\?v=\w+)?">', embed, html)
     html = re.sub(r'<script src="(' + prefix +
-                  r'(?:assets/js/(?:theme|site|sculpture)|player)\.js)(?:\?v=\w+)?"(?: defer)?></script>',
+                  r'(?:assets/js/(?:theme|site|sculpture|messages)|player)\.js)(?:\?v=\w+)?"(?: defer)?></script>',
                   embed, html)
     html = html.replace("</body>", "\n".join(scripts) + "\n</body>")
     images = OUTPUT / "assets/img"
@@ -75,6 +78,16 @@ def bundle_page(path):
         html = html.replace("</body>", sprite + "</body>")
     logo = b64encode((images / "mark.svg").read_bytes()).decode("ascii")
     html = re.sub(r'src="(?:\.\./)*/?assets/img/mark\.svg"', f'src="data:image/svg+xml;base64,{logo}"', html)
+    if path.name == "index.html":
+        diagnostics = """<script>
+if (new URLSearchParams(location.search).get('vitals') === '1') {
+  const script = document.createElement('script');
+  script.src = '/assets/js/vitals.js';
+  script.referrerPolicy = 'no-referrer';
+  document.head.append(script);
+}
+</script>"""
+        html = html.replace("</body>", diagnostics + "\n</body>")
     path.write_text(html, encoding="utf-8")
 
 
@@ -102,9 +115,21 @@ def main():
     for destination, source in files.items():
         (OUTPUT / destination).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / source, OUTPUT / destination)
-    for page in ("index.html", "blog/index.html", "media/alvand/index.html"):
-        bundle_page(OUTPUT / page)
-    print(f"Staged {len(files)} files in dist/")
+    render(OUTPUT)
+    for page in sorted(OUTPUT.rglob("index.html")):
+        bundle_page(page)
+    # Optional public token from a URL-prefix property's HTML tag method.
+    token_file = ROOT / "content/google-site-verification.txt"
+    if token_file.exists():
+        token = token_file.read_text(encoding="utf-8").strip()
+        if not re.fullmatch(r"[a-zA-Z0-9_-]{10,256}", token):
+            raise ValueError("Expected just the public Google verification token")
+        home = OUTPUT / "index.html"
+        home.write_text(home.read_text(encoding="utf-8").replace(
+            "</head>", f'<meta name="google-site-verification" content="{token}">\n</head>'
+        ), encoding="utf-8")
+    validate(OUTPUT)
+    print(f"Staged {sum(p.is_file() for p in OUTPUT.rglob('*'))} files in dist/")
 
 
 if __name__ == "__main__":

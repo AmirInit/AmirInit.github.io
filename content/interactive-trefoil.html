@@ -1,0 +1,39 @@
+<p>Watch the trefoil on my homepage for a few seconds. A bright thread travels around the lower loop, yet the outline barely moves. Pause the animation and drag the knot. The crossings shift, and you can see which loop passes behind the other. Those two kinds of motion come from different parts of the renderer.</p>
+
+<h2>Start with a line</h2>
+<p>Imagine tracing the middle of a rope with a pencil. For the trefoil, the pencil follows three coordinates as <var>t</var> runs from 0 to 2π. Two coordinates describe its path in a plane, with <code>x = sin(t) + 2 sin(2t)</code> and <code>y = cos(t) − 2 cos(2t)</code>. A third coordinate, <code>z = −1.32 sin(3t)</code>, lifts the line at one crossing and lowers it at another.</p>
+
+<p>At each of 2,560 positions along that line, I look a little farther ahead to estimate the direction of travel. That gives me a plane perpendicular to the rope. A single point on that plane tells me where one thread should sit.</p>
+
+<figure>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 504 252" width="100%" role="img" aria-labelledby="thread-title thread-description">
+    <title id="thread-title">How a filament winds around the centerline</title>
+    <desc id="thread-description">A straightened section of the knot. A dashed centerline runs through the middle of an oval cross section. A blue strand wraps around the line twice and meets the oval at its upper edge.</desc>
+    <g fill="none" stroke="currentColor">
+      <path d="M24 126H480" stroke-dasharray="6 6" stroke-width="1.6"/>
+      <ellipse cx="252" cy="126" rx="22" ry="58" stroke-width="1.8"/>
+      <path d="M252 126V68" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <path d="M132 36H173L231 72M377 36H331L268 85M361 217H305L252 126" stroke-width="1.5"/>
+    </g>
+    <g fill="none" stroke-linecap="round">
+      <path stroke="#9773e2" stroke-width="2" opacity=".54" d="M71 155C82 183 85 192 91 176C97 160 110 125 133 97C156 69 186 60 213 76C240 92 260 127 271 155C282 183 285 192 291 176C297 160 310 125 333 97C356 69 386 60 413 76C440 92 460 127 471 155"/>
+      <path stroke="#9773e2" stroke-width="2" opacity=".54" d="M33 155C44 127 64 92 91 76C118 60 148 69 171 97C194 125 207 160 213 176C219 192 222 183 233 155C244 127 264 92 291 76C318 60 348 69 371 97C394 125 407 160 413 176C419 192 422 183 433 155"/>
+      <path stroke="#438ded" stroke-width="3.8" d="M52 68C81 68 107 94 124 126C141 158 147 184 152 184C157 184 163 158 180 126C197 94 223 68 252 68C281 68 307 94 324 126C341 158 347 184 352 184C357 184 363 158 380 126C397 94 423 68 452 68"/>
+    </g>
+    <circle cx="252" cy="126" r="4" fill="currentColor"/>
+    <circle cx="252" cy="68" r="5" fill="#438ded"/>
+    <g fill="currentColor" font-size="18">
+      <text x="20" y="42">One thread</text>
+      <text x="382" y="42">Cross section</text>
+      <text x="367" y="223">Centerline</text>
+    </g>
+  </svg>
+  <figcaption>A short stretch of rope, straightened to show how one thread winds around the center.</figcaption>
+</figure>
+
+<h2>Let the threads move</h2>
+<p>The renderer starts with 132 possible strands at each slice. The inner ones stay close together. Farther out, a seeded sequence leaves small gaps that catch the light like dust. Using the same seed keeps the gaps in place between frames.</p>
+
+<p>To make the rope flow, I rotate those slices and send a wave along them. The wave completes a whole number of cycles around the loop, so the two ends meet cleanly. Dragging changes the camera instead. That changes which threads are closest to you, so the renderer updates its depth map and dims the ones behind them.</p>
+
+<p><a href="/?figure=trefoil-knot">Try rotating the trefoil</a> or <a href="https://github.com/AmirInit/AmirInit.github.io/blob/main/assets/js/sculpture.js">read the renderer on GitHub</a>.</p>

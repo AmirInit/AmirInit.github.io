@@ -2,7 +2,39 @@
 
 Measurements on 29 December 2026 compared the same public homepage on GitHub Pages, the Cloudflare custom domain and the Pages provider hostname. The main failure happened after the HTML arrived. A browser can receive HTTP 200 and never finish downloading a resource.
 
-## Local connection
+## Measuring a visit on your device
+
+Append `?vitals=1` to a published page, for example [the homepage](https://amirinit.github.io/?vitals=1). If the URL already has a query, add `&vitals=1` before the fragment. Try a foreground visit on a phone, let the page settle, then tap **Next figure**, change the theme or type in a search field. Check the panel before leaving the page.
+
+| Metric | What to watch |
+| --- | --- |
+| LCP | Milliseconds until the largest visible content candidate appears. The candidate can change as the page loads. |
+| CLS | Unitless score for unexpected shifts. A measured zero is displayed as 0.000. |
+| INP | Interaction latency in milliseconds. Use controls on the page before copying. The panel’s own controls can also contribute interactions. |
+
+**Waiting** means a reading has yet to arrive. **N/A** indicates missing browser support. **Copy report** copies the public canonical path and current readings. If clipboard access fails, the same text appears for manual copying. Unknown paths use `/404.html`. The report omits query strings, URL fragments, entry details and visitor identifiers.
+
+The diagnostics run locally for this visit. They store no results and send no analytics requests. Loading the opt-in page and its scripts still makes ordinary requests to the site. Close the panel with × or press Escape with focus inside it. Remove the flag and reload to run without the observers. The panel adds work and represents one visit. Use Search Console’s Core Web Vitals report for aggregated field results when enough samples exist.
+
+The self-hosted library is the unmodified `dist/web-vitals.iife.js` from `web-vitals@6.2.3`, distributed as [web-vitals.js](assets/js/web-vitals.js) with its [Apache 2.0 license](assets/js/web-vitals-LICENSE.txt). When updating, replace both files from the same package and recheck opt-in loading, unavailable APIs and manual copying.
+
+## Sculpture rendering on 30 December 2026
+
+The four shapes retain 2,560 sections and 132 candidate strands per section. The renderer reuses trigonometric terms across a section and moves geometry, projection, lighting and bloom to a worker using `OffscreenCanvas`. The worker is built from the same source embedded in the page. It returns one transferable bitmap at a time. Rapid changes replace the pending view, and obsolete frames are discarded. The visible canvas stays available to the synchronous renderer if worker creation or execution fails.
+
+Repeat the comparison with two locally served, bundled copies of the homepage. In headless Chromium at 390 × 844 with touch emulation and motion enabled, wait for two rendered frames and 400 ms. Tap the next button four times, allowing 350 ms after each new canvas draw. Repeat in three fresh contexts per version and alternate the order. The table shows medians across 12 taps per build in a shared, heavily loaded test environment.
+
+| Timing | Original | Worker |
+| --- | ---: | ---: |
+| Click handling, capture through bubble | 453 ms | 0.3 ms |
+| Browser Event Timing duration for click | 884 ms | 132 ms |
+| Click dispatch to first replacement canvas draw | 454 ms | 310 ms |
+
+These timings have different endpoints. A label can paint while a new sculpture is still being calculated. Canvas draw timing ends at the drawing call, before screen presentation. Host load varied substantially, so the absolute numbers are illustrative. This experiment measures a specific interaction and cannot establish field INP.
+
+With reduced motion, the first trefoil stays on its poster until interaction. At viewport widths of 390 and 1,440 px, the four paused canvas samples matched their original PNGs byte for byte, using one arrow-key rotation to reveal the trefoil. Separate Chromium checks covered keyboard and pointer rotation, reset, pause, viewport exit, unsupported and blocked workers, rapid changes, the offline bundled page and the JavaScript-disabled poster.
+
+## Local connection on 29 December 2026
 
 Each curl value is the median of three fresh connections in milliseconds. DNS, TCP and TLS are individual phases. TTFB and total run from the start of the request. DNS reflects the operating system resolver, including its cache. Requests used compression and normal certificate checks.
 

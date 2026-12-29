@@ -1,6 +1,33 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://amirinit.github.io/</loc></url>
-  <url><loc>https://amirinit.github.io/media/alvand/</loc></url>
-  <url><loc>https://amirinit.github.io/blog/</loc></url>
+  <url>
+    <loc>https://amirinit.github.io/</loc>
+  </url>
+  <url>
+    <loc>https://amirinit.github.io/media/alvand/</loc>
+  </url>
+  <url>
+    <loc>https://amirinit.github.io/blog/</loc>
+  </url>
+  <url>
+    <loc>https://amirinit.github.io/research/bertcaps/</loc>
+  </url>
+  <url>
+    <loc>https://amirinit.github.io/blog/windscribe-tab-messages/</loc>
+  </url>
+  <url>
+    <loc>https://amirinit.github.io/projects/chatarchive/</loc>
+  </url>
+  <url>
+    <loc>https://amirinit.github.io/blog/interactive-trefoil/</loc>
+  </url>
+  <url>
+    <loc>https://amirinit.github.io/projects/life-observatory/</loc>
+  </url>
+  <url>
+    <loc>https://amirinit.github.io/research/gan-networks/</loc>
+  </url>
+  <url>
+    <loc>https://amirinit.github.io/research/incomplete-facial-data/</loc>
+  </url>
 </urlset>

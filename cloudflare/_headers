@@ -19,3 +19,15 @@
 
 https://amirparsa-portfolio.pages.dev/*
   X-Robots-Tag: noindex
+
+/research/*
+  Cache-Control: private, max-age=60, must-revalidate
+
+/projects/*
+  Cache-Control: private, max-age=60, must-revalidate
+
+/blog/*
+  Cache-Control: private, max-age=60, must-revalidate
+
+/feed.xml
+  Cache-Control: public, max-age=300, must-revalidate

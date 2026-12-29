@@ -132,8 +132,11 @@
 
   // Reveal folded sections for shared links and Quick links, including individual projects.
   function revealCollection(hash) {
-    const collection = document.getElementById(hash.slice(1))?.closest('details.collection');
-    if (collection) collection.open = true;
+    let collection = document.getElementById(hash.slice(1))?.closest('details');
+    while (collection) {
+      collection.open = true;
+      collection = collection.parentElement?.closest('details');
+    }
   }
   revealCollection(location.hash);
   window.addEventListener('hashchange', () => revealCollection(location.hash));
@@ -143,7 +146,7 @@
   });
 
   const locations = [
-    ...nav.querySelectorAll('a[href^="#"]:not(.mobile-contact)'),
+    ...nav.querySelectorAll('a[href^="#"]'),
     $('.footer a[href="#work"]'), $('.footer a[href="#press"]'), $('.contact-link')
   ].filter(Boolean).map(link => ({
     link, section: $(link.hash)
@@ -151,12 +154,16 @@
   function markLocation() {
     const threshold = window.innerHeight * .35;
     const atBottom = Math.ceil(window.innerHeight + scrollY) >= root.scrollHeight;
-    let active = locations[0];
+    let active = null, nearest = -Infinity;
     for (const item of locations) {
-      if (item.section.getBoundingClientRect().top <= threshold || atBottom) active = item;
+      const top = item.section.getBoundingClientRect().top;
+      if ((top <= threshold || atBottom) && top > nearest) {
+        nearest = top;
+        active = item.section;
+      }
     }
-    for (const { link } of locations) {
-      if (link === active.link) link.setAttribute('aria-current', 'location');
+    for (const { link, section } of locations) {
+      if (section === active || (active?.id === "work" && section.id === "selected")) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     }
   }
@@ -307,7 +314,7 @@
   const trigger = $('#command-trigger');
   const list = dialog.querySelector('ul');
   const input = dialog.querySelector('input');
-  const empty = dialog.querySelector('[role=status]');
+  const empty = $('#empty-results');
   const commands = [];
   function addCommand(name, anchor, keywords = '') {
     const item = document.createElement('li');
@@ -324,6 +331,11 @@
     list.append(item);
     commands.push({item, link, search: (name + ' ' + keywords).toLowerCase()});
     return link;
+  }
+  addCommand('Selected work', '#selected', 'highlights');
+  for (const link of document.querySelectorAll('.project-main, .paper .links a[href^="research/"], .reflection a[href^="blog/"]')) {
+    const title = link.closest('article')?.querySelector('h3')?.textContent;
+    addCommand(title ? title + ' — ' + link.textContent.trim() : link.textContent.trim(), link, 'journal article');
   }
   addCommand('About me', '#about', 'background Hamadan');
   addCommand('My influences', '#influences', 'stars');
@@ -373,6 +385,7 @@
       return !item.hidden;
     });
     empty.hidden = !!results.length;
+    $('#result-count').textContent = results.length ? results.length + ' matching links' : empty.textContent;
     highlight(0);
   }
   function openCommands() {
@@ -394,7 +407,23 @@
     if (event.key === 'Enter' && results.length) results[current].link.click();
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();
-      highlight(current + (event.key === 'ArrowDown' ? 1 : -1));
+      results[event.key === 'ArrowDown' ? 0 : results.length - 1]?.link.focus();
+    }
+  });
+  list.addEventListener('focusin', event => {
+    const index = results.findIndex(entry => entry.link === event.target);
+    if (index >= 0) highlight(index);
+  });
+  list.addEventListener('keydown', event => {
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      const next = current + (event.key === 'ArrowDown' ? 1 : -1);
+      (results[next]?.link || input).focus();
+    } else if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      event.preventDefault();
+      input.focus();
+      input.setRangeText(event.key, input.selectionStart, input.selectionEnd, 'end');
+      filter();
     }
   });
   list.addEventListener('click', event => { if (event.target.closest('a')) dialog.close(); });

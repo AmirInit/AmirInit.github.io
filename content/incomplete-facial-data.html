@@ -1,0 +1,25 @@
+<p>Cover one side of a portrait. Now uncover it and turn the portrait sideways. Both images look different from the original, but the model faces two distinct problems. In one, part of the evidence is missing. In the other, the evidence moved.</p>
+<h2>What changes in each view?</h2>
+<p>In my work on incomplete facial data, I used VGG-Face features to study partial views, rotation and zoom. A feature vector is a list of numbers representing an image. If two views of the same person produce very different vectors, comparing them becomes harder.</p>
+<figure>
+  <svg role="img" aria-labelledby="views-title" viewBox="0 0 510 173" width="100%">
+    <title id="views-title">An abstract grid shown whole, with part hidden, and rotated</title>
+    <defs>
+      <g id="view-grid" stroke="#ad9afa" fill="none" stroke-width="2">
+        <path d="M0 0H90V90H0ZM30 0v90M60 0v90M0 30h90M0 60h90"/>
+        <circle cx="15" cy="15" r="7" fill="#76dbcf"/><circle cx="75" cy="15" r="7" fill="#76dbcf"/>
+        <path stroke="#76dbcf" stroke-width="6" d="M33 75h24"/>
+      </g>
+    </defs>
+    <rect width="510" height="173" rx="14" fill="#121524"/>
+    <use href="#view-grid" x="35" y="24"/><use href="#view-grid" x="210" y="24"/>
+    <rect x="255" y="22" width="48" height="94" fill="#3c405d"/>
+    <use href="#view-grid" transform="translate(385 24) rotate(17 45 45)"/>
+    <g fill="#e1e3ff" text-anchor="middle" font-size="17"><text x="80" y="152">Whole</text><text x="255" y="152">Partial</text><text x="430" y="152">Rotated</text></g>
+  </svg>
+  <figcaption>Three ways to present the same pattern. Zoom can change both the scale and the amount that remains visible.</figcaption>
+</figure>
+<h2>Why combine regions?</h2>
+<p>A single crop leaves the comparison dependent on the clues in that region. When I combined facial regions, identification worked better in the study than when I used them individually. That result leaves an important question open. Was the gain mostly due to seeing a larger area, or did specific combinations supply complementary information?</p>
+<p>One way to test this would be to keep the total visible area fixed. Compare a single contiguous crop with two smaller crops, then repeat under the same rotations and zoom levels. Reporting errors separately for each condition would make it easier to see where the approach fails.</p>
+<p>Read the <a href="https://isnac.ir/show-paper/50740" hreflang="fa">conference paper in Persian</a> or see the <a href="/assets/img/certificates/tokyo-paper.webp">2019 presentation certificate</a>.</p>

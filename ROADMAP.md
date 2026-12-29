@@ -1,36 +1,10 @@
-# 🛠️ Development Roadmap
+# Portfolio roadmap
 
-### ✅ TODO List
-- [ ] **Audio:** Implement smart ticker footer (Track info / Copyright loop).
-- [ ] **UX:** Refine boot sequence (Simplify prompt / Reduce friction).
-- [ ] **Content:** Add Research & Code nodes (X, Scholar, Kaggle, HF).
-- [ ] **Meta:** Philosophy pivot (`e/acc` → `d/acc`).
+The published site now connects project demonstrations to research notes, source material and a bilingual interview. See the [editorial plan](CONTENT-PLAN.md) and [release checks](DEPLOYMENT.md).
 
----
+## Next work that depends on external evidence
 
-### 1. 🎵 Smart Audio Footer
-**Goal:** Create a dynamic, persistent footer for music playback.
-* **Behavior:**
-    * Default text: `@ 2026 amirinit`
-    * Action: Cycles every ~5s to show `Now Playing: [Track Name]`.
-* **Tech:** Lazy-load audio assets to improve initial TTI.
-
-### 2. ⚡ Boot Sequence Refinement
-**Goal:** Simplify the entry experience while maintaining the terminal aesthetic.
-* **Adjustments:**
-    * Remove `--force` from the initial prompt text for a cleaner look.
-    * Optimize the "Click to enter" interaction to be less intrusive.
-    * *Optional:* Explore a minimal "Welcome" overlay if the terminal feels too heavy.
-
-### 3. 🧠 Research & Social Nodes
-**Goal:** Expand the grid to include academic and engineering profiles.
-* **New Nodes:**
-    * **X (Twitter):** For thoughts/threads.
-    * **Google Scholar:** For academic papers.
-    * **Kaggle:** For data science competitions.
-    * **Hugging Face:** For model weights and datasets.
-
-### 4. 🌐 d/acc Pivot
-**Goal:** Align project branding with Decentralized Accelerationism.
-* **Update:** Replace all `[ E/ACC ]` tags in `index.html` with `[ d/acc ]`.
-* **Context:** Shift focus from raw speed to resilient/defensive acceleration.
+- Verify the canonical URL-prefix property in Google Search Console with the owner’s public tag. Submit the production sitemap, inspect the homepage and article URLs, then check the selected canonical and crawl status on both hosts.
+- Compare real phone and desktop experience with the [local measurements](PERFORMANCE.md). Check access failures against the timestamp, path and edge request ID. Keep the two hosts independent.
+- Add scholarly identifiers only when the author profile is verified. Record joint authorship, publication status and stable references.
+- Recheck claims when upstream versions change. Give priority to original measurements, diagrams and examples over a publication quota.

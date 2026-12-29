@@ -1,0 +1,24 @@
+<p>A customer writes <bdi lang="fa" dir="rtl">«باتریش عالیه ولی دوربینش ضعیفه»</bdi> — “The battery is excellent, but the camera is weak.” This invented example sounds like a phone review. Deciding whether the customer liked the phone is harder. Even when the words identify the product, the opinion can be mixed.</p>
+<h2>Two questions about one review</h2>
+<p>In our 2024 preprint, we studied Persian reviews from ten product categories on Digikala. One task assigns a positive or negative label to a review. The other predicts its product category. A correct answer to one question can coexist with a mistake on the other.</p>
+<p>BERT supplies a representation of each word in its context. The capsule network groups information from those representations into vectors. The idea is to preserve combinations of features that a single score for the presence of a word could lose. We compared the approach with five other models on the same dataset.</p>
+<figure>
+  <div class="data-grid">
+    <table>
+      <caption>Accuracy on held-out reviews</caption>
+      <thead><tr><th scope="col">Model</th><th scope="col">Sentiment</th><th scope="col">Category</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Bi-IndRNN<wbr>Capsule</th><td>94.89%</td><td>80.20%</td></tr>
+        <tr class="emphasis"><th scope="row">BERTCaps</th><td>95.76%</td><td>85.09%</td></tr>
+        <tr><th scope="row">Gain in points</th><td>+0.87</td><td>+4.89</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figcaption>Tables 5 and 6 of the <a href="https://arxiv.org/pdf/2412.05591#page=8">preprint</a>. Bi-IndRNNCapsule had the highest accuracy among the other models for both tasks.</figcaption>
+</figure>
+<h2>Why two numbers appear for sentiment</h2>
+<p>We used 80% of the data for training and held out 20% for testing. Table 5 gives <strong>97.12%</strong> on the training data and <strong>95.76%</strong> on the test data. That 1.36 percentage point gap is the difference between two evaluations of the same model. The 0.87 point gain in the table above compares two different models on the test set.</p>
+<h2>What would change my interpretation?</h2>
+<p>The larger gain came from identifying a category. The test does not tell us how well the system would read reviews from a new store or understand entirely new product categories. I’d test that next by holding out a whole category for the sentiment task, then reading the mistakes on mixed reviews like the one above. A single positive or negative label hides which feature the reviewer disliked.</p>
+<h2>Paper and citation</h2>
+<p>Mohammadali Memari, Soghra Mikaeyl Nejad, Amir Parsa Rabiei, Mehrshad Eisaei and Saba Hesaraki. <cite>BERTCaps: BERT Capsule for Persian Multi-Domain Sentiment Analysis</cite> (2024). <a href="https://arxiv.org/abs/2412.05591">arXiv:2412.05591</a> · <a href="/assets/bertcaps.bib" download>Download BibTeX</a>.</p>

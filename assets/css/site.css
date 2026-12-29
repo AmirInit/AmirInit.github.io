@@ -815,7 +815,7 @@ dialog p { padding: 14px 0 0; color: var(--text) }
   .email button { width: 35px; height: 35px }
   .section-head .jump { font-size: 12px }
 }
-@media (max-width: 389px) {
+@media (max-width: 479px) {
   .enhanced .mobile-contact { display: block }
   .enhanced .contact-link { display: none }
 }
@@ -861,4 +861,88 @@ dialog p { padding: 14px 0 0; color: var(--text) }
   .project, .paper, .background section, .contact { break-inside: avoid }
   h1 { font-size: 38pt }
   h2, .contact h2 { font-size: 24pt }
+}
+
+/* Three starting points, with the same reading order at every width. */
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  border-top: 1px solid var(--line);
+  padding-block: 30px;
+}
+.highlights a {
+  --tone: var(--accent);
+  position: relative;
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 5px;
+  padding: 5px clamp(20px,3vw,54px);
+}
+.highlights a:first-child { padding-left: 0 }
+.highlights a + a { border-left: 1px solid var(--line) }
+.highlights a:nth-child(2) { --tone: #8acbff }
+.highlights a:nth-child(3) { --tone: #73dccc }
+:root[data-theme=light] .highlights a:nth-child(2) { --tone: #145a9a }
+:root[data-theme=light] .highlights a:nth-child(3) { --tone: #12655a }
+.highlights span {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font: 400 12px/1.5 var(--mono);
+  color: var(--tone);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.highlights span svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round }
+.highlights strong { font-size: clamp(26px,2.7vw,41px); font-weight: 625; line-height: 1.4; letter-spacing: -.05em }
+.highlights small { font-size: 14px; color: var(--text); text-wrap: pretty }
+.highlights .icon { position: absolute; right: 9%; top: 45%; font-size: 19px; color: var(--muted); transition: translate .18s }
+.highlights a:last-child .icon { right: 1% }
+.highlights a:is(:hover,:focus-visible) :is(.icon,strong) { color: var(--tone) }
+.highlights a:hover .icon { translate: 4px }
+.software > .jump { margin-bottom: 0 }
+.project .links { gap: 6px 16px }
+.project .links .project-main { color: var(--accent) }
+.project-main ~ a { position: relative }
+.project:focus-within { border-color: var(--accent) }
+.reflection .jump { margin-top: 10px; min-height: 30px }
+.watch img { width: min(28%,264px); aspect-ratio: 16/9; object-fit: cover; height: auto; border-radius: 12px; border: 1px solid var(--line) }
+.coverage { margin-top: 12px }
+.coverage summary { width: fit-content; color: var(--accent); font-size: 14px; padding-block: 9px; font-weight: 650 }
+.coverage summary span { display: inline-block }
+.press:has([value="fa"]:checked) .coverage summary { margin-inline-start: auto; direction: rtl }
+.press:has([value="fa"]:checked) .coverage summary [lang=fa] { display: inline-block }
+.sr-only { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+@media (max-width: 960px) {
+  .highlights span { font-size: 11px; letter-spacing: .01em }
+  .highlights small { font-size: 13px }
+  .highlights .icon { right: 6% }
+}
+@media (max-width: 740px) {
+  .highlights { grid-template-columns: minmax(0,1fr); padding: 0 }
+  .highlights a { padding: 19px 30px 19px 0; gap: 3px; grid-template-columns: auto 1fr; align-items: center; column-gap: 16px }
+  .highlights span { grid-column: 1/-1; font-size: 11px; letter-spacing: .05em }
+  .highlights .icon { right: 1% }
+  .highlights a + a { border: 0; border-top: 1px solid var(--line) }
+  .highlights strong { font-size: 24px }
+  .highlights small { line-height: 1.45 }
+  .links a, .footer a, .footer summary, .footer button, .press-related a, .related-scan, .jump { min-height: 36px }
+  .footer { gap: 5px 22px }
+  .footer a { display: inline-flex; align-items: center }
+  .footer span:first-child { flex-basis: 100% }
+  .footer summary { padding-block: 7px }
+  .press-list .watch { flex-wrap: wrap }
+  .watch img { width: 100% }
+  .press-list .watch .icon { align-self: center }
+}
+@media (pointer: coarse) {
+  .star-nav button, .icon-button { min-width: 44px; min-height: 44px }
+}
+@media (max-width: 479px) {
+  .bar.enhanced { flex-wrap: nowrap }
+  .bar.enhanced .navigation a { min-height: 46px; display: flex; align-items: center }
+  .bar.enhanced .tools { gap: 5px }
+  .hero { padding-top: 40px }
+  .eyebrow { font-size: clamp(10px,2.85vw,12px); letter-spacing: .045em }
 }

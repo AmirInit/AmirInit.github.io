@@ -6,6 +6,7 @@
   <title>Amir Parsa Rabiei — AI Researcher &amp; Security Engineer</title>
   <meta name="description" content="Explore Amir Parsa Rabiei’s work on Persian sentiment analysis, browser performance and cybersecurity through papers, projects and interviews.">
   <meta name="theme-color" content="#090a10">
+  <link rel="alternate" type="application/atom+xml" title="Amir Parsa Rabiei’s journal" href="feed.xml">
   <link rel="canonical" href="https://amirinit.github.io/">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <meta property="og:title" content="Amir Parsa Rabiei — AI Researcher &amp; Security Engineer">
@@ -53,9 +54,9 @@
     }
   </script>
   <script src="assets/js/theme.js"></script>
-  <link rel="stylesheet" href="assets/css/site.css?v=a6ab9b73">
-  <script src="assets/js/site.js?v=42ba3ad5" defer></script>
-  <script src="assets/js/sculpture.js?v=d295fe55" defer></script>
+  <link rel="stylesheet" href="assets/css/site.css?v=24b21376">
+  <script src="assets/js/site.js?v=5ea383d4" defer></script>
+  <script src="assets/js/sculpture.js?v=7196f480" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -63,9 +64,9 @@
     <div class="wrap bar">
       <a class="brand" href="#top" aria-label="AmirInit home"><img src="assets/img/mark.svg" width="38" height="35" alt="">AmirInit</a>
       <nav class="navigation" id="navigation" aria-label="Main">
-        <a href="#top" aria-current="location">Home</a>
-        <a href="#about">About</a>
+        <a href="#selected">Work</a>
         <a href="#research">Research</a>
+        <a href="#about">About</a>
         <a href="#resume">Experience</a>
         <a href="blog/">Journal</a>
         <a href="#contact" class="mobile-contact">Contact</a>
@@ -96,9 +97,9 @@
       <div class="intro">
         <p class="eyebrow"><span aria-hidden="true"></span>AI Researcher &amp; Security Engineer</p>
         <h1 id="name">Amir Parsa <br>Rabiei<span aria-hidden="true">.</span></h1>
-        <p class="bio">I look for patterns in language, code and markets. I’m just as curious about the ones that fool us.</p>
+        <p class="bio">I study how AI reads Persian and trace browser slowdowns across thousands of tabs.</p>
         <div class="actions">
-          <a class="button primary" href="#about">More about me <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#down"/></svg></a>
+          <a class="button primary" href="#selected">Selected work <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#down"/></svg></a>
           <a class="button" href="assets/resume.pdf" download="Amir-Parsa-Rabiei-CV.pdf">Download CV <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#download"/></svg></a>
         </div>
       </div>
@@ -118,6 +119,104 @@
           <button class="icon-button circle" type="button" id="next" aria-label="Next figure" hidden><svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#next"/></svg></button>
         </figcaption>
       </figure>
+    </section>
+
+    <nav id="selected" class="wrap highlights" aria-label="Selected work">
+      <a href="research/bertcaps/">
+        <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 19V9m6 10V4m6 15v-6m6 6V7"/></svg>Persian NLP</span>
+        <strong>95.76%</strong>
+        <small>BERTCaps · sentiment test accuracy</small><svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#arrow"/></svg>
+      </a>
+      <a href="blog/windscribe-tab-messages/">
+        <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 10h20M6 7.5h1m3 0h1"/></svg>Browser performance</span>
+        <strong>1,000 tabs</strong>
+        <small>Tracing Windscribe’s tab messages</small><svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#arrow"/></svg>
+      </a>
+      <a href="#ctf-results">
+        <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12v5a6 6 0 0 1-12 0zM6 5H2q0 7 5 7m11-7h4q0 7-5 7M12 14v6m-5 1h10"/></svg>Cybersecurity</span>
+        <strong>1st place</strong>
+        <small>IranCTF · Team IrRaptors</small><svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#arrow"/></svg>
+      </a>
+    </nav>
+
+    <section class="section wrap" id="research" aria-labelledby="research-heading">
+      <div class="section-head">
+        <h2 id="research-heading">Research</h2>
+        <a class="jump" href="https://www.researchgate.net/profile/Amirparsa-Rabiei" target="_blank" rel="noopener noreferrer">ResearchGate <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
+      </div>
+      <article class="paper" id="bertcaps">
+        <p class="category">Language models · 2024</p>
+        <div>
+          <h3>BERTCaps: BERT Capsule for Persian Multi-Domain Sentiment Analysis</h3>
+          <p>We combined BERT with capsule networks to classify Persian reviews across ten Digikala product categories. On the test set, BERTCaps reached 95.76% accuracy for sentiment and 85.09% for product category.</p>
+          <div class="links"><a href="research/bertcaps/">Read the results <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#arrow"/></svg></a>
+            <a href="https://arxiv.org/abs/2412.05591" target="_blank" rel="noopener noreferrer">arXiv <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
+            <a href="https://www.researchgate.net/publication/386140009_BERTCaps_BERT_Capsule_for_Persian_Multi-Domain_Sentiment_Analysis" target="_blank" rel="noopener noreferrer" aria-label="ResearchGate — BERTCaps">ResearchGate <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
+            <a href="assets/bertcaps.bib" download>BibTeX <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#download"/></svg></a>
+          </div>
+        </div>
+      </article>
+      <article class="paper" id="networks">
+        <p class="category">Networks · 2025</p>
+        <div>
+          <h3>A Survey of Generative Adversarial Network on Next Generation Network</h3>
+          <p>A review of how researchers use generative adversarial networks to predict service quality and classify data in 4G, 5G and 6G networks.</p>
+          <div class="links"><a href="research/gan-networks/">Read the survey notes <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#arrow"/></svg></a><a href="https://www.researchgate.net/publication/391561422_A_survey_of_generative_adversarial_network_on_next_generation_network" target="_blank" rel="noopener noreferrer" aria-label="ResearchGate — Survey of generative adversarial networks">ResearchGate <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a></div>
+        </div>
+      </article>
+      <article class="paper" id="vision">
+        <p class="category">Computer vision</p>
+        <div>
+          <h3>Deep Face Identification Using Incomplete Facial Data</h3>
+          <p>I tested how partial views, rotation and zoom affected face recognition using VGG-Face features. Combining facial regions worked better than using them individually.</p>
+          <div class="links"><a href="research/incomplete-facial-data/">Explore the method <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#arrow"/></svg></a><a href="https://isnac.ir/show-paper/50740" hreflang="fa" target="_blank" rel="noopener noreferrer">Conference paper (Persian) <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="wrap section software" id="work" aria-labelledby="projects-heading">
+      <div class="section-head"><h2 id="projects-heading">Selected projects</h2><a class="jump" href="blog/">Journal <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#arrow"/></svg></a></div></summary>
+      <div class="projects">
+        <article class="project" id="archive">
+          <div class="cover"><img loading="lazy" src="assets/img/work/archive.svg" alt="" width="800" height="400"></div>
+          <div class="project-body">
+            <p class="category">Browser extension</p>
+            <h3>ChatArchive</h3>
+            <p>I built a browser extension for reviewing and redacting AI chats locally. It exports Markdown, JSON and verified ZIP archives.</p>
+            <div class="links">
+              <a class="project-main" href="projects/chatarchive/">Export guide <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#arrow"/></svg></a>
+              <a href="https://github.com/AmirInit/ChatArchive-Extension" target="_blank" rel="noopener noreferrer" aria-label="ChatArchive — Code">Code <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
+              <a href="https://github.com/AmirInit/ChatArchive-Extension/releases" target="_blank" rel="noopener noreferrer" aria-label="ChatArchive — Releases">Releases <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
+            </div>
+          </div>
+        </article>
+        <article class="project" id="wind">
+          <div class="cover"><img loading="lazy" src="assets/img/work/wind.svg" alt="" width="800" height="400"></div>
+          <div class="project-body">
+            <p class="category">Performance</p>
+            <h3>Windscribe</h3>
+            <p>I traced browser lag to redundant tab messages. In a 1,000-tab Vivaldi test, my proposed patch cut channel openings from 3,000 to zero across three updates.</p>
+            <div class="links">
+              <a class="project-main" href="blog/windscribe-tab-messages/">Read the trace <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#arrow"/></svg></a>
+              <a href="https://github.com/Windscribe/browser-extension-mv3/pull/8" target="_blank" rel="noopener noreferrer" aria-label="Windscribe — View pull request">Pull request <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
+            </div>
+          </div>
+        </article>
+        <article class="project" id="life">
+          <div class="cover"><img loading="lazy" src="assets/img/work/life.svg" alt="" width="800" height="400"></div>
+          <div class="project-body">
+            <p class="category">Computational art</p>
+            <h3>Life Observatory</h3>
+            <p>I turned my GitHub contribution calendar into a simulation of Conway’s Game of Life. Each active day starts as a living cell.</p>
+            <div class="links">
+              <a class="project-main" href="projects/life-observatory/">How it works <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#arrow"/></svg></a>
+              <a href="https://amirinit.github.io/Amirinit/#one-day" target="_blank" rel="noopener noreferrer" aria-label="Life Observatory — Try it">Try it <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
+              <a href="https://github.com/AmirInit/Amirinit" target="_blank" rel="noopener noreferrer" aria-label="Life Observatory — Source">Source <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
+            </div>
+          </div>
+        </article>
+      </div>
+      <a class="jump" href="https://github.com/AmirInit?tab=repositories" target="_blank" rel="noopener noreferrer">More on GitHub <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
     </section>
 
     <section class="section wrap about" id="about" aria-labelledby="about-heading">
@@ -168,6 +267,7 @@
             <div class="reflection">
               <h3><span>Inspired by </span>Maryam Mirzakhani</h3>
               <p id="mirzakhani-question">What might I notice if I drew the problem and looked at it from another angle?</p>
+              <a class="jump" href="blog/interactive-trefoil/">Drawing the trefoil <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#arrow"/></svg></a>
             </div>
           </div>
           <div class="star below" style="--x:504; --y:188">
@@ -184,6 +284,7 @@
             <div class="reflection">
               <h3><span>Inspired by </span>Carl Sagan</h3>
               <p id="sagan-question">Can I explain a discovery to a friend and still be honest about what we don’t know?</p>
+              <a class="jump" href="media/alvand/">AI on television <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#arrow"/></svg></a>
             </div>
           </div>
           <div class="star" style="--x:404; --y:55">
@@ -208,6 +309,7 @@
             <div class="reflection">
               <h3><span>Inspired by </span>John von Neumann</h3>
               <p id="von-neumann-question">How much complexity can I get from a handful of simple rules?</p>
+              <a class="jump" href="projects/life-observatory/">Life Observatory <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#arrow"/></svg></a>
             </div>
           </div>
           <div class="star" style="--x:68; --y:114">
@@ -216,6 +318,7 @@
             <div class="reflection">
               <h3><span>Inspired by </span>Alan Turing</h3>
               <p id="turing-question">When a machine gets the answer right, how can I tell what it actually learned?</p>
+              <a class="jump" href="research/bertcaps/">Testing BERTCaps <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#arrow"/></svg></a>
             </div>
           </div>
           <div class="star" style="--x:192; --y:81">
@@ -224,6 +327,7 @@
             <div class="reflection">
               <h3><span>Inspired by </span>Geoffrey Hinton</h3>
               <p id="hinton-question">If I cover half a face, which clues does a neural network still use to recognize it?</p>
+              <a class="jump" href="research/incomplete-facial-data/">Partial faces <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#arrow"/></svg></a>
             </div>
           </div>
           <div class="star-nav" hidden>
@@ -236,48 +340,13 @@
       </fieldset>
     </section>
 
-    <section class="section wrap" id="research" aria-labelledby="research-heading">
-      <div class="section-head">
-        <h2 id="research-heading">Research</h2>
-        <a class="jump" href="https://www.researchgate.net/profile/Amirparsa-Rabiei" target="_blank" rel="noopener noreferrer">ResearchGate <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
-      </div>
-      <article class="paper" id="networks">
-        <p class="category">Networks</p>
-        <div>
-          <h3>A Survey of Generative Adversarial Network on Next Generation Network</h3>
-          <p>A review of how researchers use generative adversarial networks to predict service quality and classify data in 4G, 5G and 6G networks.</p>
-          <div class="links"><a href="https://www.researchgate.net/publication/391561422_A_survey_of_generative_adversarial_network_on_next_generation_network" target="_blank" rel="noopener noreferrer" aria-label="ResearchGate — Survey of generative adversarial networks">ResearchGate <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a></div>
-        </div>
-      </article>
-      <article class="paper" id="vision">
-        <p class="category">Computer vision</p>
-        <div>
-          <h3>Deep Face Identification Using Incomplete Facial Data</h3>
-          <p>I tested how partial views, rotation and zoom affected face recognition using VGG-Face features. Combining facial regions worked better than using them individually.</p>
-          <div class="links"><a href="https://isnac.ir/show-paper/50740" hreflang="fa" target="_blank" rel="noopener noreferrer">Conference paper (Persian) <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a></div>
-        </div>
-      </article>
-      <article class="paper" id="bertcaps">
-        <p class="category">Language models</p>
-        <div>
-          <h3>BERTCaps: BERT Capsule for Persian Multi-Domain Sentiment Analysis</h3>
-          <p>We combined BERT with capsule networks to classify Persian reviews across ten Digikala product categories. The model identified positive or negative sentiment with 97.12% accuracy and the product category with 85.09% accuracy.</p>
-          <div class="links">
-            <a href="https://arxiv.org/abs/2412.05591" target="_blank" rel="noopener noreferrer">arXiv <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
-            <a href="https://www.researchgate.net/publication/386140009_BERTCaps_BERT_Capsule_for_Persian_Multi-Domain_Sentiment_Analysis" target="_blank" rel="noopener noreferrer" aria-label="ResearchGate — BERTCaps">ResearchGate <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
-            <a href="assets/bertcaps.bib" download>BibTeX <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#download"/></svg></a>
-          </div>
-        </div>
-      </article>
-    </section>
-
     <div class="section wrap background" id="resume">
       <section aria-labelledby="experience-heading">
         <h2 id="experience-heading">Experience</h2>
         <dl class="positions">
-          <div><dt>AI Track Judge <span>Quera Technology Olympics</span></dt><dd>1405 SH<small>2026</small></dd></div>
-          <div><dt>AI Consultant <span>Deep Nex</span></dt><dd>1402–1403 SH<small>≈ 2023–2025</small></dd></div>
-          <div><dt>SOC Engineer <span>Arka</span></dt><dd>1401 SH<small>≈ 2022–2023</small></dd></div>
+          <div><dt>AI Track Judge <span>Quera Technology Olympics</span></dt><dd>2026<small>1405 SH</small></dd></div>
+          <div><dt>AI Consultant <span>Deep Nex</span></dt><dd>2023–2025<small>1402–1403 SH</small></dd></div>
+          <div><dt>SOC Engineer <span>Arka</span></dt><dd>2022–2023<small>1401 SH</small></dd></div>
           <div><dt>B.Sc. in Computer Engineering
             <span>Software Engineering concentration</span>
             <span>Islamic Azad University, Hamadan</span>
@@ -290,138 +359,12 @@
       <section id="recognition" aria-labelledby="awards-heading">
         <h2 id="awards-heading">Recognition</h2>
         <ul class="awards">
-          <li><a href="https://www.iscanews.ir/news/1206733/" target="_blank" rel="noopener noreferrer"><span>First place, IRAN CTF<small>National cybersecurity competition · 2023</small></span> <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a></li>
+          <li><a href="https://www.iscanews.ir/news/1206733/" target="_blank" rel="noopener noreferrer"><span>First place, IRAN CTF<small>Team IrRaptors · National competition · 2023</small></span> <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a></li>
           <li><a href="https://www.pana.ir/%D8%A8%D8%AE%D8%B4-%D8%A7%D8%AE%D8%A8%D8%A7%D8%B1-2/623615-%DA%A9%D8%B3%D8%A8-%D8%B1%D8%AA%D8%A8%D9%87-%D9%87%D8%A7%DB%8C-%D8%A8%D8%B1%D8%AA%D8%B1-%D8%A7%D8%B3%D8%AA%D8%A7%D9%86%DB%8C-%D8%AA%D9%88%D8%B3%D8%B7" target="_blank" rel="noopener noreferrer"><span>Second place, Khwarizmi Youth Festival<small>Provincial student competition · 2017</small></span> <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a></li>
         </ul>
         <a class="jump" href="#press">Interviews and coverage <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#down"/></svg></a>
       </section>
     </div>
-
-    <details class="wrap collection" id="certificates">
-      <summary>Certificates <small>2019–2026</small><span aria-hidden="true"></span></summary>
-      <ul class="certificate-grid">
-        <li>
-          <a class="mount" href="assets/img/certificates/sharif-wss-2026.webp">
-            <img loading="lazy" decoding="async" src="assets/img/certificates/sharif-wss-2026.webp" width="2048" height="1450"
-                 alt="Certificate of appreciation for attending the 11th Winter Seminar Series (WSS) at the Department of Computer Engineering, Sharif University of Technology">
-          </a>
-          <time class="category" datetime="2026-12-17">17–18 Dec 2026</time>
-          <h3>11th Winter Seminar Series</h3>
-          <p>Attendance · Sharif University of Technology</p>
-        </li>
-        <li>
-          <a class="mount" href="assets/img/certificates/sharif-wss-2025.webp">
-            <img loading="lazy" decoding="async" src="assets/img/certificates/sharif-wss-2025.webp" width="1295" height="915"
-                 alt="Certificate of participation in the 10th Winter Seminar Series (WSS) on advanced topics in computer science and engineering at Sharif University of Technology">
-          </a>
-          <time class="category" datetime="2025-04-10">10–11 Apr 2025</time>
-          <h3>10th Winter Seminar Series</h3>
-          <p>Participation · Sharif University of Technology</p>
-        </li>
-        <li>
-          <a class="mount" href="assets/img/certificates/khayyam.webp">
-            <img loading="lazy" decoding="async" src="assets/img/certificates/khayyam.webp" width="1536" height="1067"
-                 alt="Participation in the Khayyam International Invention and Innovation Festival at Isfahan University of Technology">
-          </a>
-          <time class="category" datetime="2021-05-15">May 2021</time>
-          <h3>Khayyam Innovation Festival</h3>
-          <p>Participation · Isfahan University of Technology</p>
-        </li>
-        <li>
-          <a class="mount" href="assets/img/certificates/ibn-sina-award.webp">
-            <img loading="lazy" decoding="async" src="assets/img/certificates/ibn-sina-award.webp" width="1536" height="1053"
-                 alt="Third place in physics and astronomy seminars at the 5th National Ibn Sina Student Festival">
-          </a>
-          <time class="category" datetime="2020-09">Sep 2020</time>
-          <h3>Ibn Sina Student Festival</h3>
-          <p>Third place · Physics and astronomy seminars</p>
-          <a class="related-scan" href="assets/img/certificates/ibn-sina-participation.webp"
-             data-caption="Participation in the 5th National Ibn Sina Student Festival, International Avicenna Research Center">Participation certificate <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
-        </li>
-        <li>
-          <a class="mount" href="assets/img/certificates/basic-robotics.webp">
-            <img loading="lazy" decoding="async" src="assets/img/certificates/basic-robotics.webp" width="1536" height="1064"
-                 alt="Attendance at the 10-hour Robotics Basic course at Ali Khorshidi Benam Academy">
-          </a>
-          <time class="category" datetime="2020-03">Mar 2020</time>
-          <h3>Basic Robotics</h3>
-          <p>10 hours · Ali Khorshidi Benam Academy</p>
-        </li>
-        <li>
-          <a class="mount" href="assets/img/certificates/hamadan-research.webp">
-            <img loading="lazy" decoding="async" src="assets/img/certificates/hamadan-research.webp" width="1107" height="1536"
-                 alt="Recognition as an outstanding student researcher and innovator by the Hamadan Provincial Department of Education">
-          </a>
-          <time class="category" datetime="2019-12">Dec 2019</time>
-          <h3>Student Research &amp; Innovation</h3>
-          <p>Hamadan Provincial Department of Education</p>
-        </li>
-        <li>
-          <a class="mount" href="assets/img/certificates/tokyo-paper.webp">
-            <img class="quarter-turn" loading="lazy" decoding="async" src="assets/img/certificates/tokyo-paper.webp" width="1058" height="1536"
-                 alt="“Deep face recognition using imperfect facial data” — paper accepted for oral presentation at the International Congress on Science and Engineering, Tokyo">
-          </a>
-          <time class="category" datetime="2019-11">Nov 2019</time>
-          <h3>Deep Face Recognition</h3>
-          <p>Oral presentation · Tokyo, Japan</p>
-          <a class="related-scan" href="assets/img/certificates/tokyo-wissen.webp"
-             data-caption="Wissen certificate of attendance and presentation at the International Congress on Science and Engineering, Tokyo">Wissen <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
-          <a class="related-scan" href="assets/img/certificates/tokyo-science-nordic.webp"
-             data-caption="Science Nordic certificate of completion for the International Congress on Science and Engineering, Tokyo">Science Nordic <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
-        </li>
-        <li>
-          <a class="mount" href="assets/img/certificates/kotlin.webp">
-            <img loading="lazy" decoding="async" src="assets/img/certificates/kotlin.webp" width="1086" height="1536"
-                 alt="Kotlin training completed with Clicksite, certified by OxfordCert Universal Academy">
-          </a>
-          <time class="category" datetime="2019-04-21">Apr 2019</time>
-          <h3>Kotlin Programming</h3>
-          <p>8 hours · Clicksite and OxfordCert</p>
-        </li>
-      </ul>
-    </details>
-
-    <details class="wrap collection software" id="work">
-      <summary>Public projects <span aria-hidden="true"></span></summary>
-      <div class="projects">
-        <article class="project" id="archive">
-          <div class="cover"><img loading="lazy" src="assets/img/work/archive.svg" alt="" width="800" height="400"></div>
-          <div class="project-body">
-            <p class="category">Browser extension</p>
-            <h3>ChatArchive</h3>
-            <p>I built a browser extension for reviewing and redacting AI chats locally. It exports Markdown, JSON and verified ZIP archives.</p>
-            <div class="links">
-              <a class="project-main" href="https://github.com/AmirInit/ChatArchive-Extension" target="_blank" rel="noopener noreferrer" aria-label="ChatArchive — View repository">View repository <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
-              <a href="https://github.com/AmirInit/ChatArchive-Extension/releases" target="_blank" rel="noopener noreferrer" aria-label="ChatArchive — Releases">Releases <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
-            </div>
-          </div>
-        </article>
-        <article class="project" id="wind">
-          <div class="cover"><img loading="lazy" src="assets/img/work/wind.svg" alt="" width="800" height="400"></div>
-          <div class="project-body">
-            <p class="category">Performance</p>
-            <h3>Windscribe</h3>
-            <p>I traced browser lag to redundant tab messages. In a 1,000-tab Vivaldi test, my proposed patch cut channel openings from 3,000 to zero across three updates.</p>
-            <div class="links">
-              <a class="project-main" href="https://github.com/Windscribe/browser-extension-mv3/pull/8" target="_blank" rel="noopener noreferrer" aria-label="Windscribe — View pull request">View pull request <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
-            </div>
-          </div>
-        </article>
-        <article class="project" id="life">
-          <div class="cover"><img loading="lazy" src="assets/img/work/life.svg" alt="" width="800" height="400"></div>
-          <div class="project-body">
-            <p class="category">Computational art</p>
-            <h3>Life Observatory</h3>
-            <p>I turned my GitHub contribution calendar into a simulation of Conway’s Game of Life. Each active day starts as a living cell.</p>
-            <div class="links">
-              <a class="project-main" href="https://amirinit.github.io/Amirinit/" target="_blank" rel="noopener noreferrer" aria-label="Life Observatory — Launch demo">Launch demo <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
-              <a href="https://github.com/AmirInit/Amirinit" target="_blank" rel="noopener noreferrer" aria-label="Life Observatory — Source">Source <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
-            </div>
-          </div>
-        </article>
-      </div>
-      <a class="jump" href="https://github.com/AmirInit?tab=repositories" target="_blank" rel="noopener noreferrer">More on GitHub <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
-    </details>
 
     <section class="wrap section press" id="press" aria-labelledby="press-heading">
       <div class="press-header">
@@ -432,6 +375,28 @@
         </div>
       </div>
       <ul class="press-list">
+        <li>
+          <a href="media/alvand/#play" class="watch">
+            <img loading="lazy" decoding="async" src="media/alvand/poster.webp" width="320" height="180" alt="">
+            <span lang="en">
+              <small>Hamadan TV · Shab-haye Alvand · Interview&nbsp;clip&nbsp;(2:42) <time datetime="2023-11-28">Aired 28 Nov 2023</time></small>
+              <strong>From generative AI to superintelligence</strong>
+            </span>
+            <span lang="fa" dir="rtl">
+              <small>شبکهٔ همدان · شب‌های الوند · بخشی&nbsp;از&nbsp;گفت‌وگو&nbsp;(۲:۴۲) <time datetime="2023-11-28">پخش ۷ آذر ۱۴۰۲</time></small>
+              <strong>انقلاب هوش مصنوعی و دستاوردهای آن برای آینده</strong>
+            </span>
+            <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#play"/></svg>
+          </a>
+          <div class="press-related">
+            <a href="media/alvand/#transcript"><span lang="en">English &amp; Persian transcript</span><span lang="fa" dir="rtl">متن فارسی و انگلیسی</span><svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#arrow"/></svg></a>
+            <a href="https://t.me/tvhamedan/56313" hreflang="fa" target="_blank" rel="noopener noreferrer">
+              <span lang="en">Original on Telegram</span>
+              <span lang="fa" dir="rtl">نسخهٔ اصلی در تلگرام</span>
+              <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg>
+            </a>
+          </div>
+        </li>
         <li>
           <a href="https://ana.ir/fa/news/889549/" hreflang="fa" target="_blank" rel="noopener noreferrer">
             <span lang="en">
@@ -457,6 +422,8 @@
             </span>
             <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg>
           </a>
+          <details class="coverage">
+            <summary><span lang="en">Team results, photos and footage</span><span lang="fa" dir="rtl">نتایج تیم، عکس‌ها و ویدیوها</span></summary>
           <div class="press-related">
             <a href="https://khabarfarsi.com/u/162195473" hreflang="fa" target="_blank" rel="noopener noreferrer">
               <span lang="en">Summary on Khabar Farsi</span>
@@ -511,26 +478,7 @@
               <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg>
             </a>
           </div>
-        </li>
-        <li>
-          <a href="media/alvand/#play" class="watch">
-            <span lang="en">
-              <small>Hamadan TV · Shab-haye Alvand · Interview&nbsp;clip&nbsp;(2:42) <time datetime="2023-11-28">Aired 28 Nov 2023</time></small>
-              <strong>From generative AI to superintelligence</strong>
-            </span>
-            <span lang="fa" dir="rtl">
-              <small>شبکهٔ همدان · شب‌های الوند · بخشی&nbsp;از&nbsp;گفت‌وگو&nbsp;(۲:۴۲) <time datetime="2023-11-28">پخش ۷ آذر ۱۴۰۲</time></small>
-              <strong>انقلاب هوش مصنوعی و دستاوردهای آن برای آینده</strong>
-            </span>
-            <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#play"/></svg>
-          </a>
-          <div class="press-related">
-            <a href="https://t.me/tvhamedan/56313" hreflang="fa" target="_blank" rel="noopener noreferrer">
-              <span lang="en">Original on Telegram</span>
-              <span lang="fa" dir="rtl">نسخهٔ اصلی در تلگرام</span>
-              <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg>
-            </a>
-          </div>
+          </details>
         </li>
         <li>
           <a href="https://web.archive.org/web/20170521180912/http://hamedan.medu.ir/portal/home.php?ocode=1000000240&amp;block=news&amp;id=389038" hreflang="fa" target="_blank" rel="noopener noreferrer">
@@ -578,6 +526,90 @@
       </ul>
     </section>
 
+    <details class="wrap collection" id="certificates">
+      <summary>Certificates <small>2019–2026</small><span aria-hidden="true"></span></summary>
+      <ul class="certificate-grid">
+        <li>
+          <a class="mount" href="assets/img/certificates/sharif-wss-2026.webp">
+            <img loading="lazy" decoding="async" src="assets/img/certificates/thumb/sharif-wss-2026.webp" width="2048" height="1450"
+                 alt="Certificate of appreciation for attending the 11th Winter Seminar Series (WSS) at the Department of Computer Engineering, Sharif University of Technology">
+          </a>
+          <time class="category" datetime="2026-12-17">17–18 Dec 2026</time>
+          <h3>11th Winter Seminar Series</h3>
+          <p>Attendance · Sharif University of Technology</p>
+        </li>
+        <li>
+          <a class="mount" href="assets/img/certificates/sharif-wss-2025.webp">
+            <img loading="lazy" decoding="async" src="assets/img/certificates/thumb/sharif-wss-2025.webp" width="1295" height="915"
+                 alt="Certificate of participation in the 10th Winter Seminar Series (WSS) on advanced topics in computer science and engineering at Sharif University of Technology">
+          </a>
+          <time class="category" datetime="2025-04-10">10–11 Apr 2025</time>
+          <h3>10th Winter Seminar Series</h3>
+          <p>Participation · Sharif University of Technology</p>
+        </li>
+        <li>
+          <a class="mount" href="assets/img/certificates/khayyam.webp">
+            <img loading="lazy" decoding="async" src="assets/img/certificates/thumb/khayyam.webp" width="1536" height="1067"
+                 alt="Participation in the Khayyam International Invention and Innovation Festival at Isfahan University of Technology">
+          </a>
+          <time class="category" datetime="2021-05-15">May 2021</time>
+          <h3>Khayyam Innovation Festival</h3>
+          <p>Participation · Isfahan University of Technology</p>
+        </li>
+        <li>
+          <a class="mount" href="assets/img/certificates/ibn-sina-award.webp">
+            <img loading="lazy" decoding="async" src="assets/img/certificates/thumb/ibn-sina-award.webp" width="1536" height="1053"
+                 alt="Third place in physics and astronomy seminars at the 5th National Ibn Sina Student Festival">
+          </a>
+          <time class="category" datetime="2020-09">Sep 2020</time>
+          <h3>Ibn Sina Student Festival</h3>
+          <p>Third place · Physics and astronomy seminars</p>
+          <a class="related-scan" href="assets/img/certificates/ibn-sina-participation.webp"
+             data-caption="Participation certificate for the 5th National Ibn Sina Student Festival, International Avicenna Research Center">Participation certificate <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
+        </li>
+        <li>
+          <a class="mount" href="assets/img/certificates/basic-robotics.webp">
+            <img loading="lazy" decoding="async" src="assets/img/certificates/thumb/basic-robotics.webp" width="1536" height="1064"
+                 alt="Attendance at the 10-hour Robotics Basic course at Ali Khorshidi Benam Academy">
+          </a>
+          <time class="category" datetime="2020-03">Mar 2020</time>
+          <h3>Basic Robotics</h3>
+          <p>10 hours · Ali Khorshidi Benam Academy</p>
+        </li>
+        <li>
+          <a class="mount" href="assets/img/certificates/hamadan-research.webp">
+            <img loading="lazy" decoding="async" src="assets/img/certificates/thumb/hamadan-research.webp" width="1107" height="1536"
+                 alt="Recognition as an outstanding student researcher and innovator by the Hamadan Provincial Department of Education">
+          </a>
+          <time class="category" datetime="2019-12">Dec 2019</time>
+          <h3>Student Research &amp; Innovation</h3>
+          <p>Hamadan Provincial Department of Education</p>
+        </li>
+        <li>
+          <a class="mount" href="assets/img/certificates/tokyo-paper.webp">
+            <img class="quarter-turn" loading="lazy" decoding="async" src="assets/img/certificates/thumb/tokyo-paper.webp" width="1058" height="1536"
+                 alt="“Deep face recognition using imperfect facial data” — paper accepted for oral presentation at the International Congress on Science and Engineering, Tokyo">
+          </a>
+          <time class="category" datetime="2019-11">Nov 2019</time>
+          <h3>Deep Face Recognition</h3>
+          <p>Oral presentation · Tokyo, Japan</p>
+          <a class="related-scan" href="assets/img/certificates/tokyo-wissen.webp"
+             data-caption="Wissen certificate of attendance and presentation at the International Congress on Science and Engineering, Tokyo">Wissen <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
+          <a class="related-scan" href="assets/img/certificates/tokyo-science-nordic.webp"
+             data-caption="Science Nordic certificate of completion for the International Congress on Science and Engineering, Tokyo">Science Nordic <svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#out"/></svg></a>
+        </li>
+        <li>
+          <a class="mount" href="assets/img/certificates/kotlin.webp">
+            <img loading="lazy" decoding="async" src="assets/img/certificates/thumb/kotlin.webp" width="1086" height="1536"
+                 alt="Kotlin training completed with Clicksite, certified by OxfordCert Universal Academy">
+          </a>
+          <time class="category" datetime="2019-04-21">Apr 2019</time>
+          <h3>Kotlin Programming</h3>
+          <p>8 hours · Clicksite and OxfordCert</p>
+        </li>
+      </ul>
+    </details>
+
     <section class="wrap section contact" id="contact" aria-labelledby="contact-heading">
       <h2 id="contact-heading">Get in touch<span>.</span></h2>
       <p class="contact-topics">Have a question about a paper or an idea for a collaboration? I’d love to hear from you.</p>
@@ -600,6 +632,7 @@
     <a href="#press">Media</a>
     <a href="#work">Projects</a>
     <a href="blog/">Journal</a>
+    <a href="feed.xml">Atom feed</a>
     <details class="support">
       <summary>Support with Monero</summary>
       <div class="popup">
@@ -635,8 +668,9 @@
       <form method="dialog"><button type="submit" class="icon-button" aria-label="Close quick links"><svg class="icon" aria-hidden="true"><use href="assets/img/controls.svg#close"/></svg></button></form>
     </div>
     <input type="search" aria-label="Search research, people and links" placeholder="Search research, people and links…" autocomplete="off">
+    <p id="result-count" class="sr-only" role="status"></p>
     <ul></ul>
-    <p role="status" hidden>No matches. Try another name.</p>
+    <p id="empty-results" hidden>No matches. Try another name.</p>
   </dialog>
 </body>
 </html>

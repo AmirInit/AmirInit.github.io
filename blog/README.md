@@ -1,15 +1,12 @@
-# Journal
+# Publishing a technical note
 
-The index includes technical notes published on GitHub. Local articles work without a build step.
+The [catalog](../content/journal.json) is the source for the [journal](https://amirinit.github.io/blog/), seven initial article routes, social metadata, structured data, Atom and the sitemap. The [HTML template](index.html) is rendered during the build.
 
-1. Copy `blog/post-template.html` to `blog/posts/your-post-slug.html`.
-2. Replace the title, description, date, introduction and article body. Set the canonical link, `og:url` and article JSON-LD URL to the post's absolute URL under `https://amirinit.github.io/blog/posts/`. Include its title, description and preview image for Open Graph and Twitter. Remove the `noindex` meta tag in the copy before publishing. Use `<html lang="fa" dir="rtl">` for Persian writing.
-3. Insert a list item at the top of `.post-list` in `blog/index.html`.
+1. Add an entry with a unique two-part path such as `blog/new-topic/`, a concise title, descriptive abstract, category, primary source and actual publication date. Keep the date when revising an article and add an optional updated date in ISO format.
+2. Write the body in `content/new-topic.html`. Begin with a concrete question and an example. Use plain h2 headings to generate the table of contents. Include the evidence, what it measures and at least one limitation. Keep drafts outside the catalog.
+3. Add a square diagram and a 1200×630 JPEG under `assets/img/social/` with the slug as the basename. Supply alternative text in the article for any figure carrying information beyond the heading. The [preview generator](../scripts/social.cjs) contains the original artwork and can reproduce the set with Playwright Core and Chrome.
+4. Link the article from its relevant portfolio section or another article. Keep local links root-relative so they work on either origin.
+5. Regenerate the repository sitemap with `python3 scripts/journal.py`. Stage the new files, then use a clean checkout to run `python3 scripts/publish.py`. The deployed sitemap is always generated during that build. Check the output through a local server with the document root set to dist.
+6. Review the rendered result with JavaScript disabled, on a small screen, and with both themes. Confirm the source still supports every numerical claim. Preview the feed and verify internal references.
 
-   ```html
-   <li><a href="posts/your-post-slug.html">
-     <span><time class="category" datetime="2026-01-01">January 1, 2026</time>Post title</span>
-   </a></li>
-   ```
-
-4. Add the public article URL to `sitemap.xml`. Preview the post and index with `python3 -m http.server 8000` from the repository root before committing.
+The legacy post template and drafts under blog/posts stay out of the release. All generated pages share the portfolio author identifier. A note about a joint research paper credits the paper’s authors separately from the note’s byline.

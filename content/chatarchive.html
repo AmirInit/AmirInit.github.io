@@ -1,0 +1,20 @@
+<p>Suppose you spent an afternoon debugging an offline map. The decision worth keeping is how to recover from an interrupted download. The conversation also includes a teammate’s email, a terminal log and four wrong turns. What should the next person actually receive?</p>
+<h2>Start with a local copy</h2>
+<p>Open the conversation in the tab you want to save and run <a href="https://github.com/AmirInit/ChatArchive-Extension">ChatArchive</a>. Inspect the first and last turns, then find a distinctive message from the middle. If part of the chat is missing, load that history and capture it again. A visible final answer can obscure gaps earlier in a long conversation.</p>
+<p>Select the turns that explain the problem and the decision. Include the prompt if an answer refers to “the second option.” Check tool output separately. A log can contain both the one line that explains the failure and details that should stay private.</p>
+<figure>
+  <div class="sample">
+    <div><span>Captured example</span><p>Send the failed tile IDs to <mark>alex@example.org</mark> and retry only those tiles.</p></div>
+    <div><span>Prepared copy</span><p>Send the failed tile IDs to <ins>[reviewer]</ins> and retry only those tiles.</p></div>
+  </div>
+  <figcaption>A fictional example of a manual edit. Redaction changes the prepared copy. The original conversation in the provider’s tab stays intact.</figcaption>
+</figure>
+<h2>Choose what the file has to preserve</h2>
+<ul>
+  <li><strong>Markdown</strong> is the version I’d send to a teammate. Open it in a text editor and check headings, code fences and links.</li>
+  <li><strong>JSON</strong> preserves supported structured content. Use it when you need to process messages later. Compare the number of exported turns with your selection.</li>
+  <li><strong>Verified ZIP</strong> packages one or both formats. Version 2.4.0 can check the bytes after packaging. This verifies the export operation. It cannot detect missing history, and the archive is unencrypted.</li>
+</ul>
+<h2>Read the file once more</h2>
+<p>Search the exported file for the sample address. You should still find the retry decision, but no address. Inspect links, quoted replies and filenames manually because the scanner can miss sensitive details. If you include original attachments from disk, review their contents separately. The extension cannot redact those files.</p>
+<p>For an offline archive, stop here. Saving to a private GitHub repository is optional and creates another copy. Read the <a href="https://github.com/AmirInit/ChatArchive-Extension/blob/main/docs/releases/2.4.0.md">2.4.0 prerelease notes</a> for packaging limits and the tests still outstanding, or compare <a href="https://github.com/AmirInit/ChatArchive-Extension/releases">published releases</a> before installing.</p>

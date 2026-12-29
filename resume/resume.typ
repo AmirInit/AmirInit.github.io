@@ -76,7 +76,7 @@ Computer engineering student with experience in AI consulting and security opera
 
 = Selected research
 #entry([*BERTCaps: BERT Capsule for Persian Multi-Domain Sentiment Analysis*], [#link(bert)[arXiv] · #link(bert-rg)[ResearchGate]], body: [
-  Co-authored a 2024 study on Persian Digikala reviews. BERTCaps identified positive or negative sentiment with *97.12%* accuracy and distinguished ten product categories with *85.09%* accuracy.
+  Co-authored a #link("https://amirinit.github.io/research/bertcaps/")[2024 study] of Persian Digikala reviews. On the test set, BERTCaps reached *95.76%* accuracy for binary sentiment and *85.09%* for classification across ten product categories.
 ])
 #entry([*A Survey of Generative Adversarial Network on Next Generation Network*], link(gan)[ResearchGate], body: [
   Co-authored a survey of how generative adversarial networks classify data and predict service quality in 4G, 5G and 6G networks. Compared the metrics used to evaluate those predictions.
@@ -115,9 +115,9 @@ Computer engineering student with experience in AI consulting and security opera
 = Selected software
 #grid(columns: (102pt, 1fr), column-gutter: 8pt, row-gutter: 11pt,
   [*#link(windscribe)[Windscribe PR \#8]*],
-  [Proposed a fix for redundant Redux broadcasts. In a 1,000-tab Vivaldi test, it cut message channel openings from *3,000 to zero* across three updates.],
+  [Proposed a fix for redundant Redux broadcasts. In a #link("https://amirinit.github.io/blog/windscribe-tab-messages/")[1,000-tab Vivaldi test], it cut message channel openings from *3,000 to zero* across three updates.],
   [*#link(archive)[ChatArchive]*],
-  [Built a browser extension that lets users redact AI chats locally and export them as Markdown, JSON or verified ZIP archives.],
+  [Built a browser extension that lets users #link("https://amirinit.github.io/projects/chatarchive/")[redact AI chats locally] and export them as Markdown, JSON or verified ZIP archives.],
   [*#link(life)[Life Observatory]*],
   [Mapped GitHub contributions to cells in #link(lab)[Conway’s Game of Life]. The JavaScript simulation tracks population changes and detects repeating patterns.],
 )

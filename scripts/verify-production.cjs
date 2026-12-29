@@ -1,16 +1,49 @@
 // Run against the published main commit with a fresh dist/ and Chrome installed.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const {setTimeout: delay} = require('node:timers/promises');
 const {chromium} = require('playwright-core');
 
 const primary = 'https://amirinit.github.io';
 const mirror = 'https://amirparsarabiei.ir';
 const files = fs.readdirSync('dist', {recursive: true}).filter(f => fs.statSync('dist/' + f).isFile());
+const articles = files.filter(file => /^(blog|projects|research)\/[^/]+\/index\.html$/.test(file))
+  .map(file => '/' + file.slice(0, -'index.html'.length)).sort();
 
-async function request(url, status, headers) {
-  const response = await fetch(url, {redirect: 'manual', headers, signal: AbortSignal.timeout(30000)});
-  assert.equal(response.status, status, url);
+function describeFailure(url, status, headers) {
+  const {origin, pathname} = new URL(url);
+  const details = ['server', 'cf-ray', 'retry-after', 'x-github-request-id']
+    .filter(name => headers.has(name)).map(name => name + '=' + headers.get(name));
+  if (status === 403) details.push('Check the host’s access rules and security events for this path and request ID.');
+  return ['HTTP', status, origin + pathname, ...details].join(' ');
+}
+
+async function request(url, status, headers, timeout = 30000) {
+  const response = await fetch(url, {redirect: 'manual', headers, signal: AbortSignal.timeout(timeout)});
+  if (response.status !== status) {
+    await response.body?.cancel();
+    throw new Error(describeFailure(url, response.status, response.headers) + ' Expected ' + status);
+  }
   return response;
+}
+
+// A push can start this job before either Pages host finishes deploying.
+async function waitForRelease(origin) {
+  const expected = fs.readFileSync('dist/index.html');
+  const deadline = Date.now() + 150000;
+  let reason;
+  while (Date.now() < deadline) {
+    try {
+      const response = await request(origin + '/', 200, undefined, Math.min(15000, deadline - Date.now()));
+      if (expected.equals(Buffer.from(await response.arrayBuffer()))) return;
+      reason = 'homepage still differs from dist/index.html';
+    } catch (error) {
+      reason = error.message;
+    }
+    console.log(origin, 'waiting for deployment:', reason);
+    await delay(Math.min(10000, Math.max(0, deadline - Date.now())));
+  }
+  throw new Error(origin + ' was not ready after 150 seconds: ' + reason);
 }
 
 async function compare(origin) {
@@ -22,9 +55,9 @@ async function compare(origin) {
     const response = await request(origin + '/' + path, missing ? 404 : 200);
     const content = Buffer.from(await response.arrayBuffer());
     assert(content.equals(fs.readFileSync('dist/' + file)), 'Content differs at ' + response.url);
-    if (file === 'index.html') {
+    if (file === 'index.html' || file.endsWith('/index.html')) {
       assert.doesNotMatch(response.headers.get('x-robots-tag') || '', /noindex/i);
-      console.log(origin, response.headers.get('cache-control'), response.headers.get('content-encoding'));
+      if (file === 'index.html') console.log(origin, response.headers.get('cache-control'), response.headers.get('content-encoding'));
     }
   }
   for (let i = 0; i < files.length; i += 4) {
@@ -50,16 +83,24 @@ async function exercise(browser, origin, mobile) {
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
-  page.on('response', r => { if (r.status() >= 400) errors.push(r.url()); });
+  page.on('response', r => {
+    if (r.status() < 400) return;
+    const message = describeFailure(r.url(), r.status(), new Headers(r.headers()));
+    console.error(message);
+    errors.push(message);
+  });
   page.on('requestfailed', r => {
     if (r.failure().errorText !== 'net::ERR_ABORTED') errors.push(r.url());
   });
   async function checkPage(path, hash = '') {
     await page.waitForURL(origin + path + hash);
+    assert.equal(await page.locator('h1').count(), 1, path);
+    assert((await page.title()).trim(), path);
+    assert((await page.getAttribute('meta[name=description]', 'content')).trim(), path);
     assert.equal(await page.getAttribute('link[rel=canonical]', 'href'), primary + path);
     assert.equal(await page.getAttribute('meta[property="og:url"]', 'content'), primary + path);
     assert.equal(await page.getAttribute('meta[name="twitter:card"]', 'content'), 'summary_large_image');
-    const data = JSON.parse(await page.textContent('script[type="application/ld+json"]'));
+    const data = JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent());
     assert.equal(data.url, primary + path);
     const person = primary + '/#person';
     if (path === '/') {
@@ -71,6 +112,8 @@ async function exercise(browser, origin, mobile) {
     } else if (path === '/blog/') {
       assert.equal(data['@type'], 'CollectionPage');
       assert.equal(data.author['@id'], person);
+      const links = await page.locator('.entries a.entry').evaluateAll(nodes => nodes.map(a => a.pathname));
+      assert.deepEqual(links.sort(), articles, 'Journal links differ from the staged articles');
     } else if (path === '/media/alvand/') {
       assert.equal(data['@type'], 'VideoObject');
       assert.equal(data.contributor['@id'], person);
@@ -78,8 +121,16 @@ async function exercise(browser, origin, mobile) {
       assert.equal(data.thumbnailUrl, await page.getAttribute('meta[property="og:image"]', 'content'));
       const tracks = await page.locator('track').evaluateAll(nodes => nodes.map(n => [n.srclang, n.getAttribute('src')]));
       assert.deepEqual(data.caption.map(c => [c.inLanguage, c.contentUrl]), tracks.map(([lang, src]) => [lang, primary + path + src]));
+      assert.deepEqual(data.hasPart.map(c => [c['@type'], c.startOffset, c.url]),
+        [0, 34, 79, 118].map(t => ['Clip', t, primary + path + '?t=' + t]));
+    } else {
+      assert.equal(data['@type'], 'BlogPosting', path);
+      assert.equal(data.author['@id'], person, path);
+      assert.equal(data.image, await page.getAttribute('meta[property="og:image"]', 'content'), path);
+      assert(await page.locator('.diagram').evaluate(img => img.naturalWidth > 0), path);
     }
-    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    await page.evaluate(() => document.fonts.ready);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Overflow at ' + path);
   }
 
   await page.goto(origin + '/');
@@ -102,6 +153,19 @@ async function exercise(browser, origin, mobile) {
     assert.equal(await page.locator('#figure-label span').last().textContent(), label);
     await page.click('#next');
   }
+  assert(await page.locator('#selected').isVisible());
+  for (const project of ['archive', 'wind', 'life']) {
+    assert(await page.locator('#work #' + project + ' a.project-main').isVisible(), project);
+  }
+  if (mobile) await page.tap('#command-trigger');
+  else await page.keyboard.press('Control+k');
+  assert(await page.locator('#commands input:focus').isVisible());
+  await page.keyboard.press('ArrowDown');
+  assert(await page.locator('#commands li.active a:focus').isVisible());
+  await page.keyboard.press('ArrowUp');
+  assert(await page.locator('#commands input:focus').isVisible());
+  await page.keyboard.press('Escape');
+  assert(await page.locator('#commands').isHidden());
   await page.click('label[for=simons]');
   assert(await page.locator('#simons-question').isVisible());
   await page.press('#simons', 'ArrowRight');
@@ -109,7 +173,7 @@ async function exercise(browser, origin, mobile) {
   if (mobile) await page.tap('#menu-trigger');
   await page.click('#navigation a[href="blog/"]');
   await checkPage('/blog/');
-  await page.click('a.jump');
+  await page.click('header a.jump');
   await checkPage('/');
   if (!mobile) {
     const download = page.waitForEvent('download');
@@ -127,13 +191,36 @@ async function exercise(browser, origin, mobile) {
       const v = document.querySelector('video');
       return v.currentTime > 79 && !v.paused && !v.seeking && v.videoWidth > 0 && v.textTracks.length === 2;
     });
+    await page.waitForURL(origin + '/media/alvand/?t=79');
+    await page.locator('video').evaluate(video => video.pause());
+  } else {
+    await page.tap('main a[href="media/alvand/#transcript"]');
+    await checkPage('/media/alvand/', '#transcript');
+    await page.locator('#transcript:target').waitFor();
+  }
+  for (const lang of ['en', 'fa', 'both']) {
+    await page.locator('#transcript input[value="' + lang + '"]').check();
+    for (const column of ['en', 'fa']) {
+      const visible = page.locator('.speech [lang="' + column + '"]:visible');
+      assert.equal(await visible.count(), lang === column || lang === 'both' ? 4 : 0);
+    }
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), lang);
+  }
+  for (const path of articles) {
+    await page.goto(origin + path);
+    await checkPage(path);
+    if (path === '/blog/windscribe-tab-messages/') {
+      assert.equal(await page.textContent('#sends'), '3,000 → 0');
+      await page.press('#updates', 'ArrowRight');
+      assert.equal(await page.textContent('#sends'), '4,000 → 0');
+    }
   }
   assert.deepEqual(errors, []);
   await context.close();
-  console.log(origin, mobile ? 'mobile' : 'desktop', 'passed with no console or resource errors');
+  console.log(origin, mobile ? 'mobile' : 'desktop', 'passed including', articles.length, 'articles');
 }
 
-(async () => {
+async function checkRedirects() {
   const path = '/blog/?a=1&b=two%20words';
   for (const [from, to] of [['http://amirinit.github.io', primary], ['http://amirparsarabiei.ir', mirror],
     ['http://www.amirparsarabiei.ir', mirror], ['https://www.amirparsarabiei.ir', mirror]]) {
@@ -141,17 +228,28 @@ async function exercise(browser, origin, mobile) {
     assert.equal(redirect.headers.get('location'), to + path);
   }
   console.log('HTTPS and www redirects preserve paths and queries');
+}
+
+// Keep collecting evidence on a healthy origin even if the other host rejects a request.
+async function report(checks) {
+  for (const result of await Promise.allSettled(checks)) {
+    if (result.status === 'rejected') {
+      console.error(result.reason);
+      process.exitCode = 1;
+    }
+  }
+}
+
+async function verifyHost(browser, origin) {
+  await waitForRelease(origin);
+  await report([compare(origin), exercise(browser, origin, false), exercise(browser, origin, true)]);
+}
+
+(async () => {
+  assert(articles.includes('/research/bertcaps/'), 'Missing article routes in dist/');
   const browser = await chromium.launch({channel: 'chrome'});
   try {
-    const checks = [primary, mirror].flatMap(origin => [
-      compare(origin), exercise(browser, origin, false), exercise(browser, origin, true)
-    ]);
-    for (const result of await Promise.allSettled(checks)) {
-      if (result.status === 'rejected') {
-        console.error(result.reason);
-        process.exitCode = 1;
-      }
-    }
+    await report([checkRedirects(), verifyHost(browser, primary), verifyHost(browser, mirror)]);
   } finally {
     await browser.close();
   }

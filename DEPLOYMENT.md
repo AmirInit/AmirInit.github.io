@@ -16,11 +16,19 @@ The [publisher](scripts/publish.py) stages tracked public pages, the sitemap, ro
 
 Preview the output from a fresh checkout with `python3 scripts/publish.py` and `python3 -m http.server 8000 --directory dist`. Stage new files in Git before testing. Move the previous `dist/` aside before rebuilding. The script refuses to mix stale output into a release.
 
-The build embeds theme initialization, styles, the mark, SVG controls and the page's scripts in the three public HTML documents. Scripts that depend on the DOM run near the end of the body. Keep the originals in the repository and edit those sources. The publisher recognizes the current script and stylesheet tags. After adding or renaming a dependency, check the built markup. Keep the font declarations at the start of `site.css`, before `:root`.
+The build embeds theme initialization, styles, the mark, SVG controls and the page's scripts in every indexed HTML document. Scripts that depend on the DOM run near the end of the body. Keep the originals in the repository and edit those sources. The publisher recognizes the current script and stylesheet tags. After adding or renaming a dependency, check the built markup. Keep the font declarations at the start of `site.css`, before `:root`.
 
 The [delivery helper](assets/js/delivery.js) limits retries to public assets on the custom domain. The original host gets the first request. If font loading fails or times out after 1.2 seconds, the page tries the same files on GitHub Pages. The reduced-motion poster has a 1.8-second fallback. If audio or video playback makes no progress for 2.5 seconds after play, waiting or seeking, the player retries the original media on GitHub Pages at the selected position. This can send an additional asset request to GitHub. All navigation stays on the visitor's host. See [measurements and limitations](PERFORMANCE.md).
 
 The [Typst workflow](.github/workflows/typst-resume.yml) rebuilds the CV on résumé source changes. Its generated PDF commit must be eligible for Cloudflare builds. GitHub suppresses push workflows on commits from its workflow token, so the Pages workflow also checks the latest `main` after a successful Typst push run advances the branch.
+
+## Search Console and field data
+
+The public site builds without Google credentials. To verify the URL-prefix property for https://amirinit.github.io/ later, choose the [HTML tag method](https://support.google.com/webmasters/answer/9008080), put only its public content value in content/google-site-verification.txt and commit it. The publisher validates this value and inserts the meta tag into the homepage. Ensure it is present in the deployed source before selecting Verify. Keep the token in place for rechecks. Never commit passwords or API keys.
+
+Submit https://amirinit.github.io/sitemap.xml for that property. Inspect live pages for BERTCaps, Windscribe and the interview. Check the selected canonical after crawling. Index coverage, search traffic and field measurements may take time to appear.
+
+The [field report](scripts/field.py) reads aggregate [Chrome UX Report](https://developer.chrome.com/docs/crux/api) data for each origin, split by phone and desktop, when CRUX_API_KEY is available in the environment. Store the restricted key as a repository Actions secret for the manual measurement workflow. Missing records are reported as unavailable. The dashboard should keep this sample distinct from local diagnostics.
 
 ## Routing, certificates and search
 
@@ -30,9 +38,9 @@ Register both [custom domains](https://developers.cloudflare.com/pages/configura
 
 Universal SSL covers the apex and wildcard. TLS 1.3 is enabled. Pages manages the minimum TLS version and cipher suites for custom domains. The `portfolio_https` configuration rule scopes strict origin encryption and disabled email obfuscation to these two hosts. This preserves the contact link and copy button. No HSTS preload, blanket cache rule or bot challenge is required. GitHub controls its own headers.
 
-On Cloudflare the three HTML routes use `private, max-age=60, must-revalidate` to allow a short browser revisit. Fonts keep the existing seven-day browser lifetime. Change the font filename and both references in the stylesheet and delivery helper when replacing a font. Keep the normal [Pages cache](https://developers.cloudflare.com/pages/configuration/serving-pages/) and avoid immutable caching on unversioned assets. A new deployment replaces the embedded code along with the page. Some edges briefly served the previous release during testing. If a comparison fails, check both deployed SHAs, allow propagation and the browser lifetime to expire, then compare fresh responses before considering a URL-specific purge.
+On Cloudflare the HTML routes use `private, max-age=60, must-revalidate` to allow a short browser revisit. Fonts keep the existing seven-day browser lifetime. Change the font filename and both references in the stylesheet and delivery helper when replacing a font. Keep the normal [Pages cache](https://developers.cloudflare.com/pages/configuration/serving-pages/) and avoid immutable caching on unversioned assets. A new deployment replaces the embedded code along with the page. Some edges briefly served the previous release during testing. If a comparison fails, check both deployed SHAs, allow propagation and the browser lifetime to expire, then compare fresh responses before considering a URL-specific purge.
 
-Keep internal links relative or root-relative. Canonicals, `og:url`, social media URLs, structured data and sitemap entries use the corresponding page or asset at `https://amirinit.github.io`. Both robots files permit crawling and point to that sitemap. The provider's production `pages.dev` hostname sends `X-Robots-Tag: noindex`. The [journal](blog/README.md) currently links to three articles hosted on GitHub.
+Keep internal links relative or root-relative. Canonicals, `og:url`, social media URLs, structured data and sitemap entries use the corresponding page or asset at `https://amirinit.github.io`. Both robots files permit crawling and point to that sitemap. The provider's production `pages.dev` hostname sends `X-Robots-Tag: noindex`. The [journal](blog/README.md) and [publisher](scripts/journal.py) generate the article pages, feed and sitemap from the catalog. The [validator](scripts/validate.py) checks the staged HTML, referenced files, fragment IDs, sitemap coverage and metadata before upload.
 
 The homepage describes a `ProfilePage` whose `mainEntity` is the person identified by `https://amirinit.github.io/#person`. Use that identifier for authorship and contributions. Retain the existing Persian and Latin spellings and only add verified profiles. See [content priorities](CONTENT-PLAN.md) before publishing new pages.
 
@@ -59,7 +67,7 @@ Use the installed `cf` CLI with the personal profile. Before any change, inspect
 )
 ```
 
-Compare both deployment SHAs with `git rev-parse origin/main` after fetching. Once both are current, run [Verify live Pages sites](.github/workflows/verify-pages.yml) from Actions on `main`, or use `gh workflow run verify-pages.yml --ref main`. This read-only check uses public DNS, OpenSSL, curl and Chrome with Playwright. It verifies redirects, compares published bytes against a fresh build, checks media ranges, and exercises the desktop and mobile sites. Test external journal destinations separately when they change.
+Compare both deployment SHAs with `git rev-parse origin/main` after fetching. After publication, check [Verify live Pages sites](.github/workflows/verify-pages.yml) in Actions on `main`, or use `gh workflow run verify-pages.yml --ref main`. This read-only check uses public DNS, OpenSSL, curl and Chrome with Playwright. It verifies redirects, compares published bytes against a fresh build, checks media ranges, and exercises the desktop and mobile sites. Test external journal destinations separately when they change.
 
 ### Migration check on 29 December 2026
 

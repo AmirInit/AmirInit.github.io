@@ -3,74 +3,69 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$title — Amir Parsa Rabiei</title>
+  <meta name="description" content="$description">
+  <meta name="author" content="Amir Parsa Rabiei">
   <meta name="theme-color" content="#090a10">
-  <meta name="description" content="Amir Parsa Rabiei’s engineering notes on verifying ZIP exports, tracing browser slowdowns and turning GitHub activity into Conway’s Game of Life.">
-  <link rel="canonical" href="https://amirinit.github.io/blog/">
-  <meta property="og:title" content="Journal — Amir Parsa Rabiei">
-  <meta property="og:description" content="Amir Parsa Rabiei’s engineering notes on verifying ZIP exports, tracing browser slowdowns and turning GitHub activity into Conway’s Game of Life.">
-  <meta property="og:type" content="website">
+  <link rel="canonical" href="$url">
+  <link rel="alternate" type="application/atom+xml" title="Amir Parsa Rabiei’s journal" href="/feed.xml">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="$kind">
   <meta property="og:site_name" content="Amir Parsa Rabiei">
-  <meta property="og:url" content="https://amirinit.github.io/blog/">
-  <meta property="og:image" content="https://amirinit.github.io/assets/img/og.png">
+  <meta property="og:title" content="$title">
+  <meta property="og:description" content="$description">
+  <meta property="og:url" content="$url">
+  <meta property="og:image" content="$image">
+  <meta property="og:image:alt" content="$title — $category">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Amir Parsa Rabiei’s name beside a trefoil knot of blue and violet light">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Journal — Amir Parsa Rabiei">
-  <meta name="twitter:description" content="Amir Parsa Rabiei’s engineering notes on verifying ZIP exports, tracing browser slowdowns and turning GitHub activity into Conway’s Game of Life.">
-  <meta name="twitter:image" content="https://amirinit.github.io/assets/img/og.png">
-  <meta name="twitter:image:alt" content="Amir Parsa Rabiei’s name beside a trefoil knot of blue and violet light">
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "CollectionPage",
-      "@id": "https://amirinit.github.io/blog/#journal",
-      "name": "Journal — Amir Parsa Rabiei",
-      "url": "https://amirinit.github.io/blog/",
-      "inLanguage": "en",
-      "isPartOf": {"@id": "https://amirinit.github.io/#website"},
-      "author": {
-        "@type": "Person",
-        "@id": "https://amirinit.github.io/#person",
-        "name": "Amir Parsa Rabiei",
-        "url": "https://amirinit.github.io/"
-      }
-    }
-  </script>
-  <title>Journal — Amir Parsa Rabiei</title>
-  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-  <script src="../assets/js/theme.js"></script>
-  <link rel="stylesheet" href="../assets/css/site.css">
+  <meta name="twitter:title" content="$title">
+  <meta name="twitter:description" content="$description">
+  <meta name="twitter:image" content="$image">
+  <meta name="twitter:image:alt" content="$title — $category">
+  <script type="application/ld+json">$schema</script>
+  <script src="$prefix/assets/js/theme.js"></script>
+  <link rel="stylesheet" href="$prefix/assets/css/site.css">
+  <link rel="stylesheet" href="$prefix/assets/css/reading.css">
+  <script src="$prefix/assets/js/site.js" defer></script>
+  $extra
 </head>
-<body>
+<body id="top" class="reading">
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead">
     <div class="wrap bar">
-      <a class="brand" href="../" aria-label="AmirInit home"><img src="../assets/img/mark.svg" width="38" height="35" alt="">AmirInit</a>
-      <a class="jump" href="../">← Portfolio</a>
+      <a class="brand" href="/" aria-label="AmirInit home"><img src="/assets/img/mark.svg" width="38" height="35" alt="">AmirInit</a>
+      <div class="tools">
+        <a class="jump" href="$parent">$back</a>
+        <button type="button" class="icon-button" id="theme" aria-label="Switch to light theme" hidden>
+          <svg class="icon" aria-hidden="true"><use href="$prefix/assets/img/controls.svg#sun"/></svg>
+          <svg class="icon" aria-hidden="true"><use href="$prefix/assets/img/controls.svg#moon"/></svg>
+        </button>
+      </div>
     </div>
   </header>
-  <main class="wrap journal" id="main">
-    <p class="eyebrow"><span aria-hidden="true"></span>Amir Parsa Rabiei</p>
-    <h1>Journal<span aria-hidden="true">.</span></h1>
-    <p class="bio">Notes on browser performance, software and computational art.</p>
-    <ul class="post-list">
-      <li><a href="https://github.com/AmirInit/ChatArchive-Extension/blob/main/docs/releases/2.4.0.md" target="_blank" rel="noopener noreferrer">
-        <span><small class="category">ChatArchive · Release notes</small>Verifying ZIP exports in the browser</span><svg class="icon" aria-hidden="true"><use href="../assets/img/controls.svg#out"/></svg>
-      </a></li>
-      <li><a href="https://github.com/Windscribe/browser-extension-mv3/pull/8" target="_blank" rel="noopener noreferrer">
-        <span><small class="category">Windscribe · Performance test</small>Why three updates opened 3,000 message channels</span><svg class="icon" aria-hidden="true"><use href="../assets/img/controls.svg#out"/></svg>
-      </a></li>
-      <li><a href="https://github.com/AmirInit/Amirinit/blob/main/docs/method.md" target="_blank" rel="noopener noreferrer">
-        <span><small class="category">Life Observatory · Method</small>From a contribution calendar to Conway’s Game of Life</span><svg class="icon" aria-hidden="true"><use href="../assets/img/controls.svg#out"/></svg>
-      </a></li>
-    </ul>
+  <main class="wrap" id="main">
+    <article>
+      <header class="lead">
+        <div>
+          <p class="eyebrow"><span aria-hidden="true"></span>$category</p>
+          <h1>$title<span aria-hidden="true">.</span></h1>
+          <p class="deck">$description</p>
+          <div class="byline">$byline</div>
+        </div>
+        <img class="diagram" src="/assets/img/social/$diagram" alt="" width="420" height="420">
+      </header>
+      $body
+    </article>
   </main>
   <footer class="wrap footer">
     <span>© 2026 Amir Parsa Rabiei</span>
-    <a href="../#about">About</a>
-    <a href="../#research">Research</a>
-    <a href="../#contact">Get in touch</a>
+    <a href="/#research">Research</a>
+    <a href="/#work">Projects</a>
+    <a href="/#contact">Contact</a>
+    <a href="/feed.xml">Atom feed</a>
+    <a href="#top" class="back">Back to top ↑</a>
   </footer>
 </body>
 </html>

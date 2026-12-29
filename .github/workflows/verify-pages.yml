@@ -1,15 +1,26 @@
 name: Verify live Pages sites
 
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Publish GitHub Pages"]
+    types: [completed]
+    branches: [main]
+
+concurrency:
+  group: verify-live-sites
+  cancel-in-progress: true
 
 permissions:
   contents: read
 
 jobs:
   verify:
-    if: github.ref == 'refs/heads/main'
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
         with:
@@ -23,12 +34,13 @@ jobs:
             dig +short "$host" AAAA
             openssl s_client -connect "$host:443" -servername "$host" -verify_hostname "$host" -verify_return_error </dev/null 2>/dev/null |
               openssl x509 -noout -subject -issuer -dates
-            curl --fail --silent --show-error --compressed --max-time 15 -o /dev/null \
+            curl --silent --show-error --compressed --max-time 15 -o /dev/null \
               -w '%{http_code} %{url_effective} %{redirect_url}\n' "https://$host/"
           done
           curl --silent --show-error --compressed --max-time 15 -o /dev/null \
             -w '%{http_code} %{url_effective} %header{x-robots-tag}\n' https://amirparsa-portfolio.pages.dev/
       - name: Compare the release and exercise both sites in Chrome
+        if: always() && !cancelled()
         run: |
           python3 scripts/publish.py
           npm install --prefix "$RUNNER_TEMP/browser" --no-audit --no-fund --ignore-scripts playwright-core@1.66.1

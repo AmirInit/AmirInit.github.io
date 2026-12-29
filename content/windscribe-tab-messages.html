@@ -1,0 +1,27 @@
+<p>With a few thousand tabs open in Vivaldi, I could feel the browser hesitate when the Windscribe extension was enabled. The first useful clue was a count. In a 45-second trace I saw 18,258 message channels open for that extension. What did all those tabs need to know?</p>
+<h2>Follow a single state update</h2>
+<p>The extension uses Redux to share state. Its popup and debug log both need updates from the background worker. The version of <code>webext-redux</code> in this build sent a runtime message to extension pages, then asked the browser for every tab and sent the same payload again, one tab at a time.</p>
+<p>I checked which parts of the extension subscribed to that stream. The popup and debug log did. The content scripts running inside tabs didn’t. Each additional tab still added work on every broadcast.</p>
+<figure>
+  <div class="fanout">
+    <div><span>One Redux update</span><strong>Background worker</strong></div>
+    <div><span>Kept</span><strong>Popup and debug log</strong><small>Runtime broadcast</small></div>
+    <div><span>Removed in the patch</span><strong>Tab 1 … Tab 1,000</strong><small>One channel per tab</small></div>
+  </div>
+  <figcaption>The patch changes one path in the state transport. Other messages to tabs keep working.</figcaption>
+</figure>
+<h2>Count the work before timing it</h2>
+<p>For a fixed set of tabs, multiply the number of tabs by the number of broadcasts. In a simulated run, 3,000 tabs received an initial snapshot and twenty updates. That produced 63,000 tab sends. The proposed change reduced this count to zero.</p>
+<div class="calculator" hidden>
+  <label for="tabs">Open tabs <output for="tabs" id="tab-count">1,000</output></label>
+  <input type="range" min="1" max="5000" value="1000" id="tabs">
+  <label for="updates">Broadcasts <output for="updates" id="update-count">3</output></label>
+  <input type="range" min="1" max="30" value="3" id="updates">
+  <p>Expected per-tab sends <output id="sends" for="tabs updates">3,000 → 0</output></p>
+  <small>Arithmetic model with a fixed tab count. This estimates messages, not elapsed time.</small>
+</div>
+<p>I repeated the experiment in an isolated Vivaldi fixture with <strong>1,000 real tabs</strong>. Three updates opened 3,000 channels in the original build and zero in the patched build. The original trace attributed about 770.5 ms in aggregate to opening channels. That sum cannot tell us how long a particular click waited.</p>
+<h2>What could break?</h2>
+<p>Removing the loop would be a bug if a future content script relied on the Redux feed. I kept the dependency pinned and made installation fail if the patch no longer applies. The regression tests check popup and debug log synchronization, worker recreation, updates that change nothing and unrelated tab messaging.</p>
+<p>To repeat this investigation, start with identical tab counts and the same sequence of updates. Record a trace in each build, filter it to the extension and compare channel openings. Then check that both extension pages reflect the final state. A zero count alone could also mean the worker stopped.</p>
+<p>The <a href="https://github.com/Windscribe/browser-extension-mv3/pull/8">proposed patch and validation notes in pull request #8</a> include the separate runs with signed-in profiles. Those runs had different tab counts and background activity, so I would use them as a functional check.</p>
