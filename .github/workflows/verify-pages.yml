@@ -7,10 +7,6 @@ on:
     types: [completed]
     branches: [main]
 
-concurrency:
-  group: verify-live-sites
-  cancel-in-progress: true
-
 permissions:
   contents: read
 
@@ -19,6 +15,11 @@ jobs:
     if: >-
       github.ref == 'refs/heads/main' &&
       (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
+    # Apply concurrency after evaluating the job condition. A skipped Pages
+    # run following a clean Typst build must leave the live verification alone.
+    concurrency:
+      group: verify-live-sites
+      cancel-in-progress: true
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
