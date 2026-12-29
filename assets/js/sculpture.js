@@ -246,7 +246,7 @@
     refreshHalo?.();
   }
 
-  function show(i) {
+  function show(i, initial = false) {
     cancelAnimationFrame(frame);
     frame = null;
     drag = null;
@@ -256,10 +256,10 @@
     camera = [...selected.camera];
     front = null;
     reset.hidden = true;
-    if (index === 0 && !elapsed) {
+    if (index === 0 && !elapsed && still.hasAttribute('src')) {
       still.hidden = false;
       canvas.hidden = true;
-    } else {
+    } else if (!initial || index !== 0) {
       paint();
     }
     label.firstElementChild.textContent = 'Fig. 0' + (index + 1);
@@ -441,6 +441,11 @@
     }).observe(plot);
   }
 
+  // Skip the large poster when the first canvas frame will replace it immediately.
+  if (!ctx || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    still.src = still.dataset.src;
+    still.hidden = false;
+  }
   if (!ctx) return;
   previous.hidden = next.hidden = false;
   plot.tabIndex = 0;
@@ -481,6 +486,6 @@
     drag = null;
   });
   const requested = new URLSearchParams(location.search).get('figure');
-  show(max(0, figures.findIndex(f => f.name.toLowerCase().replaceAll(' ', '-') === requested)));
+  show(max(0, figures.findIndex(f => f.name.toLowerCase().replaceAll(' ', '-') === requested)), true);
   animate();
 })();

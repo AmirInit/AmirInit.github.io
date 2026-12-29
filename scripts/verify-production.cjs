@@ -61,6 +61,24 @@ async function exercise(browser, origin, mobile) {
     assert.equal(await page.getAttribute('meta[name="twitter:card"]', 'content'), 'summary_large_image');
     const data = JSON.parse(await page.textContent('script[type="application/ld+json"]'));
     assert.equal(data.url, primary + path);
+    const person = primary + '/#person';
+    if (path === '/') {
+      assert.equal(data['@type'], 'ProfilePage');
+      assert.equal(data.mainEntity['@type'], 'Person');
+      assert.equal(data.mainEntity['@id'], person);
+      assert(data.mainEntity.alternateName.includes('Amirparsa Rabiei'));
+      assert.equal(data.mainEntity.name, (await page.textContent('#name')).replace(/\.$/, ''));
+    } else if (path === '/blog/') {
+      assert.equal(data['@type'], 'CollectionPage');
+      assert.equal(data.author['@id'], person);
+    } else if (path === '/media/alvand/') {
+      assert.equal(data['@type'], 'VideoObject');
+      assert.equal(data.contributor['@id'], person);
+      assert.equal(data.contentUrl, primary + path + 'interview.mp4');
+      assert.equal(data.thumbnailUrl, await page.getAttribute('meta[property="og:image"]', 'content'));
+      const tracks = await page.locator('track').evaluateAll(nodes => nodes.map(n => [n.srclang, n.getAttribute('src')]));
+      assert.deepEqual(data.caption.map(c => [c.inLanguage, c.contentUrl]), tracks.map(([lang, src]) => [lang, primary + path + src]));
+    }
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
   }
 
@@ -68,8 +86,10 @@ async function exercise(browser, origin, mobile) {
   await checkPage('/');
   if (mobile) {
     assert(await page.locator('.still').isVisible());
+    await page.waitForFunction(() => document.querySelector('.still').naturalWidth > 0);
     await page.tap('#next');
   } else {
+    assert(!await page.evaluate(() => performance.getEntriesByType('resource').some(e => e.name.includes('trefoil.webp'))));
     const frame = () => document.querySelector('#sculpture').toDataURL();
     const start = await page.evaluate(frame);
     await page.waitForFunction(first => document.querySelector('#sculpture').toDataURL() !== first, start);

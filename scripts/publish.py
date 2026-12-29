@@ -1,7 +1,9 @@
 """Stage tracked, public files for both Pages hosts. Run from a clean checkout."""
 
+from base64 import b64encode
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 
@@ -29,6 +31,47 @@ def public_file(path):
     return name.startswith(("assets/", "blog/posts/", "media/")) and path.suffix.lower() in EXTENSIONS
 
 
+def bundle_page(path):
+    """Keep styling, controls and interaction independent of follow-up requests."""
+    html = path.read_text(encoding="utf-8")
+    scripts = []
+
+    def embed(match):
+        source = (path.parent / match[1]).resolve()
+        if not source.is_relative_to(OUTPUT):
+            raise ValueError(f"Unexpected asset path in {path}")
+        text = source.read_text(encoding="utf-8")
+        if source.suffix == ".css":
+            text = text.replace("url(../fonts/", "url(/assets/fonts/")
+            return f"<style>\n{text}</style>"
+        if "</script" in text.lower():
+            raise ValueError(f"Closing script tag in {source}")
+        tag = f"<script>\n{text}</script>"
+        if " defer>" in match[0]:
+            scripts.append(tag)
+            return ""
+        return tag
+
+    # Only bundle the known first-party tags. Keep JSON-LD and other markup intact.
+    prefix = r'(?:\.\./)*'
+    html = re.sub(r'<link rel="stylesheet" href="(' + prefix +
+                  r'(?:assets/css/site|player)\.css)(?:\?v=\w+)?">', embed, html)
+    html = re.sub(r'<script src="(' + prefix +
+                  r'(?:assets/js/(?:theme|site|sculpture)|player)\.js)(?:\?v=\w+)?"(?: defer)?></script>',
+                  embed, html)
+    html = html.replace("</body>", "\n".join(scripts) + "\n</body>")
+    images = OUTPUT / "assets/img"
+    if "controls.svg#" in html:
+        sprite = (images / "controls.svg").read_text(encoding="utf-8")
+        sprite = sprite.replace("<svg ", '<svg aria-hidden="true" width="0" height="0" style="position:absolute" ')
+        sprite = sprite.replace('<symbol id="', '<symbol id="icon-')
+        html = re.sub(prefix + r'assets/img/controls\.svg#', "#icon-", html)
+        html = html.replace("</body>", sprite + "</body>")
+    logo = b64encode((images / "mark.svg").read_bytes()).decode("ascii")
+    html = re.sub(r'src="(?:\.\./)*/?assets/img/mark\.svg"', f'src="data:image/svg+xml;base64,{logo}"', html)
+    path.write_text(html, encoding="utf-8")
+
+
 def main():
     tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT)
     paths = (Path(os.fsdecode(name)) for name in tracked.split(b"\0") if name)
@@ -53,6 +96,8 @@ def main():
     for destination, source in files.items():
         (OUTPUT / destination).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / source, OUTPUT / destination)
+    for page in ("index.html", "blog/index.html", "media/alvand/index.html"):
+        bundle_page(OUTPUT / page)
     print(f"Staged {len(files)} files in dist/")
 
 
