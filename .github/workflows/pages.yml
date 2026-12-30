@@ -36,9 +36,19 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 scripts/publish.py
+      - name: Include Search Console verification on GitHub Pages only
+        run: cp googlebf793fdd8f520796.html dist/
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
           include-hidden-files: true
       - uses: actions/deploy-pages@v5
         id: deployment
+      - name: Check public Search Console file
+        run: |
+          file=googlebf793fdd8f520796.html
+          status=$(curl --silent --show-error --fail --retry 5 --retry-all-errors --max-time 15 \
+            --output "$RUNNER_TEMP/$file" --write-out '%{http_code}' "https://amirinit.github.io/$file")
+          test "$status" = 200
+          cmp "$file" "$RUNNER_TEMP/$file"
+          echo "Verified https://amirinit.github.io/$file (HTTP $status, exact match)"
