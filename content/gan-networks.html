@@ -16,4 +16,5 @@
 <h2>How I would evaluate this example</h2>
 <p>Start with a trace that the model never saw during training. Plot the distribution of delays, then count the spikes above the application’s tolerance. Look at how long those spikes last. Ten late packets in a row can interrupt a call even when ten late packets scattered across the hour go unnoticed.</p>
 <p>For classification, the question changes. I would train with and without generated examples and compare the errors on a separate set of real traffic. For prediction, I’d put the evaluation period after the training period. That makes it harder for nearby samples from the same incident to appear on both sides.</p>
+<p>For a different use of generative models, I talk about <a href="/media/alvand/#transcript">generative models for music, images and text</a> in a short interview with Hamadan TV.</p>
 <p>These are questions to take to the literature. Our <a href="https://www.researchgate.net/publication/391561422_A_survey_of_generative_adversarial_network_on_next_generation_network">2025 survey of GANs in next-generation networks</a> reviews the methods and quality-of-service metrics behind them.</p>

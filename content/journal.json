@@ -5,7 +5,21 @@
     "title": "BERTCaps and sentiment in Persian reviews",
     "description": "How a model combining BERT and capsule networks performed on two tasks, detecting sentiment and identifying the product category in Digikala reviews.",
     "date": "2026-12-30",
-    "source": "https://arxiv.org/abs/2412.05591"
+    "source": "https://arxiv.org/abs/2412.05591",
+    "related": "incomplete-facial-data",
+    "updated": "2026-12-31",
+    "paper": {
+      "title": "BERTCaps: BERT Capsule for Persian Multi-Domain Sentiment Analysis",
+      "doi": "10.48550/arXiv.2412.05591",
+      "date": "2024-12-07",
+      "authors": [
+        "Mohammadali Memari",
+        "Soghra Mikaeyl Nejad",
+        "Amir Parsa Rabiei",
+        "Mehrshad Eisaei",
+        "Saba Hesaraki"
+      ]
+    }
   },
   {
     "path": "blog/windscribe-tab-messages/",
@@ -13,7 +27,8 @@
     "title": "Why Windscribe opened 3,000 channels in 1,000 tabs",
     "description": "A Vivaldi trace led me to a Redux broadcast inside a browser extension. Here’s how I isolated the cost and tested a smaller message path.",
     "date": "2026-12-30",
-    "source": "https://github.com/Windscribe/browser-extension-mv3/pull/8"
+    "source": "https://github.com/Windscribe/browser-extension-mv3/pull/8",
+    "related": "chatarchive"
   },
   {
     "path": "projects/chatarchive/",
@@ -21,7 +36,12 @@
     "title": "How to export an AI chat with ChatArchive",
     "description": "Walk through a local export, redact a sample conversation and check what survives in Markdown, JSON and a verified ZIP archive.",
     "date": "2026-12-30",
-    "source": "https://github.com/AmirInit/ChatArchive-Extension"
+    "source": "https://github.com/AmirInit/ChatArchive-Extension",
+    "related": "windscribe-tab-messages",
+    "software": {
+      "name": "ChatArchive",
+      "repository": "https://github.com/AmirInit/ChatArchive-Extension"
+    }
   },
   {
     "path": "blog/interactive-trefoil/",
@@ -29,7 +49,8 @@
     "title": "Drawing a trefoil knot with moving threads",
     "description": "Follow a point around the knot on my homepage, build a cross section and see how a wave can move along the strands without a visible seam.",
     "date": "2026-12-30",
-    "source": "https://github.com/AmirInit/AmirInit.github.io/blob/main/assets/js/sculpture.js"
+    "source": "https://github.com/AmirInit/AmirInit.github.io/blob/main/assets/js/sculpture.js",
+    "related": "life-observatory"
   },
   {
     "path": "projects/life-observatory/",
@@ -37,7 +58,12 @@
     "title": "What changes if I skip one day on GitHub?",
     "description": "A three-cell blinker shows why equal populations can hide changes in Conway’s Game of Life, and how Life Observatory compares two versions of my calendar.",
     "date": "2026-12-30",
-    "source": "https://github.com/AmirInit/Amirinit/blob/main/docs/method.md"
+    "source": "https://github.com/AmirInit/Amirinit/blob/main/docs/method.md",
+    "related": "interactive-trefoil",
+    "software": {
+      "name": "Life Observatory",
+      "repository": "https://github.com/AmirInit/Amirinit"
+    }
   },
   {
     "path": "research/gan-networks/",
@@ -45,7 +71,9 @@
     "title": "Where can GANs help in mobile networks?",
     "description": "A reading guide to our survey of generative adversarial networks in 4G, 5G and 6G research, with an example about latency and rare events.",
     "date": "2026-12-30",
-    "source": "https://www.researchgate.net/publication/391561422_A_survey_of_generative_adversarial_network_on_next_generation_network"
+    "source": "https://www.researchgate.net/publication/391561422_A_survey_of_generative_adversarial_network_on_next_generation_network",
+    "related": "bertcaps",
+    "updated": "2026-12-31"
   },
   {
     "path": "research/incomplete-facial-data/",
@@ -53,6 +81,8 @@
     "title": "Identifying faces from incomplete views",
     "description": "What can a model recognize when only part of a face is visible? A closer look at facial regions, rotation and zoom in my VGG-Face study.",
     "date": "2026-12-30",
-    "source": "https://isnac.ir/show-paper/50740"
+    "source": "https://isnac.ir/show-paper/50740",
+    "related": "gan-networks",
+    "updated": "2026-12-31"
   }
 ]

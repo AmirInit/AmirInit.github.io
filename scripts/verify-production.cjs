@@ -55,6 +55,9 @@ async function compare(origin) {
     const response = await request(origin + '/' + path, missing ? 404 : 200);
     const content = Buffer.from(await response.arrayBuffer());
     assert(content.equals(fs.readFileSync('dist/' + file)), 'Content differs at ' + response.url);
+    if (file === 'sitemap.xml') {
+      console.log(response.url, response.status, response.headers.get('content-type'), 'matches generated sitemap');
+    }
     if (file === 'index.html' || file.endsWith('/index.html')) {
       assert.doesNotMatch(response.headers.get('x-robots-tag') || '', /noindex/i);
       if (file === 'index.html') console.log(origin, response.headers.get('cache-control'), response.headers.get('content-encoding'));
@@ -112,6 +115,16 @@ async function exercise(browser, origin, mobile) {
     const data = JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent());
     assert.equal(data.url, primary + path);
     const person = primary + '/#person';
+    assert(await page.locator('#theme').isVisible(), 'Missing theme toggle at ' + path);
+    if (path !== '/media/alvand/') {
+      const author = await page.getAttribute('meta[name=author]', 'content');
+      assert.equal(author, 'Amir Parsa Rabiei');
+      if (path !== '/') {
+        assert.equal(await page.textContent('a[rel=author]'), author);
+        assert.equal(data.author.name, author);
+        assert((await page.getAttribute('meta[property="og:title"]', 'content')).includes(author));
+      }
+    }
     if (path === '/') {
       assert.equal(data['@type'], 'ProfilePage');
       assert.equal(data.mainEntity['@type'], 'Person');
@@ -134,6 +147,12 @@ async function exercise(browser, origin, mobile) {
         [0, 34, 79, 118].map(t => ['Clip', t, primary + path + '?t=' + t]));
     } else {
       assert.equal(data['@type'], 'BlogPosting', path);
+      if (path === '/research/bertcaps/') {
+        assert.equal(data.citation['@type'], 'ScholarlyArticle');
+        assert.equal(data.citation.author.length, 5);
+        assert.equal(data.citation.author[2]['@id'], person);
+        assert.equal(data.citation['@id'], await page.getAttribute('a[href^="https://doi.org/"]', 'href'));
+      }
       assert.equal(data.author['@id'], person, path);
       assert.equal(data.image, await page.getAttribute('meta[property="og:image"]', 'content'), path);
       assert(await page.locator('.diagram').evaluate(img => img.naturalWidth > 0), path);
@@ -198,6 +217,12 @@ async function exercise(browser, origin, mobile) {
   if (mobile) await page.tap('#menu-trigger');
   await page.click('#navigation a[href="blog/"]');
   await checkPage('/blog/');
+  const theme = page.locator('#theme');
+  const current = await theme.getAttribute('aria-label');
+  await theme.click();
+  assert.notEqual(await theme.getAttribute('aria-label'), current);
+  await theme.click();
+  assert.equal(await theme.getAttribute('aria-label'), current);
   await page.click('header a.jump');
   await checkPage('/');
   if (!mobile) {

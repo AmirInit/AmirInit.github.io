@@ -1,21 +1,6 @@
 (() => {
   const $ = selector => document.querySelector(selector);
-  const theme = $('#theme');
   const root = document.documentElement;
-  function reflectTheme() {
-    const light = root.dataset.theme === 'light';
-    theme.title = light ? 'Switch to dark theme' : 'Switch to light theme';
-    theme.setAttribute('aria-label', theme.title);
-    $('meta[name="theme-color"]').content = light ? '#f8f8fd' : '#090a10';
-  }
-  theme.addEventListener('click', () => {
-    root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
-    reflectTheme();
-    try { localStorage.setItem('amirinit_theme', root.dataset.theme); } catch { /* Optional */ }
-  });
-  reflectTheme();
-  theme.hidden = false;
-
   const nav = $('#navigation');
   if (!nav) return;
   const menu = $('#menu-trigger');
@@ -81,30 +66,47 @@
       }
     }
   }
-  const orbit = $('#infinity');
-  const length = orbit.getTotalLength();
-  const points = Array.from({length: 500}, (_, i) => orbit.getPointAtLength(i * length / 500));
-  drawSky($('.sky canvas'), points);
-
   const stars = [...document.querySelectorAll('.star input')];
   const starNav = $('.star-nav');
   const signal = $('.star-signal');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const starIndex = () => stars.findIndex(star => star.checked);
-  // Project each marker onto the orbit, whose SVG pathLength is normalized to 1000.
-  const stops = stars.map(star => {
-    const style = star.parentElement.style;
-    const x = Number(style.getPropertyValue('--x'));
-    const y = Number(style.getPropertyValue('--y'));
-    const distance = points.map(p => (p.x - x)**2 + (p.y - y)**2);
-    return 1000 * distance.indexOf(Math.min(...distance)) / points.length;
-  });
+  // Prepare the same geometry just before it enters view, or on first interaction.
+  let stops;
+  function prepareSky() {
+    if (stops) return;
+    const orbit = $('#infinity');
+    const length = orbit.getTotalLength();
+    const points = Array.from({length: 500}, (_, i) => orbit.getPointAtLength(i * length / 500));
+    drawSky($('.sky canvas'), points);
+
+    // Project each marker onto the orbit, whose SVG pathLength is normalized to 1000.
+    stops = stars.map(star => {
+      const style = star.parentElement.style;
+      const x = Number(style.getPropertyValue('--x'));
+      const y = Number(style.getPropertyValue('--y'));
+      const distance = points.map(p => (p.x - x)**2 + (p.y - y)**2);
+      return 1000 * distance.indexOf(Math.min(...distance)) / points.length;
+    });
+  }
+  if ('IntersectionObserver' in window) {
+    const skyObserver = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      skyObserver.disconnect();
+      prepareSky();
+    }, {rootMargin: '700px 0px'});
+    skyObserver.observe($('#influences'));
+  } else {
+    prepareSky();
+  }
   let previous = starIndex();
   function reflectStar() {
     const index = starIndex();
     const pad = number => String(number).padStart(2, '0');
     $('.star-count').textContent = pad(index + 1) + ' / ' + pad(stars.length);
     // Follow the shorter arc on selection. Nothing moves while the visitor reads.
+    if (index === previous) return;
+    prepareSky();
     const start = stops[previous];
     const delta = (stops[index] - start + 1500) % 1000 - 500;
     previous = index;

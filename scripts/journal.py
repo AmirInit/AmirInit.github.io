@@ -13,7 +13,7 @@ PERSON = {"@type": "Person", "@id": ORIGIN + "#person", "name": "Amir Parsa Rabi
 JOURNAL = {
     "path": "blog/", "slug": "journal", "category": "Research & engineering",
     "title": "Journal",
-    "description": "Notes from my work on Persian language models, browser performance and the mathematics behind my interactive projects."
+    "description": "Amir Parsa Rabiei’s research notes and engineering experiments on neural networks, browser performance and the mathematics of interactive graphics."
 }
 
 
@@ -54,7 +54,9 @@ def feed(posts, target):
     ET.SubElement(tree, "id").text = ORIGIN + "blog/"
     ET.SubElement(tree, "link", href=ORIGIN + "feed.xml", rel="self")
     ET.SubElement(tree, "link", href=ORIGIN + "blog/")
-    ET.SubElement(ET.SubElement(tree, "author"), "name").text = PERSON["name"]
+    author = ET.SubElement(tree, "author")
+    ET.SubElement(author, "name").text = PERSON["name"]
+    ET.SubElement(author, "uri").text = PERSON["url"]
     ET.SubElement(tree, "updated").text = max(p.get("updated", p["date"]) for p in posts) + "T00:00:00+03:30"
     for p in posts:
         node = ET.SubElement(tree, "entry")
@@ -95,8 +97,24 @@ def article(post, next_post):
     <aside class="next"><h2>Read next</h2>{link(next_post)}</aside>'''
 
 
+def citation(post):
+    # The author of a reading guide and the authors of its source are distinct.
+    paper = post.get("paper")
+    if not paper:
+        return post["source"]
+    return {
+        "@type": "ScholarlyArticle", "@id": "https://doi.org/" + paper["doi"],
+        "url": post["source"], "name": paper["title"], "datePublished": paper["date"],
+        "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": paper["doi"]},
+        "author": [PERSON if name == PERSON["name"] else {"@type": "Person", "name": name}
+                   for name in paper["authors"]]
+    }
+
+
 def render(output):
     posts = entries()
+    by_slug = {p["slug"]: p for p in posts}
+    author_link = f'<a rel="author" href="/#about">{PERSON["name"]}</a>'
     template = Template((ROOT / "blog/index.html").read_text(encoding="utf-8"))
     for i, post in enumerate(posts + [JOURNAL]):
         index = post is JOURNAL
@@ -112,15 +130,24 @@ def render(output):
         }
         if index:
             schema["hasPart"] = [{"@id": ORIGIN + p["path"] + "#post"} for p in posts]
-            byline = '<a href="/feed.xml">Subscribe via Atom ↗</a>'
+            byline = author_link + '<a href="/feed.xml">Subscribe via Atom ↗</a>'
             body = '<section class="entries"><h2>All articles</h2>' + "".join(map(link, posts)) + '</section>'
         else:
             schema.update(headline=post["title"], datePublished=post["date"],
                           dateModified=post.get("updated", post["date"]), mainEntityOfPage=url,
-                          articleSection=post["category"], citation=post["source"])
-            byline = (f'<a rel="author" href="/#about">{PERSON["name"]}</a>'
-                      f'<time datetime="{post["date"]}">{post["display"]}</time>')
-            body = article(post, posts[(i + 1) % len(posts)])
+                          articleSection=post["category"], citation=citation(post))
+            if "software" in post:
+                project = post["software"]
+                schema["about"] = {
+                    "@type": "SoftwareSourceCode", "name": project["name"],
+                    "codeRepository": project["repository"], "author": PERSON
+                }
+            byline = author_link + f'<time datetime="{post["date"]}">{post["display"]}</time>'
+            # Preserve the chronological fallback for new posts without a curated link.
+            related = by_slug[post["related"]] if "related" in post else posts[(i + 1) % len(posts)]
+            if post is related:
+                raise ValueError(f"Self-referential reading suggestion for {path}")
+            body = article(post, related)
         diagram = next((f.name for f in (output / "assets/img/social").glob(slug + ".*")
                         if f.suffix in {".svg", ".webp"}), None)
         if not diagram:

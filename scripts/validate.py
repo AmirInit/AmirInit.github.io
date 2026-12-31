@@ -144,6 +144,11 @@ def validate(output: Path):
                 page.errors.append(f"missing fragment {link}")
         errors.extend(f"{name}: {item}" for item in page.errors)
 
+    directives = (output / "robots.txt").read_text(encoding="utf-8").splitlines()
+    declared = [line.partition(":")[2].strip() for line in directives
+                if line.partition(":")[0].strip().lower() == "sitemap"]
+    if ORIGIN + "sitemap.xml" not in declared:
+        errors.append("robots.txt: missing canonical sitemap URL")
     sitemap = ET.parse(output / "sitemap.xml").getroot()
     locations = [(entry.findtext(SITEMAP + "loc") or "").strip() for entry in sitemap.findall(SITEMAP + "url")]
     if sitemap.tag != SITEMAP + "urlset" or not routes or sorted(locations) != sorted(routes):
